@@ -17,8 +17,7 @@ import { traductions } from './textes';
  * Les champs des blocs d'une zone dynamique passent par les composants : leur chemin
  * (« contenu.3.legende ») est lu à l'affichage.
  */
-const TYPES_RACINE = ['string', 'text', 'richtext', 'blocks', 'json', 'email', 'enumeration', 'component', 'media'];
-const TYPES_DANS_UN_COMPOSANT = [...TYPES_RACINE];
+const TYPES_AVEC_BOUTON = ['string', 'text', 'richtext', 'blocks', 'json', 'email', 'enumeration', 'component', 'media'];
 
 /** Un bouton qui échoue (contexte inattendu, par exemple l'historique) ne doit pas casser la page. */
 class SansErreur extends React.Component<{ children: React.ReactNode }, { erreur: boolean }> {
@@ -26,6 +25,10 @@ class SansErreur extends React.Component<{ children: React.ReactNode }, { erreur
 
   static getDerivedStateFromError() {
     return { erreur: true };
+  }
+
+  componentDidCatch(erreur: unknown) {
+    console.error('[ai-field-assistant] Bouton du champ désactivé après une erreur :', erreur);
   }
 
   render() {
@@ -55,21 +58,20 @@ const avecBouton = (champ: ChampDeMiseEnPage, position: { chemin?: string; compo
 export default {
   register(app: StrapiApp) {
     app.registerPlugin({ id: PLUGIN_ID, name: PLUGIN_ID });
-    const lire = [{ action: ACTIONS.lire, subject: null }];
     app.addSettingsLink({ id: PLUGIN_ID, intlLabel: { id: `${PLUGIN_ID}.section.titre`, defaultMessage: 'AI assistant' } }, [
       {
         id: 'fournisseurs',
         to: `${PLUGIN_ID}/fournisseurs`,
         intlLabel: { id: `${PLUGIN_ID}.lien.fournisseurs`, defaultMessage: 'Providers and models' },
         Component: () => import('./pages/Fournisseurs'),
-        permissions: lire,
+        permissions: [{ action: ACTIONS.lire, subject: null }],
       },
       {
         id: 'regles',
         to: `${PLUGIN_ID}/regles`,
         intlLabel: { id: `${PLUGIN_ID}.lien.regles`, defaultMessage: 'Generation rules' },
         Component: () => import('./pages/Regles'),
-        permissions: lire,
+        permissions: [{ action: ACTIONS.lireRegles, subject: null }],
       },
     ]);
   },
@@ -81,13 +83,13 @@ export default {
       query,
       layout: {
         ...layout,
-        layout: layout.layout.map((panneau) => panneau.map((ligne) => ligne.map((champ) => (TYPES_RACINE.includes(champ.type) ? avecBouton(champ, { chemin: champ.name }) : champ)))),
+        layout: layout.layout.map((panneau) => panneau.map((ligne) => ligne.map((champ) => (TYPES_AVEC_BOUTON.includes(champ.type) ? avecBouton(champ, { chemin: champ.name }) : champ)))),
         components: Object.fromEntries(
           Object.entries(layout.components).map(([uid, composant]) => [
             uid,
             {
               ...composant,
-              layout: composant.layout.map((ligne) => ligne.map((champ) => (TYPES_DANS_UN_COMPOSANT.includes(champ.type) ? avecBouton(champ, { composant: uid }) : champ))),
+              layout: composant.layout.map((ligne) => ligne.map((champ) => (TYPES_AVEC_BOUTON.includes(champ.type) ? avecBouton(champ, { composant: uid }) : champ))),
             },
           ])
         ),

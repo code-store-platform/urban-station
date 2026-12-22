@@ -40,6 +40,11 @@ const PageFournisseurs = () => {
   const [enregistrement, setEnregistrement] = React.useState(false);
   const [test, setTest] = React.useState<CleFournisseur | null>(null);
   const [nouveauxModeles, setNouveauxModeles] = React.useState<Record<string, string>>({});
+  // Erreurs renvoyées par le serveur, par champ : « openai.urlDeBase », « limites.delaiSecondes »…
+  const [erreurs, setErreurs] = React.useState<Record<string, string>>({});
+  const retenirErreurs = (erreur: unknown) => setErreurs((detailsDErreur(erreur).erreurs as Record<string, string> | undefined) ?? {});
+  const effacerErreurs = (...cles: string[]) =>
+    setErreurs((actuelles) => (cles.some((c) => c in actuelles) ? Object.fromEntries(Object.entries(actuelles).filter(([c]) => !cles.includes(c))) : actuelles));
   // Modèles disponibles chez chaque fournisseur (liste lue avec la clé, côté serveur)
   const [disponibles, setDisponibles] = React.useState<Partial<Record<CleFournisseur, string[]>>>({});
 
@@ -77,8 +82,10 @@ const PageFournisseurs = () => {
   if (!reglages || !brouillon) return <Page.Loading />;
   const modifie = JSON.stringify(brouillon) !== JSON.stringify(versBrouillon(reglages));
 
-  const changerFournisseur = (cle: CleFournisseur, changement: Partial<BrouillonFournisseur>) =>
+  const changerFournisseur = (cle: CleFournisseur, changement: Partial<BrouillonFournisseur>) => {
+    effacerErreurs(...Object.keys(changement).map((champ) => `${cle}.${champ}`));
     setBrouillon((b) => (b ? { ...b, fournisseurs: { ...b.fournisseurs, [cle]: { ...b.fournisseurs[cle], ...changement } } } : b));
+  };
 
   /** Une clé est utilisable : saisie, enregistrée (et pas en cours de suppression) ou fournie par la configuration. */
   const aUneCle = (cle: CleFournisseur, b: Brouillon = brouillon) => {
@@ -91,6 +98,8 @@ const PageFournisseurs = () => {
   const saisirCle = (cle: CleFournisseur, valeur: string) => {
     const r = reglages.fournisseurs[cle];
     const premiere = Boolean(valeur.trim()) && !r.cleEnregistree && !r.cleDeLaConfiguration;
+    // Une clé saisie lève aussi l'erreur « changer d'adresse demande la clé »
+    effacerErreurs(`${cle}.nouvelleCle`, `${cle}.urlDeBase`);
     setBrouillon((b) => {
       if (!b) return b;
       const f = { ...b.fournisseurs[cle], nouvelleCle: valeur, supprimerCle: false, ...(premiere ? { actif: true } : {}) };
@@ -116,10 +125,12 @@ const PageFournisseurs = () => {
       const nouvellesCles = CLES.filter((cle) => brouillon.fournisseurs[cle].nouvelleCle.trim());
       setReglages(data.data);
       setBrouillon(versBrouillon(data.data));
+      setErreurs({});
       viderLeCache();
       toggleNotification({ type: 'success', message: t('fournisseurs.enregistre') });
       nouvellesCles.filter((cle) => !disponibles[cle]).forEach(chargerDisponibles);
     } catch (erreur) {
+      retenirErreurs(erreur);
       toggleNotification({ type: 'danger', message: messageDErreur(erreur, t('fournisseurs.erreur')) });
     } finally {
       setEnregistrement(false);
@@ -144,6 +155,7 @@ const PageFournisseurs = () => {
       toggleNotification({ type: 'success', message });
     } catch (erreur) {
       retenirDisponibles(cle, detailsDErreur(erreur).modeles);
+      retenirErreurs(erreur);
       toggleNotification({ type: 'danger', message: messageDErreur(erreur, t('champ.erreur')) });
     } finally {
       setTest(null);
@@ -219,7 +231,7 @@ const PageFournisseurs = () => {
                     </Field.Root>
                   </Grid.Item>
                   <Grid.Item col={6} s={12} direction="column" alignItems="stretch">
-                    <Field.Root name={`${cle}-cle`} hint={etatDeLaCle(cle)}>
+                    <Field.Root name={`${cle}-cle`} hint={etatDeLaCle(cle)} error={erreurs[`${cle}.nouvelleCle`]}>
                       <Field.Label>{t('fournisseurs.cle')}</Field.Label>
                       <TextInput
                         type="password"
@@ -229,6 +241,7 @@ const PageFournisseurs = () => {
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => saisirCle(cle, e.target.value)}
                         disabled={!canUpdate}
                       />
+                      <Field.Error />
                       <Field.Hint />
                     </Field.Root>
                     {reglages.fournisseurs[cle].cleEnregistree && !f.supprimerCle ? (
@@ -240,7 +253,7 @@ const PageFournisseurs = () => {
                     ) : null}
                   </Grid.Item>
                   <Grid.Item col={6} s={12} direction="column" alignItems="stretch">
-                    <Field.Root name={`${cle}-modeles`} hint={t('fournisseurs.modelesAide')}>
+                    <Field.Root name={`${cle}-modeles`} hint={t('fournisseurs.modelesAide')} error={erreurs[`${cle}.modeles`]}>
                       <Field.Label>{t('fournisseurs.modeles')}</Field.Label>
                       <TextInput
                         value={nouveauxModeles[cle] ?? ''}
@@ -253,6 +266,7 @@ const PageFournisseurs = () => {
                         }}
                         disabled={!canUpdate}
                       />
+                      <Field.Error />
                       <Field.Hint />
                     </Field.Root>
                     <Flex gap={2} wrap="wrap" paddingTop={2}>
@@ -307,7 +321,7 @@ const PageFournisseurs = () => {
                     ) : null}
                   </Grid.Item>
                   <Grid.Item col={6} s={12} direction="column" alignItems="stretch">
-                    <Field.Root name={`${cle}-modeleParDefaut`}>
+                    <Field.Root name={`${cle}-modeleParDefaut`} error={erreurs[`${cle}.modeleParDefaut`]}>
                       <Field.Label>{t('fournisseurs.modeleParDefaut')}</Field.Label>
                       <SingleSelect value={f.modeleParDefaut} onChange={(v) => changerFournisseur(cle, { modeleParDefaut: String(v) })} disabled={!canUpdate || !f.modeles.length}>
                         {f.modeles.map((m) => (
@@ -316,12 +330,14 @@ const PageFournisseurs = () => {
                           </SingleSelectOption>
                         ))}
                       </SingleSelect>
+                      <Field.Error />
                     </Field.Root>
                   </Grid.Item>
                   <Grid.Item col={12} direction="column" alignItems="stretch">
-                    <Field.Root name={`${cle}-url`} hint={t('fournisseurs.urlAide')}>
+                    <Field.Root name={`${cle}-url`} hint={t('fournisseurs.urlAide')} error={erreurs[`${cle}.urlDeBase`]}>
                       <Field.Label>{t('fournisseurs.url')}</Field.Label>
                       <TextInput value={f.urlDeBase} onChange={(e: React.ChangeEvent<HTMLInputElement>) => changerFournisseur(cle, { urlDeBase: e.target.value })} disabled={!canUpdate} />
+                      <Field.Error />
                       <Field.Hint />
                     </Field.Root>
                   </Grid.Item>
@@ -345,9 +361,17 @@ const PageFournisseurs = () => {
                 ] as const
               ).map(([cle, libelle]) => (
                 <Grid.Item key={cle} col={4} s={12} direction="column" alignItems="stretch">
-                  <Field.Root name={cle}>
+                  <Field.Root name={cle} error={erreurs[`limites.${cle}`]}>
                     <Field.Label>{t(libelle)}</Field.Label>
-                    <NumberInput value={brouillon.limites[cle]} onValueChange={(v) => setBrouillon({ ...brouillon, limites: { ...brouillon.limites, [cle]: v ?? 0 } })} disabled={!canUpdate} />
+                    <NumberInput
+                      value={brouillon.limites[cle]}
+                      onValueChange={(v) => {
+                        effacerErreurs(`limites.${cle}`);
+                        setBrouillon({ ...brouillon, limites: { ...brouillon.limites, [cle]: v ?? 0 } });
+                      }}
+                      disabled={!canUpdate}
+                    />
+                    <Field.Error />
                   </Field.Root>
                 </Grid.Item>
               ))}

@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 import { errors } from '@strapi/utils';
+import { ARTICLE, type Operation } from './outils';
 
 /**
  * Date de publication des articles (champ datePublication).
@@ -15,19 +16,13 @@ import { errors } from '@strapi/utils';
  * articles : voir articles.ts.
  */
 
-const ARTICLE = 'api::article.article';
-
 /** Date du jour à Paris, au format attendu par un champ date (AAAA-MM-JJ). */
 const aujourdHui = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
 
 /** À appeler dans register() : date l'article à sa première publication. */
 export const daterLaPublication = (strapi: Core.Strapi) => {
   strapi.documents.use(async (contexte, suivant) => {
-    const { uid, action, params } = contexte as {
-      uid: string;
-      action: string;
-      params: { documentId?: string; status?: string; data?: Record<string, unknown> };
-    };
+    const { uid, action, params } = contexte as Operation;
     if (uid !== ARTICLE) return suivant();
 
     if (action === 'publish' && params.documentId) {
@@ -36,9 +31,13 @@ export const daterLaPublication = (strapi: Core.Strapi) => {
         where: { documentId: params.documentId, publishedAt: null, datePublication: null },
         data: { datePublication: aujourdHui() },
       });
-    } else if (action === 'create' && params.status === 'published' && params.data && !params.data.datePublication) {
-      // Création directement publiée (API) : pas de passage par l'action « publier ».
-      params.data.datePublication = aujourdHui();
+    } else if (['create', 'update'].includes(action) && params.status === 'published' && params.data && !params.data.datePublication) {
+      // Enregistrement directement publié (API) : pas de passage par l'action « publier ».
+      const brouillon =
+        params.documentId && !('datePublication' in params.data)
+          ? await strapi.db.query(ARTICLE).findOne({ where: { documentId: params.documentId, publishedAt: null }, select: ['datePublication'] })
+          : null;
+      if (!brouillon?.datePublication) params.data.datePublication = aujourdHui();
     }
     return suivant();
   });
@@ -55,17 +54,13 @@ export const daterLaPublication = (strapi: Core.Strapi) => {
 
 const TEMOIGNAGE = 'api::temoignage.temoignage';
 
-export const REFUS_SANS_ACCORD =
+const REFUS_SANS_ACCORD =
   "Ce témoignage ne peut pas être publié sans l'accord de son auteur : cochez « Accord de publication », enregistrez, puis publiez.";
 
 /** À appeler dans register() : refuse la publication d'un témoignage sans accord. */
 export const refuserLesTemoignagesSansAccord = (strapi: Core.Strapi) => {
   strapi.documents.use(async (contexte, suivant) => {
-    const { uid, action, params } = contexte as {
-      uid: string;
-      action: string;
-      params: { documentId?: string; status?: string; data?: Record<string, unknown> };
-    };
+    const { uid, action, params } = contexte as Operation;
     if (uid !== TEMOIGNAGE) return suivant();
     const publication = action === 'publish' || (['create', 'update'].includes(action) && params.status === 'published');
     if (!publication) return suivant();

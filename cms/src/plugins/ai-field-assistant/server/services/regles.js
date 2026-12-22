@@ -37,7 +37,14 @@ const formatsPour = (type) => {
   }
 };
 
-const jetonsDe = (instructions) => [...new Set([...String(instructions ?? '').matchAll(JETON)].map((m) => m[1]))];
+/** Champs cités en jetons dans les instructions (sans les jetons intégrés). */
+const jetonsDeChamps = (instructions) => [...new Set([...String(instructions ?? '').matchAll(JETON)].map((m) => m[1]))].filter((j) => !JETONS_INTEGRES.includes(j));
+
+/** Champs que la règle lit : ses sources et ses jetons. Ce sont eux dont la lecture est contrôlée. */
+const champsLus = (regle) => [...new Set([...regle.sources, ...jetonsDeChamps(regle.instructions)])];
+
+/** Instructions avec la valeur de chaque jeton ; une valeur vide devient « (vide) ». */
+const remplirJetons = (instructions, valeurs) => instructions.replace(JETON, (_, nom) => (String(valeurs[nom] ?? '').trim() ? valeurs[nom] : '(vide)'));
 
 module.exports = ({ strapi }) => {
   const magasin = () => strapi.store({ type: 'plugin', name: 'ai-field-assistant' });
@@ -70,7 +77,7 @@ module.exports = ({ strapi }) => {
     const instructions = typeof d.instructions === 'string' ? d.instructions.trim() : '';
     if (!instructions) erreurs.instructions = 'Les instructions sont obligatoires.';
     else if (instructions.length > 10000) erreurs.instructions = '10 000 caractères au plus.';
-    const jetonsInconnus = jetonsDe(instructions).filter((j) => !JETONS_INTEGRES.includes(j) && !s.estSource(s.resoudre(uid, j)));
+    const jetonsInconnus = jetonsDeChamps(instructions).filter((j) => !s.estSource(s.resoudre(uid, j)));
     if (!erreurs.uid && jetonsInconnus.length) erreurs.instructions = `Jetons inconnus : ${jetonsInconnus.map((j) => `{{${j}}}`).join(', ')}.`;
 
     const format = FORMATS.includes(d.format) ? d.format : 'auto';
@@ -82,11 +89,10 @@ module.exports = ({ strapi }) => {
       if (!Number.isInteger(longueurMax) || longueurMax < 1 || longueurMax > 100000) erreurs.longueurMax = 'Nombre entier entre 1 et 100 000.';
     }
 
-    const fournisseurs = reglages().FOURNISSEURS;
     const fournisseur = d.fournisseur ? String(d.fournisseur) : null;
-    if (fournisseur && !fournisseurs[fournisseur]) erreurs.fournisseur = 'Fournisseur inconnu.';
+    if (fournisseur && !Object.hasOwn(reglages().FOURNISSEURS, fournisseur)) erreurs.fournisseur = 'Fournisseur inconnu.';
     const modele = d.modele ? String(d.modele).trim() : null;
-    if (modele && (modele.length > 100 || !/^[\w.:\-/@]+$/.test(modele))) erreurs.modele = 'Nom de modèle invalide.';
+    if (modele && reglages().modeleInvalide(modele)) erreurs.modele = 'Nom de modèle invalide.';
 
     const nom = typeof d.nom === 'string' ? d.nom.trim().slice(0, 120) : '';
     if (!erreurs.champ && existantes.some((r) => r.id !== id && r.uid === uid && r.champ === d.champ)) erreurs.champ = 'Une règle existe déjà pour ce champ.';
@@ -133,16 +139,14 @@ module.exports = ({ strapi }) => {
     await magasin().set({ key: 'regles', value: regles.filter((r) => r.id !== id) });
   };
 
-  /** Règles d'une règle devenue invalide (champ supprimé du modèle) : signalées dans l'admin. */
+  /** Raison pour laquelle une règle est devenue invalide (champ supprimé du modèle), ou null. */
   const etat = (regle) => {
     const s = schema();
     if (!s.typeDeContenu(regle.uid)) return 'Type de contenu supprimé';
     if (!s.estCible(s.resoudre(regle.uid, regle.champ))) return 'Champ cible supprimé ou modifié';
-    const absents = [...regle.sources, ...jetonsDe(regle.instructions).filter((j) => !JETONS_INTEGRES.includes(j))].filter(
-      (chemin) => !s.estSource(s.resoudre(regle.uid, chemin))
-    );
+    const absents = champsLus(regle).filter((chemin) => !s.estSource(s.resoudre(regle.uid, chemin)));
     return absents.length ? `Champs absents : ${absents.join(', ')}` : null;
   };
 
-  return { FORMATS, JETONS_INTEGRES, formatsPour, jetonsDe, lister, trouver, creer, modifier, supprimer, etat };
+  return { JETONS_INTEGRES, formatsPour, jetonsDeChamps, champsLus, remplirJetons, lister, trouver, creer, modifier, supprimer, etat };
 };

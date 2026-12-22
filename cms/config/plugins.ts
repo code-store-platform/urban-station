@@ -1,4 +1,5 @@
 import type { Core } from '@strapi/strapi';
+import { enSlug } from '../src/outils';
 
 const allowedMediaTypes = [
   'image/*',
@@ -26,21 +27,6 @@ const deniedTypes = [
   'application/x-mach-binary',
 ];
 
-/**
- * Nettoyage des textes repris dans les URL (Webtools) : minuscules, sans accents,
- * tout autre caractère remplacé par un tiret. « L'Été à Paris 12e » → l-ete-a-paris-12e.
- * Remplace le nettoyage par défaut de Webtools, qui coupe « 12e » en « 12-e ».
- */
-const nettoyerPourUrl = (texte: string) =>
-  texte
-    .toLowerCase()
-    .replace(/œ/g, 'oe')
-    .replace(/æ/g, 'ae')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin => ({
   // Assistant IA des champs (plugin local, voir src/plugins/ai-field-assistant/README.md).
   // Les clés API se saisissent dans Réglages › Assistant IA ; à défaut, celles-ci sont utilisées.
@@ -54,10 +40,11 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
       },
     },
   },
-  // URL des pages : voir src/urls.ts
+  // URL des pages : voir src/urls.ts. enSlug remplace le nettoyage par défaut de Webtools,
+  // qui coupe « 12e » en « 12-e ».
   webtools: {
     config: {
-      slugify: nettoyerPourUrl,
+      slugify: enSlug,
     },
   },
   'users-permissions': {

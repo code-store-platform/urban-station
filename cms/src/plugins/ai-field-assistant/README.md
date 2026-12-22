@@ -31,12 +31,14 @@ Le projet doit déclarer ces dépendances (déjà faites ici) : `ai`, `@ai-sdk/a
 Pour chaque fournisseur (Anthropic, OpenAI) :
 
 - **Activé** : un fournisseur désactivé n'est jamais appelé. Saisir la première clé d'un fournisseur l'active. S'il n'y a pas encore de clé pour le fournisseur par défaut, celui-ci devient aussi le fournisseur par défaut. Un avertissement apparaît si le fournisseur par défaut n'a pas de clé ou n'est pas activé.
-- **Clé API** : elle est chiffrée avec `ENCRYPTION_KEY` puis stockée côté serveur, dans le magasin du plugin. Elle n'est jamais renvoyée au navigateur, qui voit seulement « clé enregistrée (…1234) ». Une clé saisie ici est prioritaire sur la variable d'environnement.
+- **Clé API** : elle est chiffrée avec `ENCRYPTION_KEY` puis stockée côté serveur, dans le magasin du plugin. Elle n'est jamais renvoyée au navigateur, qui voit seulement « clé enregistrée (…1234) ». Une clé saisie ici est prioritaire sur la variable d'environnement. La clé de la variable d'environnement ne sert qu'avec l'adresse officielle du fournisseur.
 - **Modèles proposés** et **modèle par défaut** : la liste est libre (tapez un nom puis Entrée). Le menu « Ajouter un modèle disponible » liste les modèles de texte proposés par le fournisseur pour cette clé, du plus récent au plus ancien. Cette liste est lue à l'ouverture de la page et après chaque test ; l'appel est gratuit et ne consomme aucun jeton. Un modèle de votre liste absent de celle du fournisseur est signalé.
-- **Adresse de l'API** (facultatif) : pour un proxy ou un service compatible. Laissez vide pour l'adresse officielle.
+- **Adresse de l'API** (facultatif) : pour un proxy ou un service compatible. Laissez vide pour l'adresse officielle. Passer à une autre adresse que l'adresse officielle demande de saisir la clé à utiliser avec elle, dans la même opération (essai ou enregistrement) : une clé déjà connue du serveur n'est jamais envoyée à une nouvelle adresse. Revenir à l'adresse officielle ne demande rien.
 - **Tester la connexion** : utilise les valeurs saisies, même non enregistrées (clé, adresse, modèle par défaut). Le test lit la liste des modèles, puis envoie un appel minimal au modèle par défaut. Rien n'est enregistré : cliquez ensuite sur « Enregistrer ».
 
-Section **Limites** : nombre maximal d'images envoyées par génération (4 par défaut), délai maximal d'une génération (60 s), taille maximale d'un champ source (20 000 caractères).
+Section **Limites** : nombre maximal d'images envoyées par génération (4 par défaut, de 0 à 10), délai maximal **par appel** au modèle (60 s, de 10 à 300 ; une relance a droit au même délai), taille maximale d'un champ source (20 000 caractères, de 1 000 à 200 000). Une valeur hors de ces bornes est refusée à l'enregistrement.
+
+Modèles OpenAI qui raisonnent (`gpt-5`, `o4-mini`…) : l'assistant leur demande un effort de raisonnement faible et ajoute une marge au nombre de jetons de sortie, car leur raisonnement est compté dedans. Les modèles que le catalogue de `@ai-sdk/openai` déclare sans raisonnement ne sont pas concernés.
 
 ## Réglages › Assistant IA › Règles de génération
 
@@ -73,13 +75,17 @@ Dans les listes générées (une liste de sources, par exemple), une adresse web
 
 ## Permissions
 
-Le plugin déclare trois actions, à cocher dans la fiche de chaque rôle (**Réglages › Rôles**, onglet **Plugins**) :
+Le plugin déclare cinq actions, à cocher dans la fiche de chaque rôle (**Réglages › Rôles**, onglet **Plugins**) :
 
-- *Lire les réglages et les règles* : donne accès aux pages de Réglages.
-- *Modifier les réglages et les règles* : clés, modèles, règles, test de connexion.
+- *Lire les fournisseurs et les limites* : donne accès à la page Fournisseurs et modèles.
+- *Modifier les fournisseurs, les clés et les limites* : clés, adresses, modèles, limites, test de connexion.
+- *Lire les règles de génération* : donne accès à la page Règles de génération (elle montre les fournisseurs et leurs modèles, jamais les clés ni les adresses).
+- *Modifier les règles de génération* : créer, modifier, supprimer des règles.
 - *Générer des contenus dans le Content Manager* : fait apparaître les boutons.
 
-Le serveur vérifie en plus les droits du Content Manager pour chaque génération : **modifier** le champ cible (créer, pour une nouvelle entrée ; pour un champ de bloc, la zone dynamique entière, qui est un seul champ pour Strapi), **lire** chaque champ source et chaque champ cité dans un jeton, lire les types liés pour les relations et la médiathèque pour les images. Pour un champ image, il faut lire le champ et **modifier les fichiers de la médiathèque** ; la route de la médiathèque refait son propre contrôle à l'enregistrement. Si un droit manque, le bouton n'apparaît pas pour ce champ. Le contrôle est refait à chaque génération : un appel direct à l'API est refusé de la même façon.
+On peut ainsi confier les règles sans donner la main sur les clés. Le super administrateur a tous ces droits ; pour les autres rôles, les droits sur les règles se cochent à part.
+
+Le serveur vérifie en plus les droits du Content Manager pour chaque génération : **modifier** le champ cible (créer, pour une nouvelle entrée ; pour un champ de bloc, la zone dynamique entière, qui est un seul champ pour Strapi), **lire** chaque champ source et chaque champ cité dans un jeton, lire les types liés pour les relations et la médiathèque pour les images. Pour un champ image, il faut lire le champ et **modifier les fichiers de la médiathèque** ; la route de la médiathèque refait son propre contrôle à l'enregistrement. Si un droit manque, le bouton n'apparaît pas pour ce champ ; la fenêtre « Remplir les champs vides » indique lesquels. Le contrôle est refait à chaque génération : un appel direct à l'API est refusé de la même façon.
 
 ## Validation et erreurs
 
@@ -110,8 +116,10 @@ server/            CommonJS, chargé par Strapi
     droits.js      contrôle des droits du Content Manager
     contexte.js    sources, jetons et images à partir du formulaire
     fournisseurs.js   création des modèles Vercel AI SDK
-    generation.js  appel au modèle, validation, relance, erreurs
-  utils/markdown.js   Markdown ⇄ blocs Strapi
+    generation.js  demande au modèle, une fonction par type de sortie, relance, erreurs
+  utils/
+    markdown.js    Markdown ⇄ blocs Strapi
+    sortie.js      consignes de sortie, schémas, nettoyage et contrôle des réponses (fonctions pures)
 admin/src/         React + Strapi Design System
   index.tsx        enregistrement : liens de Réglages, boutons, action groupée
   pages/           Fournisseurs.tsx, Regles.tsx

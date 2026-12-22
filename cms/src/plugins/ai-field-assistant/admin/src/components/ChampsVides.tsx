@@ -43,6 +43,16 @@ const ContenuChampsVides = ({ onClose }: { onClose: () => void }) => {
   const [etats, setEtats] = React.useState<Record<string, Etat>>({});
   const [phase, setPhase] = React.useState<'choix' | 'enCours' | 'fini'>('choix');
   const arret = React.useRef(false);
+  const fermee = React.useRef(false);
+
+  // Fenêtre fermée (Échap, clic à côté, croix) : plus aucun appel, plus rien d'injecté
+  React.useEffect(
+    () => () => {
+      fermee.current = true;
+      arret.current = true;
+    },
+    []
+  );
 
   // La liste est figée à l'ouverture, dès que les règles sont connues
   React.useEffect(() => {
@@ -73,15 +83,17 @@ const ContenuChampsVides = ({ onClose }: { onClose: () => void }) => {
       marquer(cle, { etat: 'enCours' });
       try {
         const resultat = await generer(regle, valeurs, instance !== undefined ? { instance } : {});
+        if (fermee.current) return;
         const valeur = valeurAInjecter(lireChemin(valeurs, chemin), resultat.valeur, resultat.type, resultat.repetable);
         form.onChange(chemin, valeur);
         valeurs = ecrireChemin(valeurs, chemin, valeur);
         marquer(cle, { etat: 'fait', message: resultat.avertissements.join(' ') || undefined });
       } catch (erreur) {
+        if (fermee.current) return;
         marquer(cle, { etat: 'echec', message: messageDErreur(erreur, t('champ.erreur')) });
       }
     }
-    setPhase('fini');
+    if (!fermee.current) setPhase('fini');
   };
 
   const basculer = (id: string, coche: boolean) =>
@@ -139,6 +151,12 @@ const ContenuChampsVides = ({ onClose }: { onClose: () => void }) => {
                     <Box paddingLeft={6} paddingTop={1}>
                       <Typography variant="pi" textColor={etat.etat === 'echec' ? 'danger600' : 'warning600'}>
                         {etat.message}
+                      </Typography>
+                    </Box>
+                  ) : !regle.utilisable && regle.manques.length ? (
+                    <Box paddingLeft={6} paddingTop={1}>
+                      <Typography variant="pi" textColor="neutral500">
+                        {t('champ.interdit', { manques: regle.manques.join(', ') })}
                       </Typography>
                     </Box>
                   ) : null}

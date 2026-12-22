@@ -1,4 +1,5 @@
 import type { Core } from '@strapi/strapi';
+import { LIEU, peutModifier, reglagesDuProjet, URL_ALIAS, type Operation } from './outils';
 
 /**
  * URL des pages, sur le principe de Pathauto (Drupal), avec le plugin Webtools.
@@ -22,7 +23,6 @@ import type { Core } from '@strapi/strapi';
  * Type d'événement, Offre de bureaux).
  */
 
-const UID_URL = 'plugin::webtools.url-alias';
 const UID_PATTERN = 'plugin::webtools.url-pattern';
 
 /**
@@ -31,17 +31,14 @@ const UID_PATTERN = 'plugin::webtools.url-pattern';
  * Une relation multiple se lit avec un rang : rubriques[0] est la première rubrique ;
  * une relation simple, directement : lieu.slug.
  */
-export const PATTERNS_PAR_DEFAUT: Record<string, string> = {
+const PATTERNS_PAR_DEFAUT: Record<string, string> = {
   'api::rubrique.rubrique': '/[slug]',
   'api::article.article': '/[rubriques[0].slug]/[titre]',
-  'api::lieu.lieu': '/lieux/[nom]',
+  [LIEU]: '/lieux/[slug]',
   'api::espace.espace': '/reserver-une-salle-organiser-evenement/nos-lieux/[lieu.slug]/[slug]',
   'api::type-evenement.type-evenement': '/reserver-une-salle-organiser-evenement/[slug]',
   'api::offre-bureaux.offre-bureaux': '/bureaux/louer-un-bureau-[lieu.slug]/[nom]',
 };
-
-/** Les types servis au premier démarrage, avant que chaque type ne soit suivi séparément. */
-const TYPES_DU_PREMIER_DEMARRAGE = ['api::rubrique.rubrique', 'api::article.article', 'api::lieu.lieu'];
 
 const aUneUrl = (strapi: Core.Strapi, uid: string) =>
   (strapi.contentTypes as Record<string, any>)[uid]?.pluginOptions?.webtools?.enabled === true;
@@ -56,12 +53,8 @@ const aUneUrl = (strapi: Core.Strapi, uid: string) =>
  */
 export const figerLesUrl = (strapi: Core.Strapi) => {
   strapi.documents.use(async (contexte, next) => {
-    const { uid, action, params } = contexte as {
-      uid: string;
-      action: string;
-      params: { documentId?: string; data?: Record<string, unknown> };
-    };
-    if (uid === UID_URL && (action === 'create' || action === 'update') && params.data) {
+    const { uid, action, params } = contexte as Operation;
+    if (uid === URL_ALIAS && (action === 'create' || action === 'update') && params.data) {
       // Figée (generated = false), sauf si elle est encore incomplète.
       params.data.generated = await estIncomplete(strapi, params);
     }
@@ -72,20 +65,25 @@ export const figerLesUrl = (strapi: Core.Strapi) => {
 const echapper = (texte: string) => texte.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
- * Exception : une URL à laquelle manque une relation obligatoire de son pattern n'est
- * pas encore figée. Un espace enregistré avant d'avoir choisi son lieu recevrait sinon,
- * pour toujours, /…/nos-lieux/salle au lieu de /…/nos-lieux/lieu/salle. Une telle URL
- * reste « générée » : Webtools la recalcule aux enregistrements suivants, et elle se fige
- * dès qu'elle est complète. Une relation facultative (la rubrique d'un article) ne compte pas.
+ * Exception : une URL encore incomplète n'est pas figée. Elle reste « générée » : Webtools la
+ * recalcule aux enregistrements suivants, et elle se fige dès qu'elle est complète. C'est le cas :
+ *  - quand un champ du pattern est vide (/bureaux/null), ou qu'un lieu enregistré sans nom
+ *    n'a que le slug provisoire donné par Strapi (/lieux/lieu, /lieux/lieu-1) ;
+ *  - quand il manque une relation obligatoire du pattern. Un espace enregistré avant d'avoir
+ *    choisi son lieu garderait sinon, pour toujours, une adresse sans lieu. Une relation
+ *    facultative (la rubrique d'un article) ne compte pas.
  */
-const estIncomplete = async (strapi: Core.Strapi, params: { documentId?: string; data?: Record<string, unknown> }) => {
+const estIncomplete = async (strapi: Core.Strapi, params: Operation['params']) => {
   const chemin = params.data?.url_path;
   let type = params.data?.contenttype;
   if (typeof type !== 'string' && params.documentId) {
     // Régénération à la demande : seule l'adresse est envoyée, le type se lit sur l'URL enregistrée.
-    type = (await strapi.db.query(UID_URL as any).findOne({ where: { documentId: params.documentId }, select: ['contenttype'] }))?.contenttype;
+    type = (await strapi.db.query(URL_ALIAS).findOne({ where: { documentId: params.documentId }, select: ['contenttype'] }))?.contenttype;
   }
   if (typeof chemin !== 'string' || typeof type !== 'string') return false;
+
+  const provisoire = type === LIEU ? /^(null|undefined|lieu)(-\d+)?$/ : /^(null|undefined)(-\d+)?$/;
+  if (chemin.split('/').some((segment) => provisoire.test(segment))) return true;
 
   const service = strapi.plugin('webtools').service('url-pattern');
   const [pattern]: string[] = await service.findByUid(type);
@@ -108,7 +106,7 @@ const estIncomplete = async (strapi: Core.Strapi, params: { documentId?: string;
  * garantie par Webtools au moment de l'écriture. Renvoie null si le contenu
  * n'existe pas ou n'a pas encore d'URL.
  */
-export const regenererUrl = async (strapi: Core.Strapi, uid: string, documentId: string): Promise<string | null> => {
+const regenererUrl = async (strapi: Core.Strapi, uid: string, documentId: string): Promise<string | null> => {
   const patterns = strapi.plugin('webtools').service('url-pattern');
   // Les contenus ne sont pas traduits : un seul pattern s'applique par type.
   const [pattern] = await patterns.findByUid(uid);
@@ -121,7 +119,7 @@ export const regenererUrl = async (strapi: Core.Strapi, uid: string, documentId:
   const url = (contenu as any)?.url_alias?.[0];
   if (!url) return null;
 
-  const enregistree = await strapi.documents(UID_URL as any).update({
+  const enregistree = await strapi.documents(URL_ALIAS as any).update({
     documentId: url.documentId,
     locale: url.locale,
     data: { url_path: patterns.resolvePattern(uid, contenu, pattern) },
@@ -143,10 +141,7 @@ export const exposerLaRegeneration = (strapi: Core.Strapi) => {
           if (typeof model !== 'string' || typeof documentId !== 'string' || !aUneUrl(strapi, model)) {
             return ctx.badRequest("Ce type de contenu n'a pas d'URL.");
           }
-          // Même droit que pour modifier le contenu lui-même.
-          if (ctx.state.userAbility?.cannot('plugin::content-manager.explorer.update', model)) {
-            return ctx.forbidden();
-          }
+          if (!(await peutModifier(strapi, ctx, model, documentId))) return ctx.forbidden();
           const url = await regenererUrl(strapi, model, documentId);
           if (url === null) return ctx.notFound("Ce contenu n'a pas encore d'URL : enregistrez-le d'abord.");
           ctx.body = { url };
@@ -164,13 +159,11 @@ export const exposerLaRegeneration = (strapi: Core.Strapi) => {
  * Le réglage « patterns-url » liste les types déjà servis : un type ajouté au modèle
  * après coup reçoit son pattern au démarrage suivant. Un pattern déjà présent (posé ou
  * modifié dans l'admin) n'est jamais remplacé, et un pattern supprimé n'est pas reposé.
- * Une base plus ancienne porte la valeur true : seuls les trois premiers types y étaient servis.
  */
 export const installerLesPatterns = async (strapi: Core.Strapi) => {
   if (!strapi.plugin('webtools')) return;
-  const reglages = strapi.store({ type: 'core', name: 'urban-station' });
-  const enregistre = await reglages.get({ key: 'patterns-url' });
-  const servis: string[] = enregistre === true ? TYPES_DU_PREMIER_DEMARRAGE : Array.isArray(enregistre) ? enregistre : [];
+  const reglages = reglagesDuProjet(strapi);
+  const servis = ((await reglages.get({ key: 'patterns-url' })) as string[] | null) ?? [];
   const aServir = Object.keys(PATTERNS_PAR_DEFAUT).filter((uid) => !servis.includes(uid) && aUneUrl(strapi, uid));
   if (aServir.length === 0) return;
 

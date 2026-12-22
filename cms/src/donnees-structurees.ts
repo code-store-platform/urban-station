@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { Core } from '@strapi/strapi';
+import { ACTIONS_SUIVIES, distanceEnMetres, estLocalise, estUnePhoto, LIEU, URL_ALIAS, type Operation } from './outils';
 import { titreAutomatiqueDuLieu } from './referencement';
 
 /**
@@ -17,7 +18,6 @@ import { titreAutomatiqueDuLieu } from './referencement';
  * Le site n'a qu'à insérer le JSON dans la page (<script type="application/ld+json">).
  */
 
-const LIEU = 'api::lieu.lieu';
 const BLOC = 'seo.donnees-structurees';
 
 /** Adresse publique du site : les pages des lieux y sont publiées. */
@@ -27,16 +27,6 @@ const SITE_URL = (process.env.SITE_URL || 'https://urban-station.onrender.com').
 const urlDesMedias = (strapi: Core.Strapi) => String(process.env.MEDIAS_URL || strapi.config.get('server.absoluteUrl') || '').replace(/\/+$/, '');
 
 const ORGANISATION = { '@type': 'Organization', '@id': `${SITE_URL}/#organisation`, name: 'Urban Station', url: `${SITE_URL}/` };
-
-const estNombre = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
-
-const distanceEnMetres = (a: { latitude: number; longitude: number }, b: { latitude: number; longitude: number }) => {
-  const rad = (x: number) => (x * Math.PI) / 180;
-  const h =
-    Math.sin(rad(b.latitude - a.latitude) / 2) ** 2 +
-    Math.cos(rad(a.latitude)) * Math.cos(rad(b.latitude)) * Math.sin(rad(b.longitude - a.longitude) / 2) ** 2;
-  return Math.round(2 * 6371000 * Math.asin(Math.sqrt(h)));
-};
 
 const urlAbsolue = (url: string | null | undefined, base: string) =>
   !url ? null : /^https?:\/\//.test(url) ? url : `${base}${url.startsWith('/') ? '' : '/'}${url}`;
@@ -96,13 +86,12 @@ const POPULATE = {
   galerie: true,
   stations: { populate: { lignes: { select: ['nom'] } } },
   services: { select: ['nom'] },
+  equipements: { select: ['nom'] },
   rubriques: { select: ['nom'] },
   seo: true,
   url_alias: { select: ['url_path'] },
   donneesStructurees: true,
 };
-
-const URL_ALIAS = 'plugin::webtools.url-alias';
 
 /**
  * Chemin de la page du lieu (/lieux/espace-rapee) : son URL Webtools. À la création,
@@ -115,25 +104,26 @@ const cheminDeLaPage = async (strapi: Core.Strapi, lieu: any): Promise<string | 
     const patterns = strapi.plugin('webtools')?.service('url-pattern');
     const [pattern] = (await patterns?.findByUid(LIEU)) ?? [];
     return pattern ? patterns.resolvePattern(LIEU, lieu, pattern) || null : null;
-  } catch {
+  } catch (erreur) {
+    strapi.log.warn(`Adresse de la page du lieu « ${lieu.nom ?? lieu.documentId} » inconnue pour ses données structurées : ${(erreur as Error).message}`);
     return null;
   }
 };
 
 /** JSON-LD d'une version du lieu (chargée avec POPULATE), publiée à l'adresse chemin. */
-export const genererDonneesStructurees = (lieu: any, urlMedias: string, chemin: string | null) => {
+const genererDonneesStructurees = (lieu: any, urlMedias: string, chemin: string | null) => {
   const geo = lieu.geo ?? {};
   const adresse = lieu.adresse ?? {};
   const url = chemin ? `${SITE_URL}${chemin}` : null;
   const idLieu = `${url ?? `${SITE_URL}/lieux/${lieu.slug}`}#lieu`;
-  const position = estNombre(adresse.latitude) && estNombre(adresse.longitude);
+  const position = estLocalise(adresse);
 
   const images = [lieu.mediaPrincipal, ...(lieu.galerie ?? [])]
-    .filter((m: any) => /^image\/(?!svg)/.test(m?.mime ?? ''))
+    .filter(estUnePhoto)
     .map((m: any) => urlAbsolue(m.url, urlMedias));
   const stations = (lieu.stations ?? []).map((s: any) => {
     const lignes = (s.lignes ?? []).map((l: any) => l.nom).join(', ');
-    const metres = position && estNombre(s.latitude) && estNombre(s.longitude) ? distanceEnMetres(adresse, s) : null;
+    const metres = position && estLocalise(s) ? distanceEnMetres(adresse, s) : null;
     return `${s.nom}${lignes ? ` (${lignes})` : ''}${metres !== null ? `, à ${metres} m` : ''}`;
   });
   const faq = (geo.faq ?? []).filter((q: any) => q?.question && q?.reponse);
@@ -201,7 +191,7 @@ export const genererDonneesStructurees = (lieu: any, urlMedias: string, chemin: 
  * Recalcule les données structurées de toutes les versions (brouillon et publiée) d'un
  * lieu dont l'option est activée. Renvoie, par identifiant de version, le JSON écrit.
  */
-export const synchroniserDonneesStructurees = async (strapi: Core.Strapi, documentId: string) => {
+const synchroniserDonneesStructurees = async (strapi: Core.Strapi, documentId: string) => {
   const versions: any[] = await strapi.db.query(LIEU).findMany({ where: { documentId }, populate: POPULATE as any });
   const ecrits = new Map<number, unknown>();
   for (const version of versions) {
@@ -216,8 +206,6 @@ export const synchroniserDonneesStructurees = async (strapi: Core.Strapi, docume
   }
   return ecrits;
 };
-
-const ACTIONS_SUIVIES = ['create', 'update', 'clone', 'publish', 'discardDraft'];
 
 /** À appeler dans register(). */
 export const brancherDonneesStructurees = (strapi: Core.Strapi) => {
@@ -236,7 +224,7 @@ export const brancherDonneesStructurees = (strapi: Core.Strapi) => {
       return alias;
     }
     if (contexte.uid !== LIEU) return suivant();
-    const { action, params } = contexte as unknown as { action: string; params: { documentId?: string; data?: Record<string, any> } };
+    const { action, params } = contexte as Operation;
     const data = params?.data;
 
     if (data && (action === 'create' || action === 'update')) {

@@ -15,7 +15,7 @@ const reglages = {
     ctx.body = { data: await service('reglages').lirePublics() };
   },
   async enregistrer(ctx) {
-    ctx.body = { data: await service('reglages').enregistrer(ctx.request.body?.data ?? ctx.request.body) };
+    ctx.body = { data: await service('reglages').enregistrer(ctx.request.body) };
   },
   // Essais avec les valeurs saisies, même non enregistrées. La clé éventuelle ne sert
   // qu'à cet appel : elle n'est ni stockée, ni journalisée, ni renvoyée.
@@ -37,16 +37,20 @@ const avecEtat = (regle) => ({ ...regle, aRevoir: service('regles').etat(regle) 
 const regles = {
   async lister(ctx) {
     const r = service('regles');
+    // Formats de sortie permis pour chaque champ cible, pour que l'admin n'ait pas à les recalculer
+    const typesDeContenu = service('schema')
+      .decrire()
+      .map((type) => ({ ...type, champs: type.champs.map((c) => (c.cible ? { ...c, formats: r.formatsPour(c.type) } : c)) }));
     ctx.body = {
       data: (await r.lister()).map(avecEtat),
-      meta: { typesDeContenu: service('schema').decrire(), formats: r.FORMATS, jetonsIntegres: r.JETONS_INTEGRES },
+      meta: { typesDeContenu, jetonsIntegres: r.JETONS_INTEGRES, ...(await service('reglages').lireFournisseurs()) },
     };
   },
   async creer(ctx) {
-    ctx.body = { data: avecEtat(await service('regles').creer(ctx.request.body?.data ?? ctx.request.body)) };
+    ctx.body = { data: avecEtat(await service('regles').creer(ctx.request.body)) };
   },
   async modifier(ctx) {
-    ctx.body = { data: avecEtat(await service('regles').modifier(ctx.params.id, ctx.request.body?.data ?? ctx.request.body)) };
+    ctx.body = { data: avecEtat(await service('regles').modifier(ctx.params.id, ctx.request.body)) };
   },
   async supprimer(ctx) {
     await service('regles').supprimer(ctx.params.id);
@@ -70,7 +74,6 @@ const assistant = {
       data: liste.map((regle) => {
         const cible = s.resoudre(uid, regle.champ);
         const manques = service('droits').manques({ userAbility, regle, entite });
-        const lus = [...regle.sources, ...r.jetonsDe(regle.instructions).filter((j) => !r.JETONS_INTEGRES.includes(j))];
         // Composant imbriqué (« geo.faq ») : l'admin le repère par son composant parent, s'il est unique
         const composantParent = cible.genre === 'composant' && cible.attribut.type === 'component' && s.emploisDuComposant(uid, cible.composant) === 1 ? cible.composant : null;
         return {
@@ -78,15 +81,12 @@ const assistant = {
           nom: regle.nom,
           champ: regle.champ,
           type: cible.attribut.type,
-          genre: cible.genre,
           composantParent,
-          repetable: Boolean(cible.attribut.repeatable),
           // Règle de bloc : vaut pour chaque bloc de ce composant dans la zone dynamique
           zone: cible.genre === 'zone' ? { racine: cible.racine, composant: cible.composant, enfant: cible.enfant } : null,
-          multiple: Boolean(cible.attribut.multiple),
           champsVides: regle.champsVides && cible.attribut.type !== 'media',
           // Seules ces racines du formulaire sont envoyées à la génération
-          racines: [...new Set([regle.champ, ...lus].map((chemin) => chemin.split('.')[0]))],
+          racines: [...new Set([regle.champ, ...r.champsLus(regle)].map((chemin) => chemin.split('.')[0]))],
           utilisable: manques.length === 0,
           manques,
         };

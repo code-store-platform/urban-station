@@ -80,6 +80,13 @@ module.exports = ({ strapi }) => {
   };
 
   /**
+   * Le champ d'un composant est-il produit par le modèle (et donc soumis au droit d'écriture) ?
+   * Seul critère « générable » du plugin : schéma demandé au modèle, droits, composants proposés.
+   */
+  const estGenere = (nom, attribut) =>
+    !ATTRIBUTS_SYSTEME.includes(nom) && TYPES_DANS_UN_COMPOSANT.includes(attribut.type) && !attribut.private && attribut.pluginOptions?.['content-manager']?.visible !== false;
+
+  /**
    * Le champ peut-il recevoir une valeur générée ? Champs du type de contenu, champs d'un
    * composant simple (« seo.metaDescription », ou la liste « geo.faq »), champs texte d'un
    * bloc de zone dynamique, et champs média d'images (texte alternatif et légende).
@@ -126,8 +133,7 @@ module.exports = ({ strapi }) => {
   };
 
   /** Un composant est générable s'il a au moins un champ que le modèle sait produire. */
-  const composantGenerable = (uid) =>
-    Object.entries(strapi.components[uid]?.attributes ?? {}).some(([nom, a]) => !ATTRIBUTS_SYSTEME.includes(nom) && TYPES_DANS_UN_COMPOSANT.includes(a.type));
+  const composantGenerable = (uid) => Object.entries(strapi.components[uid]?.attributes ?? {}).some(([nom, a]) => estGenere(nom, a));
 
   /** Longueur maximale imposée par le modèle de données (un champ « string » est un varchar(255)). */
   const longueurDuSchema = (attribut) => {
@@ -140,7 +146,6 @@ module.exports = ({ strapi }) => {
     type: attribut.type,
     ...(attribut.type === 'media' ? { multiple: Boolean(attribut.multiple) } : {}),
     ...(attribut.type === 'component' ? { repetable: Boolean(attribut.repeatable), composant: attribut.component } : {}),
-    ...(attribut.type === 'enumeration' ? { valeurs: attribut.enum } : {}),
     ...(longueurDuSchema(attribut) ? { longueurMax: longueurDuSchema(attribut) } : {}),
     ...extra,
   });
@@ -165,7 +170,6 @@ module.exports = ({ strapi }) => {
                       cible: true,
                       source: false,
                       parent: nom,
-                      composantParent: uidComposant,
                       zone: true,
                       nomDuComposant: strapi.components[uidComposant]?.info?.displayName ?? uidComposant,
                       nomDuChamp: sousNom,
@@ -191,20 +195,16 @@ module.exports = ({ strapi }) => {
                   cible,
                   source,
                   parent: nom,
-                  ...(champ.composant ? { composantParent: champ.composant } : {}),
                   ...(champ.cibleRelation ? { relationVers: champ.cibleRelation } : {}),
                 })
               );
             }
           }
         }
-        return { uid: schema.uid, nom: schema.info?.displayName ?? schema.uid, genre: schema.kind, champs };
+        return { uid: schema.uid, nom: schema.info?.displayName ?? schema.uid, champs };
       })
       .sort((a, b) => a.nom.localeCompare(b.nom));
 
-  /** Le champ d'un composant est-il produit par le modèle (et donc soumis au droit d'écriture) ? */
-  const estGenere = (nom, attribut) =>
-    !ATTRIBUTS_SYSTEME.includes(nom) && TYPES_DANS_UN_COMPOSANT.includes(attribut.type) && !attribut.private && attribut.pluginOptions?.['content-manager']?.visible !== false;
 
   /**
    * Chemins des champs « feuilles » d'un composant, sur lesquels portent les droits par
@@ -221,5 +221,27 @@ module.exports = ({ strapi }) => {
     return chemins;
   };
 
-  return { resoudre, estCible, estSource, estGenere, feuilles, emploisDuComposant, longueurDuSchema, typeDeContenu, estMediaImage, TYPES_DANS_UN_COMPOSANT, ATTRIBUTS_SYSTEME, decrire };
+  /**
+   * Conditions qui désignent la version brouillon d'un document, dans sa langue : c'est elle
+   * qui est à l'écran dans le Content Manager.
+   */
+  const filtreDuBrouillon = (uid, locale) => {
+    const type = strapi.contentTypes[uid];
+    return {
+      ...(type?.options?.draftAndPublish ? { publishedAt: null } : {}),
+      ...(locale && type?.pluginOptions?.i18n?.localized ? { locale } : {}),
+    };
+  };
+
+  /** Configuration d'édition du Content Manager (aides, champ principal), ou null. */
+  const configuration = async (uid) => {
+    const cm = strapi.plugin('content-manager');
+    try {
+      return await (strapi.components[uid] ? cm.service('components') : cm.service('content-types')).findConfiguration({ uid });
+    } catch {
+      return null;
+    }
+  };
+
+  return { resoudre, estCible, estSource, estGenere, feuilles, emploisDuComposant, longueurDuSchema, typeDeContenu, filtreDuBrouillon, configuration, decrire };
 };

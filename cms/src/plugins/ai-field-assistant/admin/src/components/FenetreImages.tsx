@@ -31,7 +31,8 @@ export const FenetreImages = ({ regle, fichiers, onClose }: { regle: RegleUtilis
   const { form, generer } = useAssistant();
   const { put } = useFetchClient();
   const { toggleNotification } = useNotification();
-  const images = React.useMemo(() => fichiers.filter((f) => !f.mime || f.mime.startsWith('image/')), [fichiers]);
+  // fichiers : images du champ, déjà filtrées par le bouton ; figées à l'ouverture
+  const [images] = React.useState(fichiers);
   const [lignes, setLignes] = React.useState<Ligne[]>(() =>
     images.map((fichier) => {
       const actuel = { alternativeText: fichier.alternativeText ?? '', caption: fichier.caption ?? '' };

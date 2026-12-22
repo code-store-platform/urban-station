@@ -7,6 +7,7 @@ import {
   useFetchClient,
   useNotification,
 } from '@strapi/strapi/admin';
+import { messageDErreur } from '../outils';
 
 /**
  * Panneau « URL » de la fiche d'un contenu (colonne de droite).
@@ -68,8 +69,8 @@ const UrlDeLaPage = ({ model, documentId, version, modifie }: ProprietesUrl) => 
       const { data } = await post<{ url: string }>('/urban-station/url/regenerer', { model, documentId });
       toggleNotification({ type: 'success', message: data.url === url ? TEXTES.inchangee : TEXTES.regeneree });
       setUrl(data.url);
-    } catch {
-      toggleNotification({ type: 'danger', message: TEXTES.erreur });
+    } catch (erreur) {
+      toggleNotification({ type: 'danger', message: messageDErreur(erreur, TEXTES.erreur) });
     }
   };
 

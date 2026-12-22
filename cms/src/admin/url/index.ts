@@ -1,7 +1,6 @@
 import type { StrapiApp } from '@strapi/strapi/admin';
+import { modifierLesPanneaux } from '../outils';
 import { PanneauUrl } from './PanneauUrl';
-
-type Panneau = (...args: any[]) => unknown;
 
 /**
  * Remplace, dans la fiche d'un contenu, le panneau d'origine de Webtools (URL
@@ -12,15 +11,11 @@ type Panneau = (...args: any[]) => unknown;
  * reconnue, son panneau réapparaîtrait à côté du nôtre et un avertissement
  * s'afficherait dans la console du navigateur.
  */
-export const installerPanneauUrl = (app: StrapiApp) => {
-  const contentManager = app.getPlugin('content-manager') as unknown as {
-    apis: { addEditViewSidePanel: (modifier: (panneaux: Panneau[]) => Panneau[]) => void };
-  };
-  contentManager.apis.addEditViewSidePanel((panneaux) => {
+export const installerPanneauUrl = (app: StrapiApp) =>
+  modifierLesPanneaux(app, (panneaux) => {
     const autres = panneaux.filter((panneau) => !/webtools\/url-alias|webtoolsSidePanel/.test(String(panneau)));
     if (autres.length === panneaux.length) {
       console.warn("Urban Station : le panneau d'URL de Webtools n'a pas été reconnu, il reste affiché.");
     }
     return [...autres, PanneauUrl];
   });
-};

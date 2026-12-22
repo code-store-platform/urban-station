@@ -1,4 +1,5 @@
 import { Flex, Typography } from '@strapi/design-system';
+import { adresseDuMedia } from '../outils';
 
 type Media = {
   url?: string;
@@ -8,10 +9,6 @@ type Media = {
   alternativeText?: string | null;
   formats?: { thumbnail?: { url?: string } } | null;
 };
-
-/** Les fichiers de la médiathèque ont une adresse relative au serveur Strapi. */
-const adresse = (url: string) =>
-  url.startsWith('/') ? `${(window as unknown as { strapi?: { backendURL?: string } }).strapi?.backendURL ?? ''}${url}` : url;
 
 const CADRE = { width: 64, height: 44, borderRadius: 4, flexShrink: 0 } as const;
 
@@ -27,7 +24,7 @@ export const Vignette = ({ media }: { media?: Media | null }) => {
   if (media.mime?.startsWith('image/')) {
     return (
       <img
-        src={adresse(media.formats?.thumbnail?.url ?? media.url)}
+        src={adresseDuMedia(media.formats?.thumbnail?.url ?? media.url)}
         alt={media.alternativeText || media.name || ''}
         loading="lazy"
         style={{ ...CADRE, display: 'block', objectFit: 'cover' }}

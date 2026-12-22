@@ -75,7 +75,7 @@ const fr = {
   'fournisseurs.modelesAide': 'Tapez le nom d’un modèle puis Entrée pour l’ajouter.',
   'fournisseurs.modeleParDefaut': 'Modèle par défaut',
   'fournisseurs.url': 'Adresse de l’API (facultatif)',
-  'fournisseurs.urlAide': 'Pour un proxy ou une passerelle compatible. Laissez vide pour l’adresse officielle.',
+  'fournisseurs.urlAide': 'Pour un proxy ou une passerelle compatible. Laissez vide pour l’adresse officielle. Changer d’adresse demande de saisir aussi la clé à utiliser avec elle.',
   'fournisseurs.tester': 'Tester la connexion',
   'fournisseurs.testOk': '{fournisseur} répond ({modele}, {duree} ms).',
   'fournisseurs.testOkEnregistrer': '{fournisseur} répond ({modele}, {duree} ms). Pensez à enregistrer vos modifications.',
@@ -86,7 +86,7 @@ const fr = {
   'fournisseurs.parDefautSansCle': '{fournisseur} n’a pas de clé API ou n’est pas activé : les règles réglées sur « Par défaut » ne pourront pas générer.',
   'fournisseurs.limites': 'Limites',
   'fournisseurs.imagesMax': 'Images envoyées au plus par génération',
-  'fournisseurs.delai': 'Délai maximal d’une génération (secondes)',
+  'fournisseurs.delai': 'Délai maximal par appel au modèle (secondes)',
   'fournisseurs.caracteres': 'Caractères au plus par champ source',
 
   // Page Règles
@@ -142,6 +142,12 @@ const fr = {
   'format.markdown': 'Markdown',
   'format.html': 'HTML',
   'format.json': 'JSON',
+  'genre.chaqueBloc': '{type}, chaque bloc',
+  'genre.imagesCible': 'texte alternatif et légende des images',
+  'genre.images': 'images',
+  'genre.image': 'image',
+  'genre.composant': 'composant',
+  'genre.composantRepetable': 'composant répétable',
 };
 
 type Cle = keyof typeof fr;
@@ -209,7 +215,7 @@ const en: Record<Cle, string> = {
   'fournisseurs.modelesAide': 'Type a model name and press Enter to add it.',
   'fournisseurs.modeleParDefaut': 'Default model',
   'fournisseurs.url': 'API base URL (optional)',
-  'fournisseurs.urlAide': 'For a compatible proxy or gateway. Leave empty for the official endpoint.',
+  'fournisseurs.urlAide': 'For a compatible proxy or gateway. Leave empty for the official endpoint. Changing the URL requires entering the key to use with it.',
   'fournisseurs.tester': 'Test connection',
   'fournisseurs.testOk': '{fournisseur} answers ({modele}, {duree} ms).',
   'fournisseurs.testOkEnregistrer': '{fournisseur} answers ({modele}, {duree} ms). Remember to save your changes.',
@@ -220,7 +226,7 @@ const en: Record<Cle, string> = {
   'fournisseurs.parDefautSansCle': '{fournisseur} has no API key or is disabled: rules set to “Default” will not be able to generate.',
   'fournisseurs.limites': 'Limits',
   'fournisseurs.imagesMax': 'Maximum images sent per generation',
-  'fournisseurs.delai': 'Generation timeout (seconds)',
+  'fournisseurs.delai': 'Timeout per model call (seconds)',
   'fournisseurs.caracteres': 'Maximum characters per source field',
   'regles.titre': 'Generation rules',
   'regles.sousTitre': 'For each field, what the AI should produce and from which fields.',
@@ -272,6 +278,12 @@ const en: Record<Cle, string> = {
   'format.markdown': 'Markdown',
   'format.html': 'HTML',
   'format.json': 'JSON',
+  'genre.chaqueBloc': '{type}, each block',
+  'genre.imagesCible': 'alt text and caption of the images',
+  'genre.images': 'images',
+  'genre.image': 'image',
+  'genre.composant': 'component',
+  'genre.composantRepetable': 'repeatable component',
 };
 
 const prefixer = (textes: Record<string, string>) => Object.fromEntries(Object.entries(textes).map(([cle, valeur]) => [`${PLUGIN_ID}.${cle}`, valeur]));

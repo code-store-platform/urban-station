@@ -1,9 +1,10 @@
 'use strict';
 
 /**
- * Vérifie le modèle des espaces, offres de bureaux, témoignages et landings.
+ * Vérifie le modèle de contenu : lieux, espaces, offres de bureaux, témoignages, landings,
+ * dates de publication des articles et droits de la rédaction.
  *
- * Usage, depuis le dossier cms :   node scripts/verifier-espaces.js
+ * Usage, depuis le dossier cms :   npm run verifier
  *
  *  1. Crée un lieu et un espace (dispositions, équipements, services), puis contrôle
  *     l'URL et le méta-titre de l'espace, son suivi du nom du lieu, et le refus de
@@ -12,6 +13,10 @@
  *  3. Contrôle les champs de chaque section, puis enregistre, publie et relit une landing
  *     portant une section de chaque type et les six blocs existants ; constate qu'une
  *     section « Chiffres clés » d'un seul chiffre ne se publie pas.
+ *  4. Contrôle la date de publication des articles publiés par l'API, l'URL d'un lieu
+ *     enregistré sans nom, ses données structurées et le suivi de ses stations Vélib'.
+ *  5. Constate que le rôle Auteur ne peut modifier que ses contenus, et que les routes
+ *     d'administration de Webtools demandent un droit.
  *
  * Tout ce qui est créé porte « Essai vérif » dans son nom et est supprimé à la fin, même
  * en cas d'échec ; le script contrôle ensuite qu'il ne reste rien (contenus et URL).
@@ -24,14 +29,17 @@ const { createStrapi, compileStrapi } = require('@strapi/strapi');
 
 // Géocodage et autres appels sortants coupés : le lieu d'essai a déjà sa position.
 const fetchOrigine = globalThis.fetch;
+const appelsCoupes = [];
 globalThis.fetch = async (adresse, ...suite) => {
   const url = new URL(String(adresse?.url ?? adresse));
   if (['localhost', '127.0.0.1'].includes(url.hostname)) return fetchOrigine(adresse, ...suite);
+  appelsCoupes.push(url.hostname);
   throw new Error('appel réseau coupé pendant la vérification');
 };
 
 const ESSAI = 'Essai vérif';
 const T = {
+  article: 'api::article.article',
   lieu: 'api::lieu.lieu',
   espace: 'api::espace.espace',
   offre: 'api::offre-bureaux.offre-bureaux',
@@ -347,8 +355,7 @@ async function verifierLanding(strapi, ctx) {
     return;
   }
   if (await strapi.db.query(T.accueil).count({})) {
-    console.log('  – la page d’accueil existe déjà : elle n’est pas touchée, vérification sautée.');
-    verifier(false, 'landing vérifiable (page d’accueil encore vide)');
+    console.log('  – la page d’accueil existe déjà : elle n’est pas touchée, contrôles de la landing sautés.');
     return;
   }
 
@@ -409,6 +416,92 @@ async function verifierLanding(strapi, ctx) {
 }
 
 // ---------------------------------------------------------------------------
+// 4. Articles et lieux : valeurs calculées à l'enregistrement
+
+async function verifierValeursCalculees(strapi) {
+  console.log('\n4. Articles et lieux');
+  const aujourdHui = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+  const article = await creer(strapi, T.article, { titre: `${ESSAI} article`, slug: 'essai-verif-article', seo: { titreAuto: true, imageAuto: true } });
+  const modifier = (data) => strapi.documents(T.article).update({ documentId: article.documentId, status: 'published', data });
+  const dates = async () => {
+    const versions = await strapi.db.query(T.article).findMany({ where: { documentId: article.documentId }, select: ['datePublication'] });
+    return versions.map((version) => version.datePublication);
+  };
+  await modifier({ sousTitre: 'Un' });
+  const premieres = await dates();
+  verifier(premieres.length === 2 && premieres.every((date) => date === aujourdHui), 'article modifié et publié d’un coup (API) : daté du jour', premieres);
+  await modifier({ datePublication: '2024-05-06' });
+  await modifier({ sousTitre: 'Deux' });
+  const suivantes = await dates();
+  verifier(suivantes.length === 2 && suivantes.every((date) => date === '2024-05-06'), 'une date déjà posée ne change plus', suivantes);
+
+  const equipement = await creer(strapi, T.equipement, { nom: `${ESSAI} vidéoprojecteur` });
+  const station = (numero) => ({ numero, nom: `${ESSAI} station ${numero}`, latitude: 48.84, longitude: 2.37 });
+  const velib = () => appelsCoupes.filter((hote) => hote.includes('velib')).length;
+  const avant = velib();
+  const lieu = await creer(strapi, T.lieu, {
+    adresse: { rue: "2 rue de l'Essai", codePostal: '75012', ville: 'Paris', latitude: 48.84, longitude: 2.37 },
+    equipements: [equipement.documentId],
+    stationsVelib: ['99001', '99002', '99003'].map(station),
+    seo: { titreAuto: true, imageAuto: true },
+  });
+  verifier(velib() - avant === 1, 'données Vélib’ en panne : un seul essai pour trois stations', velib() - avant);
+  const enregistre = await strapi.documents(T.lieu).findOne({ documentId: lieu.documentId, populate: { stationsVelib: true } });
+  const appels = appelsCoupes.length;
+  await strapi.documents(T.lieu).update({ documentId: lieu.documentId, data: { stationsVelib: enregistre.stationsVelib } });
+  verifier(appelsCoupes.length === appels, 'stations Vélib’ inchangées : aucun appel extérieur', appelsCoupes.slice(appels));
+
+  const sansNom = await urlDe(strapi, T.lieu, lieu.documentId);
+  await strapi.documents(T.lieu).update({ documentId: lieu.documentId, data: { nom: `${ESSAI} halle`, slug: 'lieu-9' } });
+  const slugProvisoire = await urlDe(strapi, T.lieu, lieu.documentId);
+  await strapi.documents(T.lieu).update({ documentId: lieu.documentId, data: { slug: 'essai-verif-halle' } });
+  const complete = await urlDe(strapi, T.lieu, lieu.documentId);
+  verifier(sansNom?.startsWith('/lieux/null') && slugProvisoire?.startsWith('/lieux/lieu-9') && complete === '/lieux/essai-verif-halle', 'lieu enregistré sans nom : son URL se corrige quand son slug est renseigné', [sansNom, slugProvisoire, complete]);
+  await strapi.documents(T.lieu).update({ documentId: lieu.documentId, data: { slug: 'essai-verif-halle-bis' } });
+  verifier((await urlDe(strapi, T.lieu, lieu.documentId)) === complete, 'puis elle est figée');
+
+  const relu = await strapi.db.query(T.lieu).findOne({ where: { documentId: lieu.documentId }, populate: { donneesStructurees: true } });
+  verifier(JSON.stringify(relu?.donneesStructurees?.jsonLd ?? null).includes(`${ESSAI} vidéoprojecteur`), 'l’équipement du lieu figure dans ses données structurées');
+}
+
+// ---------------------------------------------------------------------------
+// 5. Droits de la rédaction
+
+async function verifierDroits(strapi) {
+  console.log('\n5. Droits');
+  // Les fonctions du projet, compilées par compileStrapi()
+  const { peutModifier } = require('../dist/src/outils');
+  const [compte] = await strapi.db.query('admin::user').findMany({ select: ['id'], limit: 1 });
+  if (!compte) {
+    console.log('  – aucun compte d’administration : contrôle des droits sauté.');
+    return;
+  }
+  const droitsDe = async (code) => {
+    const permissions = await strapi.db.query('admin::permission').findMany({ where: { role: { code } } });
+    // Prévue pour les jetons, cette fonction accepte une liste de droits : celle du rôle, appliquée au compte
+    return strapi.service('admin::permission').engine.generateTokenAbility(permissions, compte);
+  };
+  const ctx = async (code) => ({ state: { userAbility: await droitsDe(code) } });
+  const [auteur, editeur] = [await ctx('strapi-author'), await ctx('strapi-editor')];
+  const sien = await creer(strapi, T.article, { titre: `${ESSAI} article à soi`, slug: 'essai-verif-a-soi', createdBy: compte.id, seo: {} });
+  const autre = await creer(strapi, T.article, { titre: `${ESSAI} article d’un autre`, slug: 'essai-verif-autre', seo: {} });
+  verifier(await peutModifier(strapi, auteur, T.article, sien.documentId), 'un Auteur modifie ses articles');
+  verifier(!(await peutModifier(strapi, auteur, T.article, autre.documentId)), 'mais pas ceux des autres');
+  verifier(await peutModifier(strapi, editeur, T.article, autre.documentId), 'un Éditeur modifie tous les articles');
+  verifier(!(await peutModifier(strapi, { state: {} }, T.article, sien.documentId)), 'sans droits connus, tout est refusé');
+
+  const routes = strapi.plugin('webtools').routes.admin.routes;
+  const ouvertes = routes.filter((route) => !route.config?.policies?.length).map((route) => route.path);
+  verifier(
+    ouvertes.every((chemin) => chemin === '/url-alias/findFrom' || chemin.startsWith('/info/')) && routes.length > ouvertes.length,
+    `Webtools : ${routes.length - ouvertes.length} routes sur ${routes.length} demandent un droit, les autres ne donnent que des informations`,
+    ouvertes
+  );
+  const requis = ['plugin::webtools.settings.list', 'plugin::webtools.settings.patterns'];
+  verifier(requis.every((action) => auteur.state.userAbility.cannot(action)), 'un Auteur ne peut pas gérer les URL et les patterns');
+}
+
+// ---------------------------------------------------------------------------
 
 async function nettoyer(strapi) {
   for (const [uid, documentId] of [...crees].reverse()) {
@@ -429,6 +522,8 @@ async function main() {
     await verifierEspace(strapi, ctx);
     await verifierTemoignage(strapi, ctx);
     await verifierLanding(strapi, ctx);
+    await verifierValeursCalculees(strapi);
+    await verifierDroits(strapi);
   } catch (erreur) {
     verifier(false, `déroulement interrompu : ${erreur.message}`);
     console.error(erreur);

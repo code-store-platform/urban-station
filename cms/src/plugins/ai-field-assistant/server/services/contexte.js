@@ -10,7 +10,7 @@ const { blocsVersMarkdown } = require('../utils/markdown');
  *
  * - Relations : le formulaire ne contient que les ajouts et retraits en cours
  *   ({ connect, disconnect }) ; on part donc des liens enregistrés, on applique ces
- *   changements, puis on lit les contenus liés en base.
+ *   changements, puis on lit les contenus liés en base (brouillon, dans leur langue).
  * - Médias : seuls les identifiants du formulaire sont retenus ; fichiers, types et
  *   adresses sont relus dans la médiathèque (jamais d'adresse fournie par le navigateur).
  * - Images : envoyées au modèle (entrée multimodale), dans le format réduit le plus
@@ -26,6 +26,7 @@ const tronquer = (texte, max) => (texte.length > max ? `${texte.slice(0, max)}\n
 
 module.exports = ({ strapi }) => {
   const schema = () => strapi.plugin('ai-field-assistant').service('schema');
+  const droits = () => strapi.plugin('ai-field-assistant').service('droits');
 
   // --- Médias ---------------------------------------------------------------
 
@@ -64,13 +65,8 @@ module.exports = ({ strapi }) => {
   // --- Relations ------------------------------------------------------------
 
   const champPrincipal = async (uid) => {
-    try {
-      const config = await strapi.plugin('content-manager').service('content-types').findConfiguration({ uid });
-      const principal = config?.settings?.mainField;
-      if (principal && principal !== 'id') return principal;
-    } catch {
-      // configuration absente : repli ci-dessous
-    }
+    const principal = (await schema().configuration(uid))?.settings?.mainField;
+    if (principal && principal !== 'id') return principal;
     const attributs = strapi.contentTypes[uid]?.attributes ?? {};
     return Object.keys(attributs).find((nom) => ['string', 'text'].includes(attributs[nom].type)) ?? 'documentId';
   };
@@ -80,25 +76,26 @@ module.exports = ({ strapi }) => {
     const cle = `relation:${racine}`;
     if (cache.has(cle)) return cache.get(cle);
     const cibleUid = attribut.target;
-    const type = strapi.contentTypes[uid];
     let lies = [];
     if (documentId) {
-      const where = { documentId };
-      if (type.options?.draftAndPublish) where.publishedAt = null;
-      if (locale && type.pluginOptions?.i18n?.localized) where.locale = locale;
-      const entite = await strapi.db.query(uid).findOne({ where, populate: { [racine]: true } });
-      const enregistres = entite?.[racine];
+      const enregistres = (await droits().chargerEntite(uid, documentId, locale, { [racine]: true }))?.[racine];
       lies = Array.isArray(enregistres) ? enregistres : enregistres ? [enregistres] : [];
     }
     const valeur = valeurs?.[racine];
+    // Le Content Manager range l'identifiant et la langue d'un contenu ajouté dans apiData
     const parDocument = async (liste) => {
-      const ids = liste.map((x) => (estObjet(x) ? x.documentId : null)).filter((x) => typeof x === 'string').slice(0, 50);
-      if (!ids.length) return [];
-      const trouves = await strapi.db.query(cibleUid).findMany({ where: { documentId: { $in: ids } } });
-      return ids.map((id) => trouves.find((t) => t.documentId === id)).filter(Boolean);
+      const choisis = liste
+        .filter(estObjet)
+        .map((x) => ({ documentId: x.apiData?.documentId ?? x.documentId, locale: x.apiData?.locale ?? x.locale ?? locale }))
+        .filter((x) => typeof x.documentId === 'string' && x.documentId)
+        .slice(0, 50);
+      if (!choisis.length) return [];
+      const where = { $or: choisis.map((c) => ({ documentId: c.documentId, ...schema().filtreDuBrouillon(cibleUid, c.locale) })) };
+      const trouves = await strapi.db.query(cibleUid).findMany({ where });
+      return choisis.map((c) => trouves.find((t) => t.documentId === c.documentId && (!c.locale || !t.locale || t.locale === c.locale))).filter(Boolean);
     };
     if (estObjet(valeur) && (Array.isArray(valeur.connect) || Array.isArray(valeur.disconnect))) {
-      const retires = new Set((valeur.disconnect ?? []).map((x) => x?.documentId ?? x?.id));
+      const retires = new Set((valeur.disconnect ?? []).map((x) => x?.apiData?.documentId ?? x?.documentId ?? x?.id));
       lies = lies.filter((l) => !retires.has(l.documentId) && !retires.has(l.id));
       const ajoutes = await parDocument(valeur.connect ?? []);
       lies = [...lies, ...ajoutes.filter((a) => !lies.some((l) => l.documentId === a.documentId))];
@@ -265,5 +262,5 @@ module.exports = ({ strapi }) => {
     return { fichier, image: images[0] ?? null, avertissements };
   };
 
-  return { construire, lireChamp, contexteDuBloc, fichierCible, TYPES_IMAGES };
+  return { construire, lireChamp, contexteDuBloc, fichierCible };
 };

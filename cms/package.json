@@ -2,13 +2,12 @@
   "name": "cms",
   "version": "0.1.0",
   "private": true,
-  "description": "A Strapi application",
+  "description": "Back-office Strapi du site Urban Station",
   "scripts": {
     "blog:extraire": "node scripts/blog-extraire.js",
     "blog:importer": "node scripts/import-blog.js",
     "build": "strapi build",
     "console": "strapi console",
-    "deploy": "strapi deploy",
     "dev": "strapi develop",
     "develop": "strapi develop",
     "import:transports": "node scripts/import-transports.js",
@@ -16,13 +15,13 @@
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
     "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "verifier": "node scripts/verifier-espaces.js",
     "postinstall": "patch-package"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "4.0.121",
     "@ai-sdk/openai": "4.0.136",
     "@strapi/database": "5.67.0",
-    "@strapi/plugin-cloud": "5.67.0",
     "@strapi/plugin-color-picker": "5.67.0",
     "@strapi/plugin-users-permissions": "5.67.0",
     "@strapi/strapi": "5.67.0",
@@ -41,6 +40,7 @@
     "@types/node": "^22",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "htmlparser2": "6.1.0",
     "typescript": "^5"
   },
   "engines": {

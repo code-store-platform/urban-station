@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Box, Button, Checkbox, Flex, Loader, Modal, Typography } from '@strapi/design-system';
 import { Search } from '@strapi/icons';
 import { unstable_useContentManagerContext as useContentManagerContext, useFetchClient, useNotification } from '@strapi/strapi/admin';
+import { adresseDuMedia, messageDErreur } from '../outils';
 
 /**
  * Panneau « Comment s'y rendre » de la fiche d'un lieu (colonne de droite).
@@ -9,7 +10,7 @@ import { unstable_useContentManagerContext as useContentManagerContext, useFetch
  * Le bouton cherche, autour de l'adresse enregistrée, les stations de métro et RER
  * (base Strapi) et les arrêts de bus, stations Vélib' et parkings (OpenStreetMap).
  * Le contributeur coche ce qu'il garde, et la fiche (brouillon) est mise à jour.
- * La recherche et l'enregistrement se font côté serveur : voir src/acces.ts.
+ * La recherche et l'enregistrement se font côté serveur : voir src/acces-recherche.ts.
  */
 
 const LIEU = 'api::lieu.lieu';
@@ -56,18 +57,12 @@ const CATEGORIES: { cle: Categorie; titre: string }[] = [
   { cle: 'parkings', titre: 'Parkings' },
 ];
 
-const adresseComplete = (url: string) =>
-  url.startsWith('/') ? `${(window as unknown as { strapi?: { backendURL?: string } }).strapi?.backendURL ?? ''}${url}` : url;
-
-const messageDErreur = (erreur: unknown, defaut: string) =>
-  (erreur as { response?: { data?: { error?: { message?: string } } } })?.response?.data?.error?.message ?? defaut;
-
 /** Pictogrammes des lignes d'une station de métro ou RER. */
 const Pictos = ({ lignes }: { lignes: Ligne[] }) => (
   <Flex gap={1}>
     {lignes.map((ligne) =>
       ligne.icone ? (
-        <img key={ligne.nom} src={adresseComplete(ligne.icone)} alt={ligne.nom} title={ligne.nom} width={20} height={20} style={{ display: 'block' }} />
+        <img key={ligne.nom} src={adresseDuMedia(ligne.icone)} alt={ligne.nom} title={ligne.nom} width={20} height={20} style={{ display: 'block' }} />
       ) : (
         <Typography key={ligne.nom} variant="pi" fontWeight="bold">
           {ligne.numero}

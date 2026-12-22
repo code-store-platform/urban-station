@@ -1,4 +1,6 @@
 import type { Core } from '@strapi/strapi';
+import { ACTIONS_SUIVIES, estUnePhoto, LIEU, sansAccents, type Operation } from './outils';
+import { ligne, poserLesVues, type Vue } from './vues';
 
 /**
  * Bloc SEO : synchronisation du méta-titre et de l'image de partage.
@@ -10,7 +12,7 @@ import type { Core } from '@strapi/strapi';
  */
 
 /** « 75012 » → « Paris 12e », « 75001 » → « Paris 1er », « 75116 » → « Paris 16e » ; ailleurs, la ville. */
-export const villeEtArrondissement = (adresse?: { codePostal?: string | null; ville?: string | null } | null) => {
+const villeEtArrondissement = (adresse?: { codePostal?: string | null; ville?: string | null } | null) => {
   const ville = adresse?.ville?.trim() || null;
   const parisien = /^75(\d{3})$/.exec(String(adresse?.codePostal ?? '').trim());
   if (parisien && (!ville || /^paris\b/i.test(ville))) {
@@ -20,7 +22,7 @@ export const villeEtArrondissement = (adresse?: { codePostal?: string | null; vi
   return ville;
 };
 
-const simplifie = (texte: string) => texte.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const simplifie = (texte: string) => sansAccents(texte).trim();
 
 /**
  * Méta-titre automatique d'un lieu : « Espace Rapée — Gare de Lyon · Paris 12e ».
@@ -41,7 +43,7 @@ export const titreAutomatiqueDuLieu = (lieu: any): string | null => {
  * Méta-titre automatique d'un espace ou d'une offre de bureaux : « Salle Seine — Espace Rapée ».
  * Le nom du lieu n'est pas répété s'il figure déjà dans le nom. Le site ajoute « | Urban Station ».
  */
-export const titreAvecLeLieu = (version: any): string | null => {
+const titreAvecLeLieu = (version: any): string | null => {
   const nom = version?.nom?.trim();
   if (!nom) return null;
   const lieu = version.lieu?.nom?.trim();
@@ -52,9 +54,10 @@ export const titreAvecLeLieu = (version: any): string | null => {
  * Pour chaque type portant un bloc SEO : le champ qui sert de titre et, s'il existe, de visuel.
  * titreAutomatique remplace la simple copie du titre (il lit les champs chargés par populate).
  */
-export const SOURCES_SEO: Record<string, { titre: string; media?: string; populate?: Record<string, unknown>; titreAutomatique?: (version: any) => string | null }> = {
+type SourceSeo = { titre: string; media?: string; populate?: Record<string, unknown>; titreAutomatique?: (version: any) => string | null };
+const SOURCES_SEO: Record<string, SourceSeo> = {
   'api::article.article': { titre: 'titre', media: 'mediaPrincipal' },
-  'api::lieu.lieu': { titre: 'nom', media: 'mediaPrincipal', populate: { adresse: true, geo: true }, titreAutomatique: titreAutomatiqueDuLieu },
+  [LIEU]: { titre: 'nom', media: 'mediaPrincipal', populate: { adresse: true, geo: true }, titreAutomatique: titreAutomatiqueDuLieu },
   'api::rubrique.rubrique': { titre: 'nom' },
   'api::espace.espace': { titre: 'nom', media: 'mediaPrincipal', populate: { lieu: true }, titreAutomatique: titreAvecLeLieu },
   'api::offre-bureaux.offre-bureaux': { titre: 'nom', media: 'mediaPrincipal', populate: { lieu: true }, titreAutomatique: titreAvecLeLieu },
@@ -69,7 +72,6 @@ export const SOURCES_SEO: Record<string, { titre: string; media?: string; popula
  * Types dont le méta-titre automatique reprend le nom de leur lieu : un lieu renommé,
  * publié, dépublié ou supprimé fait recalculer celui de ses espaces et de ses offres.
  */
-const LIEU = 'api::lieu.lieu';
 const TYPES_RATTACHES_AU_LIEU = ['api::espace.espace', 'api::offre-bureaux.offre-bureaux'];
 const ACTIONS_DU_LIEU = ['update', 'publish', 'unpublish', 'discardDraft', 'delete'];
 
@@ -83,17 +85,11 @@ const rattachesAuLieu = async (strapi: Core.Strapi, documentId: string) => {
   return rattaches;
 };
 
-/** Opérations après lesquelles le bloc SEO peut ne plus correspondre au contenu. */
-const ACTIONS_SUIVIES = ['create', 'update', 'clone', 'publish', 'discardDraft'];
-
-/** Une vidéo ou un SVG ne peut pas servir d'image de partage sur les réseaux. */
-const estUneImageDePartage = (media: any) => /^image\/(?!svg)/.test(media?.mime ?? '');
-
 /**
  * Réaligne le bloc SEO de toutes les versions d'un document (brouillon et publiée).
  * Renvoie, par identifiant de version, les valeurs qui ont été corrigées.
  */
-export const synchroniserSeo = async (strapi: Core.Strapi, uid: string, documentId: string) => {
+const synchroniserSeo = async (strapi: Core.Strapi, uid: string, documentId: string) => {
   const source = SOURCES_SEO[uid];
   const versions: any[] = await strapi.db.query(uid).findMany({
     where: { documentId },
@@ -112,7 +108,7 @@ export const synchroniserSeo = async (strapi: Core.Strapi, uid: string, document
     }
     // Sans média principal sur le type (rubriques), l'image choisie à la main est conservée.
     if (seo.imageAuto !== false && source.media) {
-      const image = estUneImageDePartage(version[source.media]) ? version[source.media] : null;
+      const image = estUnePhoto(version[source.media]) ? version[source.media] : null;
       if ((seo.imagePartage?.id ?? null) !== (image?.id ?? null)) correction.imagePartage = image;
     }
     if (Object.keys(correction).length === 0) continue;
@@ -128,24 +124,25 @@ export const synchroniserSeo = async (strapi: Core.Strapi, uid: string, document
 /** À appeler dans register() : resynchronise le bloc SEO après chaque enregistrement. */
 export const brancherSynchronisationSeo = (strapi: Core.Strapi) => {
   strapi.documents.use(async (contexte, suivant) => {
+    const { uid, action, params } = contexte as Operation;
     // Lieu modifié : ses espaces et ses offres sont repérés avant (une suppression efface les liens).
-    const lieu = contexte.uid === LIEU && ACTIONS_DU_LIEU.includes(contexte.action) ? (contexte.params as { documentId?: string })?.documentId : undefined;
+    const lieu = uid === LIEU && ACTIONS_DU_LIEU.includes(action) ? params?.documentId : undefined;
     const rattaches = lieu ? await rattachesAuLieu(strapi, lieu) : [];
 
     const resultat: any = await suivant();
 
-    for (const [uid, documentId] of rattaches) {
+    for (const [type, documentId] of rattaches) {
       try {
-        await synchroniserSeo(strapi, uid, documentId);
+        await synchroniserSeo(strapi, type, documentId);
       } catch (erreur) {
-        strapi.log.error(`Synchronisation SEO impossible pour ${uid} ${documentId} : ${(erreur as Error).message}`);
+        strapi.log.error(`Synchronisation SEO impossible pour ${type} ${documentId} : ${(erreur as Error).message}`);
       }
     }
-    if (!(contexte.uid in SOURCES_SEO) || !ACTIONS_SUIVIES.includes(contexte.action)) return resultat;
+    if (!(uid in SOURCES_SEO) || !ACTIONS_SUIVIES.includes(action)) return resultat;
     if (!resultat?.documentId) return resultat;
 
     try {
-      const corrections = await synchroniserSeo(strapi, contexte.uid, resultat.documentId);
+      const corrections = await synchroniserSeo(strapi, uid, resultat.documentId);
       // La réponse a été construite avant la synchronisation : on y reporte les valeurs à jour.
       for (const entree of [resultat, ...(Array.isArray(resultat.entries) ? resultat.entries : [])]) {
         const correction = corrections.get(entree?.id);
@@ -155,31 +152,25 @@ export const brancherSynchronisationSeo = (strapi: Core.Strapi) => {
       }
     } catch (erreur) {
       // Le contenu est déjà enregistré : on signale l'échec sans faire échouer la sauvegarde.
-      strapi.log.error(`Synchronisation SEO impossible pour ${contexte.uid} ${resultat.documentId} : ${(erreur as Error).message}`);
+      strapi.log.error(`Synchronisation SEO impossible pour ${uid} ${resultat.documentId} : ${(erreur as Error).message}`);
     }
     return resultat;
   });
 };
 
-/**
- * Mise en page et textes d'aide des blocs SEO et GEO dans le formulaire d'édition.
- * Posés une seule fois par version : ensuite, tout réglage fait dans l'admin
- * (« Configurer la vue ») est conservé. Augmenter VERSION_DES_VUES pour les réappliquer.
- */
+/** Mise en page et textes d'aide des blocs SEO et GEO. Augmenter le numéro pour les réappliquer. */
 // 2 : blocs GEO du lieu, capacités, points forts, données structurées
 // 3 : champ technique « empreintes » des données structurées masqué
 // 4 : surface et capacités retirées du bloc GEO du lieu
 // 5 : aide du méta-titre automatique complétée (espaces et offres de bureaux)
 const VERSION_DES_VUES = 5;
 
-type Vue = { disposition: { name: string; size: number }[][]; aides: Record<string, string>; masques?: string[] };
-
 const VUES: Record<string, Vue> = {
   'seo.seo': {
-    disposition: [
-      [{ name: 'titreAuto', size: 6 }, { name: 'metaTitre', size: 6 }],
-      [{ name: 'metaDescription', size: 12 }],
-      [{ name: 'imageAuto', size: 6 }, { name: 'imagePartage', size: 6 }],
+    fiche: [
+      ligne(['titreAuto', 6], ['metaTitre', 6]),
+      ligne(['metaDescription', 12]),
+      ligne(['imageAuto', 6], ['imagePartage', 6]),
     ],
     aides: {
       titreAuto:
@@ -191,12 +182,12 @@ const VUES: Record<string, Vue> = {
     },
   },
   'seo.geo': {
-    disposition: [
-      [{ name: 'resume', size: 12 }],
-      [{ name: 'pointsCles', size: 12 }],
-      [{ name: 'faq', size: 12 }],
-      [{ name: 'sources', size: 12 }],
-      [{ name: 'dateMiseAJour', size: 6 }],
+    fiche: [
+      ligne(['resume', 12]),
+      ligne(['pointsCles', 12]),
+      ligne(['faq', 12]),
+      ligne(['sources', 12]),
+      ligne(['dateMiseAJour', 6]),
     ],
     aides: {
       resume: 'Réponse directe à la question principale de la page, en 2 ou 3 phrases compréhensibles hors contexte. Affichée en tête de page.',
@@ -204,13 +195,13 @@ const VUES: Record<string, Vue> = {
     },
   },
   'seo.geo-lieu': {
-    disposition: [
-      [{ name: 'enBref', size: 12 }],
-      [{ name: 'quartier', size: 6 }],
-      [{ name: 'pointsForts', size: 12 }],
-      [{ name: 'faq', size: 12 }],
-      [{ name: 'profils', size: 12 }],
-      [{ name: 'dateMiseAJour', size: 6 }],
+    fiche: [
+      ligne(['enBref', 12]),
+      ligne(['quartier', 6]),
+      ligne(['pointsForts', 12]),
+      ligne(['faq', 12]),
+      ligne(['profils', 12]),
+      ligne(['dateMiseAJour', 6]),
     ],
     aides: {
       enBref:
@@ -224,15 +215,15 @@ const VUES: Record<string, Vue> = {
     },
   },
   'seo.profil': {
-    disposition: [[{ name: 'site', size: 4 }, { name: 'url', size: 8 }]],
+    fiche: [ligne(['site', 4], ['url', 8])],
     aides: { site: 'Google Business Profile, LinkedIn, Instagram…', url: 'Adresse complète de la fiche, commençant par https://' },
   },
   'seo.point-fort': {
-    disposition: [[{ name: 'titre', size: 12 }], [{ name: 'texte', size: 12 }]],
+    fiche: [ligne(['titre', 12]), ligne(['texte', 12])],
     aides: { titre: 'Court et concret : « Verrière plein sud », « 2 min de la gare de Lyon ».', texte: 'Deux ou trois phrases, avec des chiffres si possible.' },
   },
   'seo.donnees-structurees': {
-    disposition: [[{ name: 'auto', size: 12 }], [{ name: 'jsonLd', size: 12 }]],
+    fiche: [ligne(['auto', 12]), ligne(['jsonLd', 12])],
     masques: ['empreintes'],
     aides: {
       auto: "Activé : recalculées à chaque enregistrement d'après la fiche. Se désactive tout seul si vous modifiez le JSON ; réactivez-le pour revenir à la version calculée.",
@@ -241,18 +232,18 @@ const VUES: Record<string, Vue> = {
     },
   },
   'seo.point-cle': {
-    disposition: [[{ name: 'texte', size: 12 }]],
+    fiche: [ligne(['texte', 12])],
     aides: { texte: 'Un fait précis, si possible chiffré, compréhensible seul.' },
   },
   'seo.question-reponse': {
-    disposition: [[{ name: 'question', size: 12 }], [{ name: 'reponse', size: 12 }]],
+    fiche: [ligne(['question', 12]), ligne(['reponse', 12])],
     aides: {
       question: 'Formulée comme la poserait un visiteur.',
       reponse: 'Commencez par la réponse, puis précisez : elle doit se suffire à elle-même.',
     },
   },
   'seo.source': {
-    disposition: [[{ name: 'titre', size: 6 }, { name: 'url', size: 6 }]],
+    fiche: [ligne(['titre', 6], ['url', 6])],
     aides: {
       titre: 'Nom de l’étude ou de l’article, avec son éditeur et son année.',
       url: 'Adresse complète, commençant par https://',
@@ -261,23 +252,5 @@ const VUES: Record<string, Vue> = {
 };
 
 /** À appeler dans bootstrap(), une fois les configurations de vue créées par Strapi. */
-export const installerVuesSeo = async (strapi: Core.Strapi) => {
-  const reglages = strapi.store({ type: 'core', name: 'urban-station' });
-  if ((await reglages.get({ key: 'vues-referencement' })) === VERSION_DES_VUES) return;
-
-  const composants = strapi.plugin('content-manager').service('components');
-  for (const [uid, vue] of Object.entries(VUES)) {
-    const composant = composants.findComponent(uid);
-    if (!composant) continue;
-    const { settings, metadatas, layouts } = await composants.findConfiguration(composant);
-    for (const [champ, aide] of Object.entries(vue.aides)) {
-      if (metadatas[champ]?.edit) metadatas[champ].edit.description = aide;
-    }
-    for (const champ of vue.masques ?? []) {
-      if (metadatas[champ]?.edit) metadatas[champ].edit.visible = false;
-    }
-    await composants.updateConfiguration(composant, { settings, metadatas, layouts: { ...layouts, edit: vue.disposition } });
-  }
-  await reglages.set({ key: 'vues-referencement', value: VERSION_DES_VUES });
-  strapi.log.info('Mise en page des blocs SEO et GEO installée.');
-};
+export const installerVuesSeo = (strapi: Core.Strapi) =>
+  poserLesVues(strapi, { cle: 'vues-referencement', version: VERSION_DES_VUES, vues: VUES, titre: 'blocs SEO et GEO' });

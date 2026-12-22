@@ -1,4 +1,5 @@
 import type { Core } from '@strapi/strapi';
+import { reglagesDuProjet } from './outils';
 
 /**
  * Filtre « Auteur » de la liste des articles.
@@ -14,7 +15,7 @@ const LECTURE_DES_UTILISATEURS = 'admin::users.read';
 const ROLES_DE_LA_REDACTION = ['strapi-editor', 'strapi-author'];
 
 export const ouvrirLeFiltreParAuteur = async (strapi: Core.Strapi) => {
-  const reglages = strapi.store({ type: 'core', name: 'urban-station' });
+  const reglages = reglagesDuProjet(strapi);
   if (await reglages.get({ key: 'filtre-par-auteur' })) return;
 
   const roles = await strapi.db.query('admin::role').findMany({ where: { code: { $in: ROLES_DE_LA_REDACTION } } });

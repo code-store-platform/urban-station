@@ -27,7 +27,19 @@ import {
 } from '@strapi/design-system';
 import { Pencil, Plus, Trash } from '@strapi/icons';
 import { ConfirmDialog, Layouts, Page, useFetchClient, useNotification, useRBAC } from '@strapi/strapi/admin';
-import { ACTIONS, PLUGIN_ID, messageDErreur, viderLeCache, type ChampDecrit, type CleFournisseur, type Format, type Regle, type Reglages, type TypeDecrit } from '../api';
+import {
+  ACTIONS,
+  PLUGIN_ID,
+  detailsDErreur,
+  messageDErreur,
+  viderLeCache,
+  type ChampDecrit,
+  type CleFournisseur,
+  type Format,
+  type FournisseursDesRegles,
+  type Regle,
+  type TypeDecrit,
+} from '../api';
 import { useTextes } from '../textes';
 
 type Brouillon = Omit<Regle, 'id' | 'misAJourLe' | 'aRevoir'> & { id?: string };
@@ -46,44 +58,27 @@ const vide = (uid = ''): Brouillon => ({
   champsVides: true,
 });
 
-const formatsPour = (type?: string): Format[] => {
-  switch (type) {
-    case 'json':
-      return ['auto', 'json'];
-    case 'component':
-    case 'enumeration':
-    case 'media':
-      return ['auto'];
-    case 'blocks':
-      return ['auto', 'markdown'];
-    case 'richtext':
-      return ['auto', 'markdown', 'html'];
-    default:
-      return ['auto', 'text', 'markdown', 'html', 'json'];
-  }
-};
-
 /** Chemin lisible : « seo › metaDescription », « contenu › Image › legende » (champ d'un bloc). */
 const cheminLisible = (c: ChampDecrit) => (c.zone ? `${c.parent} › ${c.nomDuComposant} › ${c.nomDuChamp}` : c.chemin.replace('.', ' › '));
 
-const libelleDuChamp = (c: ChampDecrit, commeCible = false) => {
-  if (c.zone) return `${cheminLisible(c)} (${c.type}, chaque bloc)`;
-  if (c.type === 'media') return `${cheminLisible(c)} (${commeCible ? 'texte alternatif et légende des images' : c.multiple ? 'images' : 'image'})`;
-  return `${cheminLisible(c)} (${c.type === 'component' ? (c.repetable ? 'composant répétable' : 'composant') : c.type})`;
+const libelleDuChamp = (c: ChampDecrit, t: ReturnType<typeof useTextes>, commeCible = false) => {
+  if (c.zone) return `${cheminLisible(c)} (${t('genre.chaqueBloc', { type: c.type })})`;
+  if (c.type === 'media') return `${cheminLisible(c)} (${t(commeCible ? 'genre.imagesCible' : c.multiple ? 'genre.images' : 'genre.image')})`;
+  return `${cheminLisible(c)} (${c.type === 'component' ? t(c.repetable ? 'genre.composantRepetable' : 'genre.composant') : c.type})`;
 };
 
 /** Fenêtre de création ou de modification d'une règle. */
 const EditeurRegle = ({
   initiale,
   types,
-  reglages,
+  fournisseurs,
   jetonsIntegres,
   onFermer,
   onEnregistree,
 }: {
   initiale: Brouillon;
   types: TypeDecrit[];
-  reglages: Reglages | null;
+  fournisseurs: FournisseursDesRegles;
   jetonsIntegres: string[];
   onFermer: () => void;
   onEnregistree: () => void;
@@ -100,9 +95,8 @@ const EditeurRegle = ({
   const cibles = type?.champs.filter((c) => c.cible) ?? [];
   const cible = cibles.find((c) => c.chemin === regle.champ);
   const sources = type?.champs.filter((c) => c.source && c.chemin !== regle.champ) ?? [];
-  const formats = formatsPour(cible?.type);
-  const fournisseur = regle.fournisseur ?? reglages?.fournisseurParDefaut;
-  const modeles = fournisseur && reglages ? reglages.fournisseurs[fournisseur].modeles : [];
+  const formats: Format[] = cible?.formats ?? ['auto'];
+  const modeles = fournisseurs.fournisseurs[regle.fournisseur ?? fournisseurs.fournisseurParDefaut]?.modeles ?? [];
   const changer = (changement: Partial<Brouillon>) => setRegle((r) => ({ ...r, ...changement }));
 
   const insererJeton = (chemin: string) => {
@@ -128,8 +122,7 @@ const EditeurRegle = ({
       toggleNotification({ type: 'success', message: t('regles.enregistree') });
       onEnregistree();
     } catch (erreur) {
-      const details = (erreur as { response?: { data?: { error?: { details?: { erreurs?: Record<string, string> } } } } })?.response?.data?.error?.details?.erreurs;
-      if (details) setErreurs(details);
+      setErreurs((detailsDErreur(erreur).erreurs as Record<string, string> | undefined) ?? {});
       toggleNotification({ type: 'danger', message: messageDErreur(erreur, t('regles.erreur')) });
     } finally {
       setEnregistrement(false);
@@ -163,7 +156,7 @@ const EditeurRegle = ({
                 <SingleSelect value={regle.champ} disabled={!type} onChange={(v) => changer({ champ: String(v), format: 'auto', sources: regle.sources.filter((s) => s !== v) })}>
                   {cibles.map((c) => (
                     <SingleSelectOption key={c.chemin} value={c.chemin}>
-                      {libelleDuChamp(c, true)}
+                      {libelleDuChamp(c, t, true)}
                     </SingleSelectOption>
                   ))}
                 </SingleSelect>
@@ -177,7 +170,7 @@ const EditeurRegle = ({
                 <MultiSelect value={regle.sources} withTags disabled={!type} onChange={(v: string[]) => changer({ sources: v })}>
                   {sources.map((c) => (
                     <MultiSelectOption key={c.chemin} value={c.chemin}>
-                      {libelleDuChamp(c)}
+                      {libelleDuChamp(c, t)}
                     </MultiSelectOption>
                   ))}
                 </MultiSelect>
@@ -248,7 +241,7 @@ const EditeurRegle = ({
                   <SingleSelectOption value="">{t('editeur.parDefaut')}</SingleSelectOption>
                   {(['anthropic', 'openai'] as const).map((cle) => (
                     <SingleSelectOption key={cle} value={cle}>
-                      {reglages?.fournisseurs[cle].nom ?? cle}
+                      {fournisseurs.fournisseurs[cle]?.nom ?? cle}
                     </SingleSelectOption>
                   ))}
                 </SingleSelect>
@@ -309,16 +302,16 @@ const PageRegles = () => {
   const { toggleNotification } = useNotification();
   const {
     allowedActions: { canUpdate },
-  } = useRBAC({ update: [{ action: ACTIONS.modifier, subject: null }] });
-  const [donnees, setDonnees] = React.useState<{ regles: Regle[]; types: TypeDecrit[]; jetonsIntegres: string[] } | null>(null);
-  const [reglages, setReglages] = React.useState<Reglages | null>(null);
+  } = useRBAC({ update: [{ action: ACTIONS.modifierRegles, subject: null }] });
+  const [donnees, setDonnees] = React.useState<{ regles: Regle[]; types: TypeDecrit[]; jetonsIntegres: string[]; fournisseurs: FournisseursDesRegles } | null>(null);
   const [edition, setEdition] = React.useState<Brouillon | null>(null);
   const [aSupprimer, setASupprimer] = React.useState<Regle | null>(null);
 
   const charger = React.useCallback(async () => {
     try {
-      const { data } = await get<{ data: Regle[]; meta: { typesDeContenu: TypeDecrit[]; jetonsIntegres: string[] } }>(`/${PLUGIN_ID}/regles`);
-      setDonnees({ regles: data.data, types: data.meta.typesDeContenu, jetonsIntegres: data.meta.jetonsIntegres });
+      const { data } = await get<{ data: Regle[]; meta: { typesDeContenu: TypeDecrit[]; jetonsIntegres: string[] } & FournisseursDesRegles }>(`/${PLUGIN_ID}/regles`);
+      const { typesDeContenu, jetonsIntegres, fournisseurParDefaut, fournisseurs } = data.meta;
+      setDonnees({ regles: data.data, types: typesDeContenu, jetonsIntegres, fournisseurs: { fournisseurParDefaut, fournisseurs } });
     } catch (erreur) {
       toggleNotification({ type: 'danger', message: messageDErreur(erreur, t('regles.erreur')) });
     }
@@ -327,11 +320,7 @@ const PageRegles = () => {
 
   React.useEffect(() => {
     charger();
-    get<{ data: Reglages }>(`/${PLUGIN_ID}/reglages`)
-      .then(({ data }) => setReglages(data.data))
-      .catch(() => setReglages(null));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [charger]);
 
   if (!donnees) return <Page.Loading />;
   const nomDuType = (uid: string) => donnees.types.find((x) => x.uid === uid)?.nom ?? uid;
@@ -341,8 +330,8 @@ const PageRegles = () => {
   };
   const modeleDe = (r: Regle) => {
     if (r.modele) return r.modele;
-    const cle = r.fournisseur ?? reglages?.fournisseurParDefaut;
-    return cle && reglages ? t('regles.parDefaut', { modele: reglages.fournisseurs[cle].modeleParDefaut }) : '—';
+    const parDefaut = donnees.fournisseurs.fournisseurs[r.fournisseur ?? donnees.fournisseurs.fournisseurParDefaut]?.modeleParDefaut;
+    return parDefaut ? t('regles.parDefaut', { modele: parDefaut }) : '—';
   };
 
   const supprimer = async () => {
@@ -464,7 +453,7 @@ const PageRegles = () => {
         <EditeurRegle
           initiale={edition}
           types={donnees.types}
-          reglages={reglages}
+          fournisseurs={donnees.fournisseurs}
           jetonsIntegres={donnees.jetonsIntegres}
           onFermer={() => setEdition(null)}
           onEnregistree={() => {
@@ -481,7 +470,7 @@ const PageRegles = () => {
 };
 
 const PageProtegee = () => (
-  <Page.Protect permissions={[{ action: ACTIONS.lire, subject: null }]}>
+  <Page.Protect permissions={[{ action: ACTIONS.lireRegles, subject: null }]}>
     <PageRegles />
   </Page.Protect>
 );

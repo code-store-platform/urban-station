@@ -127,7 +127,4 @@ const blocsVersMarkdown = (blocs) => {
     .join('\n\n');
 };
 
-/** Un tableau de blocs contient-il du texte ? */
-const blocsVides = (blocs) => !Array.isArray(blocs) || !blocsVersMarkdown(blocs).replace(/[#>*_`~\-\d.\s[\]()!]/g, '').trim();
-
-module.exports = { markdownVersBlocs, blocsVersMarkdown, blocsVides };
+module.exports = { markdownVersBlocs, blocsVersMarkdown };

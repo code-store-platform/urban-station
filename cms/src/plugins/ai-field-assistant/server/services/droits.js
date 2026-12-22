@@ -47,8 +47,7 @@ module.exports = ({ strapi }) => {
       const lisible = cheminsDeDroit(cible).every((c) => verificateur.can.read(entite ?? null, c));
       if (!lisible || !userAbility.can(MEDIATHEQUE) || !userAbility.can(MEDIATHEQUE_MODIFIER)) absents.push(`modifier les images de « ${regle.champ} » dans la médiathèque`);
     } else if (!cible || !cheminsDeDroit(cible, { ecriture: true }).every(peutEcrire)) absents.push(`modifier « ${regle.champ} »`);
-    const lus = [...regle.sources, ...regles().jetonsDe(regle.instructions).filter((j) => !regles().JETONS_INTEGRES.includes(j))];
-    for (const chemin of new Set(lus)) {
+    for (const chemin of regles().champsLus(regle)) {
       const champ = s.resoudre(regle.uid, chemin);
       const lisible =
         champ &&
@@ -68,15 +67,15 @@ module.exports = ({ strapi }) => {
     if (absents.length) throw new errors.ForbiddenError(`Droits insuffisants : ${absents.join(', ')}.`, { manques: absents });
   };
 
-  /** Version brouillon enregistrée d'un document, avec son auteur (pour les conditions de droits). */
-  const chargerEntite = async (uid, documentId, locale) => {
-    const type = strapi.contentTypes[uid];
+  /**
+   * Version brouillon enregistrée d'un document, avec son auteur (pour les conditions de
+   * droits) et les relations demandées dans populate.
+   */
+  const chargerEntite = async (uid, documentId, locale, populate = {}) => {
     // Un type unique s'édite sans documentId : on prend son seul document
-    if (!documentId && type?.kind !== 'singleType') return null;
-    const where = documentId ? { documentId } : {};
-    if (type?.options?.draftAndPublish) where.publishedAt = null;
-    if (locale && type?.pluginOptions?.i18n?.localized) where.locale = locale;
-    return strapi.db.query(uid).findOne({ where, populate: { createdBy: true } });
+    if (!documentId && strapi.contentTypes[uid]?.kind !== 'singleType') return null;
+    const where = { ...(documentId ? { documentId } : {}), ...schema().filtreDuBrouillon(uid, locale) };
+    return strapi.db.query(uid).findOne({ where, populate: { createdBy: true, ...populate } });
   };
 
   return { manques, verifier, chargerEntite };

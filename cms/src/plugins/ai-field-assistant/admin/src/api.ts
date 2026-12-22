@@ -4,8 +4,12 @@
 
 export const PLUGIN_ID = 'ai-field-assistant';
 export const ACTIONS = {
+  /** Fournisseurs, clés, modèles et limites */
   lire: 'plugin::ai-field-assistant.settings.read',
   modifier: 'plugin::ai-field-assistant.settings.update',
+  /** Bibliothèque de règles */
+  lireRegles: 'plugin::ai-field-assistant.regles.read',
+  modifierRegles: 'plugin::ai-field-assistant.regles.update',
   utiliser: 'plugin::ai-field-assistant.use',
 };
 
@@ -28,6 +32,12 @@ export type Reglages = {
   fournisseurs: Record<CleFournisseur, Fournisseur>;
   limites: { imagesMax: number; delaiSecondes: number; caracteresParSource: number };
   modelesSuggeres: Record<CleFournisseur, string[]>;
+};
+
+/** Ce que la page des règles reçoit des réglages : ni clé, ni adresse. */
+export type FournisseursDesRegles = {
+  fournisseurParDefaut: CleFournisseur;
+  fournisseurs: Record<CleFournisseur, { nom: string; modeles: string[]; modeleParDefaut: string }>;
 };
 
 export type Format = 'auto' | 'text' | 'markdown' | 'html' | 'json';
@@ -59,13 +69,15 @@ export type ChampDecrit = {
   multiple?: boolean;
   longueurMax?: number;
   relationVers?: string;
+  /** Formats de sortie permis, pour un champ cible */
+  formats?: Format[];
   /** Champ d'un bloc de zone dynamique (« contenu.blocs.image.legende ») */
   zone?: boolean;
   nomDuComposant?: string;
   nomDuChamp?: string;
 };
 
-export type TypeDecrit = { uid: string; nom: string; genre: string; champs: ChampDecrit[] };
+export type TypeDecrit = { uid: string; nom: string; champs: ChampDecrit[] };
 
 /** Bloc de zone dynamique visé par une règle : « contenu » › « blocs.image » › « legende ». */
 export type ZoneVisee = { racine: string; composant: string; enfant: string };
@@ -76,16 +88,13 @@ export type RegleUtilisable = {
   nom: string;
   champ: string;
   type: string;
-  genre: 'racine' | 'composant' | 'zone';
   /** Composant qui contient la cible (« geo.faq » → « seo.geo »), s'il n'est employé qu'une fois. */
   composantParent: string | null;
-  repetable: boolean;
   zone: ZoneVisee | null;
-  /** Champ média à plusieurs images */
-  multiple: boolean;
   champsVides: boolean;
   racines: string[];
   utilisable: boolean;
+  /** Droits qui manquent, quand la règle n'est pas utilisable (« lire « titre » »…) */
   manques: string[];
 };
 
@@ -138,7 +147,9 @@ export const reglesPour = (get: Get, uid: string, documentId?: string | null, lo
     params: { ...(documentId ? { documentId } : {}), ...(locale ? { locale } : {}) },
   })
     .then(({ data }) => data.data)
-    .catch(() => {
+    .catch((erreur) => {
+      // Sans règles, les boutons n'apparaissent pas : on garde au moins une trace de la cause
+      console.error('[ai-field-assistant] Règles indisponibles :', erreur);
       cache.delete(cle);
       return [] as RegleUtilisable[];
     });
