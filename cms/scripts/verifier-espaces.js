@@ -17,6 +17,7 @@
  *     enregistré sans nom, ses données structurées et le suivi de ses stations Vélib'.
  *  5. Constate que le rôle Auteur ne peut modifier que ses contenus, et que les routes
  *     d'administration de Webtools demandent un droit.
+ *  6. Simule quatre mois de sauvegardes de la base : 7 jours, puis 4 semaines, 11 au plus.
  *
  * Tout ce qui est créé porte « Essai vérif » dans son nom et est supprimé à la fin, même
  * en cas d'échec ; le script contrôle ensuite qu'il ne reste rien (contenus et URL).
@@ -25,6 +26,7 @@
  * Code de sortie : 0 si tout est conforme, 1 sinon.
  */
 
+const path = require('node:path');
 const { createStrapi, compileStrapi } = require('@strapi/strapi');
 
 // Géocodage et autres appels sortants coupés : le lieu d'essai a déjà sa position.
@@ -503,6 +505,25 @@ async function verifierDroits(strapi) {
 
 // ---------------------------------------------------------------------------
 
+function verifierSauvegardes(strapi) {
+  console.log('\n6. Sauvegardes de la base');
+  const { aGarder } = require(path.join(strapi.dirs.dist.src, 'sauvegardes'));
+  const jour = (n) => new Date(Date.UTC(2026, 0, 1 + n)).toISOString().slice(0, 10);
+  const plusDe = [];
+  let gardees = [];
+  let derniere;
+  for (let n = 0; n < 120; n++) {
+    derniere = aGarder([...gardees, jour(n)]);
+    gardees = [...derniere.quotidiennes, ...derniere.hebdomadaires];
+    if (gardees.length > 11) plusDe.push(jour(n));
+  }
+  verifier(plusDe.length === 0, 'jamais plus de 11 sauvegardes', plusDe);
+  const attendus = Array.from({ length: 7 }, (_, i) => jour(119 - i));
+  verifier(derniere.quotidiennes.join() === attendus.join(), 'les 7 derniers jours sont gardés', derniere.quotidiennes);
+  const ecarts = derniere.hebdomadaires.slice(1).map((j, i) => (new Date(derniere.hebdomadaires[i]) - new Date(j)) / 86400000);
+  verifier(derniere.hebdomadaires.length === 4 && ecarts.every((e) => e === 7), 'puis une par semaine sur 4 semaines', derniere.hebdomadaires);
+}
+
 async function nettoyer(strapi) {
   for (const [uid, documentId] of [...crees].reverse()) {
     try {
@@ -524,6 +545,7 @@ async function main() {
     await verifierLanding(strapi, ctx);
     await verifierValeursCalculees(strapi);
     await verifierDroits(strapi);
+    verifierSauvegardes(strapi);
   } catch (erreur) {
     verifier(false, `déroulement interrompu : ${erreur.message}`);
     console.error(erreur);

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+#
+# Blueprint Render : le back-office Strapi (dossier cms/).
+# Mise en ligne pas à pas : cms/README.md, « Mise en ligne sur Render ».
+#
+# La base SQLite, les médias et les sauvegardes sont sur un seul disque, /var/data.
+# Render n'attache un disque qu'à un service : la sauvegarde de nuit tourne donc dans
+# Strapi (src/sauvegardes.ts), et non dans un worker à part. Un disque demande une offre
+# payante et entraîne une courte coupure à chaque déploiement.
+
+services:
+  - type: web
+    name: urban-station-cms
+    runtime: node
+    region: frankfurt # ne peut plus changer après la création
+    plan: 1c-2g
+    rootDir: cms # un changement hors de ce dossier ne redéploie pas
+    autoDeployTrigger: commit
+    # --include=dev : la compilation a besoin de TypeScript et de ses types
+    buildCommand: npm ci --include=dev && npm run build
+    # public/ (robots.txt, dossier uploads) est recopié sur le disque, que Render ne monte qu'au démarrage.
+    # exec : Strapi reçoit lui-même le signal d'arrêt de Render et se ferme aussitôt.
+    startCommand: mkdir -p "$DOSSIER_PUBLIC" && cp -R public/. "$DOSSIER_PUBLIC" && exec node_modules/.bin/strapi start
+    healthCheckPath: /_health
+    disk:
+      name: donnees
+      mountPath: /var/data
+      sizeGB: 5 # peut augmenter, jamais diminuer
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_CLIENT
+        value: sqlite
+      - key: DATABASE_FILENAME
+        value: /var/data/data.db
+      - key: DOSSIER_PUBLIC
+        value: /var/data/public
+      # Site public : à remplacer par le nom de domaine définitif
+      - key: SITE_URL
+        value: https://urban-station.onrender.com
+      - key: CORS_ORIGINES
+        value: https://urban-station.onrender.com
+      # Secrets créés par Render au premier déploiement, puis conservés
+      - key: APP_KEYS
+        generateValue: true
+      - key: API_TOKEN_SALT
+        generateValue: true
+      - key: ADMIN_JWT_SECRET
+        generateValue: true
+      - key: TRANSFER_TOKEN_SALT
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true

@@ -1,6 +1,7 @@
 import type { StrapiApp } from '@strapi/strapi/admin';
 import { installerPanneauAcces } from './acces';
 import { installerListeDesArticles } from './articles';
+import { installerPageSauvegardes } from './sauvegardes';
 import { libellesDesChamps, traductionsStrapi, traductionsWebtools } from './traductions';
 import { installerPanneauUrl } from './url';
 
@@ -34,5 +35,7 @@ export default {
     installerListeDesArticles(app);
     // Fiche d'un lieu : « Comment s'y rendre », recherche des accès autour de l'adresse
     installerPanneauAcces(app);
+    // Paramètres > Sauvegardes : sauvegarder la base, revenir en arrière
+    installerPageSauvegardes(app);
   },
 };

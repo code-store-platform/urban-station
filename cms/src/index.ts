@@ -8,6 +8,7 @@ import { brancherDonneesStructurees } from './donnees-structurees';
 import { daterLaPublication, refuserLesTemoignagesSansAccord } from './publication';
 import { brancherSynchronisationSeo, installerVuesSeo } from './referencement';
 import { ouvrirLeFiltreParAuteur } from './roles';
+import { exposerLesSauvegardes, programmerLesSauvegardes } from './sauvegardes';
 import { exposerLaRegeneration, figerLesUrl, installerLesPatterns } from './urls';
 
 export default {
@@ -30,6 +31,8 @@ export default {
     // Lieux : position de l'adresse, liens Google Maps et recherche des accès (OpenStreetMap)
     calculerPositionsEtLiens(strapi);
     exposerLaRechercheDesAcces(strapi);
+    // Page Paramètres > Sauvegardes : sauvegarder la base, revenir en arrière
+    exposerLesSauvegardes(strapi);
   },
 
   /**
@@ -50,5 +53,8 @@ export default {
     // Filtre « Auteur » de la liste : les rôles Éditeur et Auteur peuvent lire les utilisateurs
     await ouvrirLeFiltreParAuteur(strapi);
     await passerEnFrancais(strapi);
+
+    // Base sauvegardée chaque nuit : 7 jours, puis 4 semaines
+    await programmerLesSauvegardes(strapi);
   },
 };

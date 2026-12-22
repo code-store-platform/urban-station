@@ -58,7 +58,8 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
     sqlite: {
       client: 'sqlite',
       connection: {
-        filename: path.join(
+        // Chemin relatif au dossier cms/, ou absolu (disque de l'hébergeur)
+        filename: path.resolve(
           __dirname,
           '..',
           '..',
