@@ -1,6 +1,6 @@
 # Prompt : espaces, témoignages et landings dans Strapi
 
-Version 0.2 · 20 décembre 2026 · à lancer depuis la racine du projet Urban Station
+Version 0.3 · 22 décembre 2026 · à lancer depuis la racine du projet Urban Station
 
 ## Objectif
 
@@ -50,22 +50,19 @@ Notation : `*` obligatoire ; `→ lieu` relation vers un lieu ; `→ [service]` 
 
 ### Sections
 
-Deux catégories de composants : `sections` et `elements`. La zone dynamique `contenu` accepte les douze sections ci-dessous et les six `blocs.*` existants. Chaque section commence par `surtitre`, `titre`, `chapo` et `fond` (`clair`, `gris`, `sombre`, `accent`).
+Deux catégories de composants : `sections` et `elements`. La zone dynamique `contenu` accepte les neuf sections ci-dessous et les six `blocs.*` existants. Chaque section n'a que les champs utiles à son affichage, dans l'ordre du tableau. `fond` : `clair`, `gris`, `sombre`, `accent`.
 
-| Section | Champs propres |
+| Section | Champs |
 |---|---|
-| `sections.chiffres-cles` | `chiffres` : 2 à 6 `elements.chiffre` |
-| `sections.temoignages` | `temoignages` → [temoignage] ; `presentation` (`cartes`, `aLaUne`, `carrousel`) |
-| `sections.selection-espaces` | `espaces` → [espace] ; `presentation` (`cartes`, `carrousel`) ; bouton |
-| `sections.selection-lieux` | `lieux` → [lieu] ; `presentation` (`cartes`, `mosaique`, `plan`) ; bouton |
-| `sections.selection-offres-bureaux` | `offres` → [offre-bureaux] ; bouton |
-| `sections.selection-types-evenement` | `typesEvenement` → [type-evenement] ; bouton |
-| `sections.cartes` | `cartes` : 2 à 8 `elements.carte` ; `colonnes` (2 à 4, 3 par défaut) |
-| `sections.arguments` | `arguments` : 2 à 8 `elements.argument` ; `presentation` (`grille`, `bandeau`, `etapes`) |
-| `sections.texte-image` | `texte`\* (texte riche) ; `image`\* ; `positionImage` (`droite`, `gauche`) ; bouton |
-| `sections.bandeau` | `texte` ; `image` ; bouton\* ; bouton secondaire |
-| `sections.module` | `module`\* (`moteurReservation`, `rechercheEvenement`, `catalogueBureaux`, `planDesLieux`) : emplacement d'un module que le site sait afficher |
-| `sections.formulaire` | `formulaire`\* (`demandeDeDevis`, `contactRappel`, `visiteBureaux`) ; `sujet`\* (`reunion`, `evenement`, `bureaux`, `hospitality`, `general`) ; `texte` ; `ancre` |
+| `sections.chiffres-cles` | `titre` ; `fond` ; `chiffres` : 2 à 6 `elements.chiffre` |
+| `sections.temoignages` | `titre` ; `fond` ; `temoignages` → [temoignage] |
+| `sections.selection-espaces` | `fond` ; `espaces` → [espace] ; bouton (facultatif) |
+| `sections.selection-lieux` | `titre` ; `fond` ; `lieux` → [lieu] |
+| `sections.cartes` | `titre` ; `fond` ; `colonnes` (2 à 4, 3 par défaut) ; `cartes` : 2 à 8 `elements.carte` |
+| `sections.arguments` | `titre` ; `fond` ; `arguments` : 2 à 8 `elements.argument` |
+| `sections.texte-image` | `texte`\* (texte riche) ; `image`\* ; bouton (facultatif) |
+| `sections.module` | `surtitre` ; `titre` ; `chapo` ; `fond` ; `module`\* (`moteurReservation`, `rechercheEvenement`, `catalogueBureaux`, `planDesLieux`) : emplacement d'un module que le site sait afficher |
+| `sections.formulaire` | `titre` ; `texte` : le site y affiche son formulaire de contact |
 
 - `elements.chiffre` : `valeur`\*, `unite`, `libelle`\*, `source` (privé).
 - `elements.carte` : `image`, `titre`\*, `texte`, bouton.
