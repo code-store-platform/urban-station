@@ -1,0 +1,52 @@
+{
+  "collectionName": "components_seo_geo_lieux",
+  "info": {
+    "displayName": "GEO du lieu (moteurs IA)",
+    "icon": "earth",
+    "description": "Faits sur le lieu, rédigés pour être repris tels quels par les IA et les moteurs : le lieu en bref, quartier, points forts, FAQ et fiches du lieu sur d'autres sites. Alimente aussi les données structurées."
+  },
+  "options": {},
+  "attributes": {
+    "enBref": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "quartier": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "pointsForts": {
+      "type": "component",
+      "repeatable": true,
+      "component": "seo.point-fort",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    },
+    "faq": {
+      "type": "component",
+      "repeatable": true,
+      "component": "seo.question-reponse",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    },
+    "profils": {
+      "type": "component",
+      "repeatable": true,
+      "component": "seo.profil",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    },
+    "dateMiseAJour": {
+      "type": "date"
+    }
+  }
+}

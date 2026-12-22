@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_acces_arrets_bus",
+  "info": {
+    "displayName": "Arrêt de bus",
+    "icon": "train",
+    "description": "Arrêt de bus proche d'un lieu et ses lignes. Données © les contributeurs d'OpenStreetMap (ODbL)."
+  },
+  "options": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "lignes": {
+      "type": "string"
+    },
+    "latitude": {
+      "type": "float",
+      "min": -90,
+      "max": 90
+    },
+    "longitude": {
+      "type": "float",
+      "min": -180,
+      "max": 180
+    },
+    "lienGoogleMaps": {
+      "type": "string"
+    },
+    "osm": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_seo_donnees_structurees",
+  "info": {
+    "displayName": "Données structurées",
+    "icon": "code",
+    "description": "Données structurées schema.org (JSON-LD) que le site insère dans la page. Générées à chaque enregistrement tant que l'option est activée ; modifiées à la main, elles sont conservées."
+  },
+  "options": {},
+  "attributes": {
+    "auto": {
+      "type": "boolean",
+      "default": true,
+      "required": true
+    },
+    "jsonLd": {
+      "type": "json"
+    },
+    "empreintes": {
+      "type": "json",
+      "private": true
+    }
+  }
+}

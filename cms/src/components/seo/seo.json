@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_seo_seos",
+  "info": {
+    "displayName": "SEO",
+    "icon": "search",
+    "description": "Titre et description affichés dans les moteurs de recherche, et image de partage."
+  },
+  "options": {},
+  "attributes": {
+    "titreAuto": {
+      "type": "boolean",
+      "default": true,
+      "required": true
+    },
+    "metaTitre": {
+      "type": "string",
+      "conditions": {
+        "visible": {
+          "==": [{ "var": "titreAuto" }, false]
+        }
+      }
+    },
+    "metaDescription": {
+      "type": "text",
+      "maxLength": 160
+    },
+    "imageAuto": {
+      "type": "boolean",
+      "default": true,
+      "required": true
+    },
+    "imagePartage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"],
+      "conditions": {
+        "visible": {
+          "==": [{ "var": "imageAuto" }, false]
+        }
+      }
+    }
+  }
+}

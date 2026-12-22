@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_sections_chiffres_cles",
+  "info": {
+    "displayName": "Chiffres clés",
+    "icon": "chartPie",
+    "description": "Deux à six chiffres marquants, avec leur unité et leur libellé."
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "fond": {
+      "type": "enumeration",
+      "enum": [
+        "clair",
+        "gris",
+        "sombre",
+        "accent"
+      ],
+      "default": "clair"
+    },
+    "chiffres": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.chiffre",
+      "min": 2,
+      "max": 6,
+      "required": true
+    }
+  }
+}

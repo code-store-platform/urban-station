@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_blocs_videos",
+  "info": {
+    "displayName": "Vidéo",
+    "icon": "play",
+    "description": "Vidéo hébergée ailleurs (lien YouTube, Vimeo…) ou fichier de la médiathèque."
+  },
+  "options": {},
+  "attributes": {
+    "url": {
+      "type": "string"
+    },
+    "fichier": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["videos"]
+    },
+    "legende": {
+      "type": "string"
+    }
+  }
+}

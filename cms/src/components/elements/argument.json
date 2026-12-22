@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_elements_arguments",
+  "info": {
+    "displayName": "Argument",
+    "icon": "lightbulb",
+    "description": "Un argument : icône, titre et texte court."
+  },
+  "options": {},
+  "attributes": {
+    "icone": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "titre": {
+      "type": "string",
+      "required": true
+    },
+    "texte": {
+      "type": "text"
+    }
+  }
+}

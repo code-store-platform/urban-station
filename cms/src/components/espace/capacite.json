@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_espace_capacites",
+  "info": {
+    "displayName": "Capacité par disposition",
+    "icon": "user",
+    "description": "Nombre de personnes accueillies dans une disposition de la salle."
+  },
+  "options": {},
+  "attributes": {
+    "disposition": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::disposition.disposition",
+      "required": true
+    },
+    "capacite": {
+      "type": "integer",
+      "min": 1,
+      "required": true
+    },
+    "digifactoryConfigNr": {
+      "type": "integer"
+    }
+  }
+}

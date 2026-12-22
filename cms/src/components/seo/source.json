@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_seo_sources",
+  "info": {
+    "displayName": "Source",
+    "icon": "link",
+    "description": "Référence citée dans le contenu : étude, chiffre officiel, article."
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "regex": "^https?://\\S+$"
+    }
+  }
+}

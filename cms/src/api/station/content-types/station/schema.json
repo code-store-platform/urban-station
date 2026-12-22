@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "stations",
+  "info": {
+    "singularName": "station",
+    "pluralName": "stations",
+    "displayName": "Station",
+    "description": "Station de transport, rattachée à une ou plusieurs lignes. Ce sont les lieux qui référencent leurs stations."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nom",
+      "required": true
+    },
+    "lignes": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::ligne-metro.ligne-metro",
+      "inversedBy": "stations"
+    },
+    "latitude": {
+      "type": "float",
+      "min": -90,
+      "max": 90
+    },
+    "longitude": {
+      "type": "float",
+      "min": -180,
+      "max": 180
+    },
+    "ville": {
+      "type": "string"
+    },
+    "lienGoogleMaps": {
+      "type": "string"
+    }
+  }
+}

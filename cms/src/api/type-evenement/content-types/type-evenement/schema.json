@@ -1,0 +1,112 @@
+{
+  "kind": "collectionType",
+  "collectionName": "types_evenement",
+  "info": {
+    "singularName": "type-evenement",
+    "pluralName": "types-evenement",
+    "displayName": "Type d’événement",
+    "description": "Type d’événement (séminaire, conférence, cocktail…), avec sa page : jauge, dispositions conseillées et services recommandés."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "webtools": {
+      "enabled": true
+    }
+  },
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "unique": true,
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nom",
+      "required": true
+    },
+    "accroche": {
+      "type": "string"
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "icone": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "mediaPrincipal": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "jaugeMin": {
+      "type": "integer",
+      "min": 1
+    },
+    "jaugeMax": {
+      "type": "integer",
+      "min": 1
+    },
+    "dispositionsConseillees": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::disposition.disposition"
+    },
+    "servicesRecommandes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service.service"
+    },
+    "contenu": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.chiffres-cles",
+        "sections.temoignages",
+        "sections.selection-espaces",
+        "sections.selection-lieux",
+        "sections.cartes",
+        "sections.arguments",
+        "sections.texte-image",
+        "sections.module",
+        "sections.formulaire",
+        "blocs.texte-riche",
+        "blocs.image",
+        "blocs.galerie",
+        "blocs.citation",
+        "blocs.video",
+        "blocs.appel-a-l-action"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "required": true,
+      "component": "seo.seo",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    },
+    "geo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "seo.geo",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    }
+  }
+}

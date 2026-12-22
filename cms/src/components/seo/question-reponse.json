@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_seo_question_reponses",
+  "info": {
+    "displayName": "Question / réponse",
+    "icon": "question",
+    "description": "Entrée de FAQ, exploitable en données structurées FAQPage."
+  },
+  "options": {},
+  "attributes": {
+    "question": {
+      "type": "string",
+      "required": true
+    },
+    "reponse": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

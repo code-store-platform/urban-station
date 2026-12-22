@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_sections_arguments",
+  "info": {
+    "displayName": "Arguments",
+    "icon": "check",
+    "description": "Deux à huit arguments (icône, titre, texte)."
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "fond": {
+      "type": "enumeration",
+      "enum": [
+        "clair",
+        "gris",
+        "sombre",
+        "accent"
+      ],
+      "default": "clair"
+    },
+    "arguments": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.argument",
+      "min": 2,
+      "max": 8,
+      "required": true
+    }
+  }
+}

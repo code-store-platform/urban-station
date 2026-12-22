@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_seo_profils",
+  "info": {
+    "displayName": "Fiche externe",
+    "icon": "globe",
+    "description": "Fiche du lieu sur un autre site (Google Business Profile, LinkedIn, Instagram, plateforme de réservation). Reprise dans les données structurées (sameAs)."
+  },
+  "options": {},
+  "attributes": {
+    "site": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    },
+    "url": {
+      "type": "string",
+      "required": true,
+      "regex": "^https?://\\S+$"
+    }
+  }
+}

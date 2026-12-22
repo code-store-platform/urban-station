@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_seo_points_forts",
+  "info": {
+    "displayName": "Point fort",
+    "icon": "star",
+    "description": "Ce qui distingue le lieu, en un titre court et quelques phrases factuelles."
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "texte": {
+      "type": "text",
+      "maxLength": 400
+    }
+  }
+}

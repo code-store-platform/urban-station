@@ -1,0 +1,5781 @@
+{
+  "source": {
+    "jeuDeDonnees": "Gares et stations du réseau ferré d’Île-de-France (par ligne) + Référentiel des lignes",
+    "editeur": "Île-de-France Mobilités — data.iledefrance-mobilites.fr",
+    "licence": "Licence Ouverte v2.0 (gares) / ODbL (référentiel des lignes)",
+    "miseAJourSource": "2026-10-21",
+    "extraction": "2026-12-15",
+    "positions": "Moyenne des points de la station sur chacune de ses lignes (champ geo_point_2d du jeu « Gares et stations »)",
+    "villes": "Commune de chaque station : géocodage inverse de sa position (Géoplateforme IGN, data.geopf.fr)."
+  },
+  "lignes": [
+    {
+      "nom": "Métro 1",
+      "numero": "1",
+      "typeTransport": "metro",
+      "couleur": "#FFBE00",
+      "couleurTexte": "#000000",
+      "icone": "metro-1.svg"
+    },
+    {
+      "nom": "Métro 2",
+      "numero": "2",
+      "typeTransport": "metro",
+      "couleur": "#0055C8",
+      "couleurTexte": "#FFFFFF",
+      "icone": "metro-2.svg"
+    },
+    {
+      "nom": "Métro 3",
+      "numero": "3",
+      "typeTransport": "metro",
+      "couleur": "#6E6E00",
+      "couleurTexte": "#FFFFFF",
+      "icone": "metro-3.svg"
+    },
+    {
+      "nom": "Métro 3bis",
+      "numero": "3bis",
+      "typeTransport": "metro",
+      "couleur": "#82C8E6",
+      "couleurTexte": "#000000",
+      "icone": "metro-3bis.svg"
+    },
+    {
+      "nom": "Métro 4",
+      "numero": "4",
+      "typeTransport": "metro",
+      "couleur": "#A0006E",
+      "couleurTexte": "#FFFFFF",
+      "icone": "metro-4.svg"
+    },
+    {
+      "nom": "Métro 5",
+      "numero": "5",
+      "typeTransport": "metro",
+      "couleur": "#FF5A00",
+      "couleurTexte": "#000000",
+      "icone": "metro-5.svg"
+    },
+    {
+      "nom": "Métro 6",
+      "numero": "6",
+      "typeTransport": "metro",
+      "couleur": "#82DC73",
+      "couleurTexte": "#000000",
+      "icone": "metro-6.svg"
+    },
+    {
+      "nom": "Métro 7",
+      "numero": "7",
+      "typeTransport": "metro",
+      "couleur": "#FF82B4",
+      "couleurTexte": "#000000",
+      "icone": "metro-7.svg"
+    },
+    {
+      "nom": "Métro 7bis",
+      "numero": "7bis",
+      "typeTransport": "metro",
+      "couleur": "#82DC73",
+      "couleurTexte": "#000000",
+      "icone": "metro-7bis.svg"
+    },
+    {
+      "nom": "Métro 8",
+      "numero": "8",
+      "typeTransport": "metro",
+      "couleur": "#D282BE",
+      "couleurTexte": "#000000",
+      "icone": "metro-8.svg"
+    },
+    {
+      "nom": "Métro 9",
+      "numero": "9",
+      "typeTransport": "metro",
+      "couleur": "#D2D200",
+      "couleurTexte": "#000000",
+      "icone": "metro-9.svg"
+    },
+    {
+      "nom": "Métro 10",
+      "numero": "10",
+      "typeTransport": "metro",
+      "couleur": "#DC9600",
+      "couleurTexte": "#000000",
+      "icone": "metro-10.svg"
+    },
+    {
+      "nom": "Métro 11",
+      "numero": "11",
+      "typeTransport": "metro",
+      "couleur": "#6E491E",
+      "couleurTexte": "#FFFFFF",
+      "icone": "metro-11.svg"
+    },
+    {
+      "nom": "Métro 12",
+      "numero": "12",
+      "typeTransport": "metro",
+      "couleur": "#00643C",
+      "couleurTexte": "#FFFFFF",
+      "icone": "metro-12.svg"
+    },
+    {
+      "nom": "Métro 13",
+      "numero": "13",
+      "typeTransport": "metro",
+      "couleur": "#82C8E6",
+      "couleurTexte": "#000000",
+      "icone": "metro-13.svg"
+    },
+    {
+      "nom": "Métro 14",
+      "numero": "14",
+      "typeTransport": "metro",
+      "couleur": "#640082",
+      "couleurTexte": "#FFFFFF",
+      "icone": "metro-14.svg"
+    },
+    {
+      "nom": "RER A",
+      "numero": "A",
+      "typeTransport": "rer",
+      "couleur": "#FF1400",
+      "couleurTexte": "#FFFFFF",
+      "icone": "rer-a.svg"
+    },
+    {
+      "nom": "RER B",
+      "numero": "B",
+      "typeTransport": "rer",
+      "couleur": "#3C91DC",
+      "couleurTexte": "#FFFFFF",
+      "icone": "rer-b.svg"
+    },
+    {
+      "nom": "RER C",
+      "numero": "C",
+      "typeTransport": "rer",
+      "couleur": "#FFBE00",
+      "couleurTexte": "#000000",
+      "icone": "rer-c.svg"
+    },
+    {
+      "nom": "RER D",
+      "numero": "D",
+      "typeTransport": "rer",
+      "couleur": "#00643C",
+      "couleurTexte": "#FFFFFF",
+      "icone": "rer-d.svg"
+    },
+    {
+      "nom": "RER E",
+      "numero": "E",
+      "typeTransport": "rer",
+      "couleur": "#A0006E",
+      "couleurTexte": "#FFFFFF",
+      "icone": "rer-e.svg"
+    }
+  ],
+  "stations": [
+    {
+      "nom": "Abbesses",
+      "slug": "abbesses",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.884594,
+      "longitude": 2.33795,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Ablon",
+      "slug": "ablon",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.725535,
+      "longitude": 2.419565,
+      "ville": "Ablon-sur-Seine"
+    },
+    {
+      "nom": "Achères-Grand-Cormier",
+      "slug": "acheres-grand-cormier",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.955402,
+      "longitude": 2.093522,
+      "ville": "Saint-Germain-en-Laye"
+    },
+    {
+      "nom": "Achères-Ville",
+      "slug": "acheres-ville",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.970665,
+      "longitude": 2.077732,
+      "ville": "Achères"
+    },
+    {
+      "nom": "Aéroport Charles de Gaulle 1",
+      "slug": "aeroport-charles-de-gaulle-1",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 49.009756,
+      "longitude": 2.561233,
+      "ville": "Tremblay-en-France"
+    },
+    {
+      "nom": "Aéroport Charles de Gaulle 2-TGV",
+      "slug": "aeroport-charles-de-gaulle-2-tgv",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 49.004687,
+      "longitude": 2.570589,
+      "ville": "Le Mesnil-Amelot"
+    },
+    {
+      "nom": "Aéroport d'Orly",
+      "slug": "aeroport-d-orly",
+      "lignes": [
+        "Métro 14"
+      ],
+      "latitude": 48.728083,
+      "longitude": 2.362591,
+      "ville": "Paray-Vieille-Poste"
+    },
+    {
+      "nom": "Aimé Césaire",
+      "slug": "aime-cesaire",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.908082,
+      "longitude": 2.377741,
+      "ville": "Aubervilliers"
+    },
+    {
+      "nom": "Alésia",
+      "slug": "alesia",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.828188,
+      "longitude": 2.327165,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Alexandre Dumas",
+      "slug": "alexandre-dumas",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.856228,
+      "longitude": 2.394676,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Alma-Marceau",
+      "slug": "alma-marceau",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.864767,
+      "longitude": 2.300991,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Anatole France",
+      "slug": "anatole-france",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.892083,
+      "longitude": 2.28501,
+      "ville": "Levallois-Perret"
+    },
+    {
+      "nom": "Antony",
+      "slug": "antony",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.754947,
+      "longitude": 2.300987,
+      "ville": "Antony"
+    },
+    {
+      "nom": "Anvers",
+      "slug": "anvers",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.882973,
+      "longitude": 2.344667,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Arcueil - Cachan",
+      "slug": "arcueil-cachan",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.798893,
+      "longitude": 2.328137,
+      "ville": "Cachan"
+    },
+    {
+      "nom": "Argentine",
+      "slug": "argentine",
+      "lignes": [
+        "Métro 1"
+      ],
+      "latitude": 48.875338,
+      "longitude": 2.290128,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Arpajon",
+      "slug": "arpajon",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.586008,
+      "longitude": 2.24107,
+      "ville": "Arpajon"
+    },
+    {
+      "nom": "Arts et Métiers",
+      "slug": "arts-et-metiers",
+      "lignes": [
+        "Métro 3",
+        "Métro 11"
+      ],
+      "latitude": 48.865455,
+      "longitude": 2.356733,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Assemblée Nationale",
+      "slug": "assemblee-nationale",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.860787,
+      "longitude": 2.320998,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Athis-Mons",
+      "slug": "athis-mons",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.712629,
+      "longitude": 2.403633,
+      "ville": "Athis-Mons"
+    },
+    {
+      "nom": "Auber",
+      "slug": "auber",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.872157,
+      "longitude": 2.329927,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Aubervilliers Pantin - Quatre Chemins",
+      "slug": "aubervilliers-pantin-quatre-chemins",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.903784,
+      "longitude": 2.392221,
+      "ville": "Pantin"
+    },
+    {
+      "nom": "Aulnay-sous-Bois",
+      "slug": "aulnay-sous-bois",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.932196,
+      "longitude": 2.495513,
+      "ville": "Aulnay-sous-Bois"
+    },
+    {
+      "nom": "Avenue du Président Kennedy",
+      "slug": "avenue-du-president-kennedy",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.853648,
+      "longitude": 2.279487,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Avenue Émile Zola",
+      "slug": "avenue-emile-zola",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.846997,
+      "longitude": 2.295019,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Avenue Foch",
+      "slug": "avenue-foch",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.86983,
+      "longitude": 2.274808,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Avenue Henri Martin",
+      "slug": "avenue-henri-martin",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.865462,
+      "longitude": 2.272159,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Avron",
+      "slug": "avron",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.851905,
+      "longitude": 2.397997,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Bagneux",
+      "slug": "bagneux",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.793336,
+      "longitude": 2.322202,
+      "ville": "Cachan"
+    },
+    {
+      "nom": "Bagneux - Lucie Aubrac",
+      "slug": "bagneux-lucie-aubrac",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.80363,
+      "longitude": 2.318054,
+      "ville": "Bagneux"
+    },
+    {
+      "nom": "Balard",
+      "slug": "balard",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.836295,
+      "longitude": 2.27833,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Ballancourt",
+      "slug": "ballancourt",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.531502,
+      "longitude": 2.370518,
+      "ville": "Ballancourt-sur-Essonne"
+    },
+    {
+      "nom": "Barbara",
+      "slug": "barbara",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.809704,
+      "longitude": 2.317449,
+      "ville": "Bagneux"
+    },
+    {
+      "nom": "Barbès-Rochechouart",
+      "slug": "barbes-rochechouart",
+      "lignes": [
+        "Métro 2",
+        "Métro 4"
+      ],
+      "latitude": 48.883611,
+      "longitude": 2.350144,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Basilique de Saint-Denis",
+      "slug": "basilique-de-saint-denis",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.936777,
+      "longitude": 2.359366,
+      "ville": "Saint-Denis"
+    },
+    {
+      "nom": "Bastille",
+      "slug": "bastille",
+      "lignes": [
+        "Métro 1",
+        "Métro 5",
+        "Métro 8"
+      ],
+      "latitude": 48.852962,
+      "longitude": 2.368975,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Bel-Air",
+      "slug": "bel-air",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.841338,
+      "longitude": 2.400919,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Belleville",
+      "slug": "belleville",
+      "lignes": [
+        "Métro 2",
+        "Métro 11"
+      ],
+      "latitude": 48.872066,
+      "longitude": 2.376662,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Bérault",
+      "slug": "berault",
+      "lignes": [
+        "Métro 1"
+      ],
+      "latitude": 48.845471,
+      "longitude": 2.429205,
+      "ville": "Vincennes"
+    },
+    {
+      "nom": "Bercy",
+      "slug": "bercy",
+      "lignes": [
+        "Métro 6",
+        "Métro 14"
+      ],
+      "latitude": 48.840195,
+      "longitude": 2.379733,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Bibliothèque François Mitterrand",
+      "slug": "bibliotheque-francois-mitterrand",
+      "lignes": [
+        "Métro 14",
+        "RER C"
+      ],
+      "latitude": 48.829394,
+      "longitude": 2.377182,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Billancourt",
+      "slug": "billancourt",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.831738,
+      "longitude": 2.237437,
+      "ville": "Boulogne-Billancourt"
+    },
+    {
+      "nom": "Bir-Hakeim",
+      "slug": "bir-hakeim",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.853943,
+      "longitude": 2.289335,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Blanche",
+      "slug": "blanche",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.883556,
+      "longitude": 2.33338,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Bobigny Pablo Picasso",
+      "slug": "bobigny-pablo-picasso",
+      "lignes": [
+        "Métro 5"
+      ],
+      "latitude": 48.906375,
+      "longitude": 2.44919,
+      "ville": "Bobigny"
+    },
+    {
+      "nom": "Bobigny-Pantin - Raymond Queneau",
+      "slug": "bobigny-pantin-raymond-queneau",
+      "lignes": [
+        "Métro 5"
+      ],
+      "latitude": 48.895455,
+      "longitude": 2.425327,
+      "ville": "Bobigny"
+    },
+    {
+      "nom": "Boigneville",
+      "slug": "boigneville",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.341664,
+      "longitude": 2.378815,
+      "ville": "Boigneville"
+    },
+    {
+      "nom": "Boissière",
+      "slug": "boissiere",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.866983,
+      "longitude": 2.290059,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Boissise-le-Roi",
+      "slug": "boissise-le-roi",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.529747,
+      "longitude": 2.572074,
+      "ville": "Boissise-le-Roi"
+    },
+    {
+      "nom": "Boissy-Saint-Léger",
+      "slug": "boissy-saint-leger",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.752186,
+      "longitude": 2.50456,
+      "ville": "Boissy-Saint-Léger"
+    },
+    {
+      "nom": "Bolivar",
+      "slug": "bolivar",
+      "lignes": [
+        "Métro 7bis"
+      ],
+      "latitude": 48.880667,
+      "longitude": 2.374496,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Bondy",
+      "slug": "bondy",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.893952,
+      "longitude": 2.480206,
+      "ville": "Bondy"
+    },
+    {
+      "nom": "Bonne Nouvelle",
+      "slug": "bonne-nouvelle",
+      "lignes": [
+        "Métro 8",
+        "Métro 9"
+      ],
+      "latitude": 48.87059,
+      "longitude": 2.348491,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Botzaris",
+      "slug": "botzaris",
+      "lignes": [
+        "Métro 7bis"
+      ],
+      "latitude": 48.879493,
+      "longitude": 2.388567,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Boucicaut",
+      "slug": "boucicaut",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.841094,
+      "longitude": 2.287946,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Boulainvilliers",
+      "slug": "boulainvilliers",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.856972,
+      "longitude": 2.274793,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Boulogne - Jean Jaurès",
+      "slug": "boulogne-jean-jaures",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.842005,
+      "longitude": 2.238887,
+      "ville": "Boulogne-Billancourt"
+    },
+    {
+      "nom": "Boulogne - Pont de Saint-Cloud",
+      "slug": "boulogne-pont-de-saint-cloud",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.840745,
+      "longitude": 2.228537,
+      "ville": "Boulogne-Billancourt"
+    },
+    {
+      "nom": "Bouray",
+      "slug": "bouray",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.53289,
+      "longitude": 2.290083,
+      "ville": "Lardy"
+    },
+    {
+      "nom": "Bourg-la-Reine",
+      "slug": "bourg-la-reine",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.780314,
+      "longitude": 2.312308,
+      "ville": "Bourg-la-Reine"
+    },
+    {
+      "nom": "Bourse",
+      "slug": "bourse",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.868654,
+      "longitude": 2.341376,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Boussy-Saint-Antoine",
+      "slug": "boussy-saint-antoine",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.681017,
+      "longitude": 2.533131,
+      "ville": "Quincy-sous-Sénart"
+    },
+    {
+      "nom": "Boutigny",
+      "slug": "boutigny",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.434491,
+      "longitude": 2.376673,
+      "ville": "Boutigny-sur-Essonne"
+    },
+    {
+      "nom": "Bréguet-Sabin",
+      "slug": "breguet-sabin",
+      "lignes": [
+        "Métro 5"
+      ],
+      "latitude": 48.856141,
+      "longitude": 2.370209,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Brétigny",
+      "slug": "bretigny",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.606745,
+      "longitude": 2.30206,
+      "ville": "Brétigny-sur-Orge"
+    },
+    {
+      "nom": "Breuillet",
+      "slug": "breuillet",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.577508,
+      "longitude": 2.192063,
+      "ville": "Breuillet"
+    },
+    {
+      "nom": "Breuillet-Village",
+      "slug": "breuillet-village",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.564329,
+      "longitude": 2.170377,
+      "ville": "Breuillet"
+    },
+    {
+      "nom": "Brochant",
+      "slug": "brochant",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.890587,
+      "longitude": 2.320175,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Brunoy",
+      "slug": "brunoy",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.699107,
+      "longitude": 2.506677,
+      "ville": "Brunoy"
+    },
+    {
+      "nom": "Bry-sur-Marne",
+      "slug": "bry-sur-marne",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.845193,
+      "longitude": 2.525616,
+      "ville": "Bry-sur-Marne"
+    },
+    {
+      "nom": "Buno-Gironville",
+      "slug": "buno-gironville",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.371383,
+      "longitude": 2.38721,
+      "ville": "Buno-Bonnevaux"
+    },
+    {
+      "nom": "Bures-sur-Yvette",
+      "slug": "bures-sur-yvette",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.696253,
+      "longitude": 2.164378,
+      "ville": "Bures-sur-Yvette"
+    },
+    {
+      "nom": "Bussy-Saint-Georges",
+      "slug": "bussy-saint-georges",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.836536,
+      "longitude": 2.708982,
+      "ville": "Bussy-Saint-Georges"
+    },
+    {
+      "nom": "Buttes-Chaumont",
+      "slug": "buttes-chaumont",
+      "lignes": [
+        "Métro 7bis"
+      ],
+      "latitude": 48.878514,
+      "longitude": 2.381615,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Buzenval",
+      "slug": "buzenval",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.851975,
+      "longitude": 2.401927,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Cadet",
+      "slug": "cadet",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.876009,
+      "longitude": 2.344572,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Cambronne",
+      "slug": "cambronne",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.847507,
+      "longitude": 2.302968,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Campo Formio",
+      "slug": "campo-formio",
+      "lignes": [
+        "Métro 5"
+      ],
+      "latitude": 48.835153,
+      "longitude": 2.358566,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Cardinal Lemoine",
+      "slug": "cardinal-lemoine",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.846657,
+      "longitude": 2.351623,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Carrefour Pleyel",
+      "slug": "carrefour-pleyel",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.919008,
+      "longitude": 2.342608,
+      "ville": "Saint-Denis"
+    },
+    {
+      "nom": "Censier-Daubenton",
+      "slug": "censier-daubenton",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.840234,
+      "longitude": 2.351606,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Cergy Le Haut",
+      "slug": "cergy-le-haut",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 49.047876,
+      "longitude": 2.011,
+      "ville": "Cergy"
+    },
+    {
+      "nom": "Cergy-Préfecture",
+      "slug": "cergy-prefecture",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 49.036464,
+      "longitude": 2.079535,
+      "ville": "Cergy"
+    },
+    {
+      "nom": "Cergy-Saint-Christophe",
+      "slug": "cergy-saint-christophe",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 49.049647,
+      "longitude": 2.034294,
+      "ville": "Cergy"
+    },
+    {
+      "nom": "Cernay",
+      "slug": "cernay",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.985005,
+      "longitude": 2.257474,
+      "ville": "Ermont"
+    },
+    {
+      "nom": "Cesson",
+      "slug": "cesson",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.564949,
+      "longitude": 2.594552,
+      "ville": "Cesson"
+    },
+    {
+      "nom": "Chamarande",
+      "slug": "chamarande",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.514246,
+      "longitude": 2.215518,
+      "ville": "Chamarande"
+    },
+    {
+      "nom": "Champ de Mars",
+      "slug": "champ-de-mars",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.856457,
+      "longitude": 2.289804,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Champigny",
+      "slug": "champigny",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.806985,
+      "longitude": 2.510307,
+      "ville": "Saint-Maur-des-Fossés"
+    },
+    {
+      "nom": "Champs-Élysées - Clemenceau",
+      "slug": "champs-elysees-clemenceau",
+      "lignes": [
+        "Métro 1",
+        "Métro 13"
+      ],
+      "latitude": 48.867754,
+      "longitude": 2.31372,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Chantilly-Gouvieux",
+      "slug": "chantilly-gouvieux",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 49.187087,
+      "longitude": 2.459549,
+      "ville": "Chantilly"
+    },
+    {
+      "nom": "Chardon Lagache",
+      "slug": "chardon-lagache",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.845205,
+      "longitude": 2.266442,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Charenton-Écoles",
+      "slug": "charenton-ecoles",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.821898,
+      "longitude": 2.413133,
+      "ville": "Charenton-le-Pont"
+    },
+    {
+      "nom": "Charles de Gaulle-Étoile",
+      "slug": "charles-de-gaulle-etoile",
+      "lignes": [
+        "Métro 1",
+        "Métro 2",
+        "Métro 6",
+        "RER A"
+      ],
+      "latitude": 48.874728,
+      "longitude": 2.29551,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Charles Michels",
+      "slug": "charles-michels",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.846535,
+      "longitude": 2.285999,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Charonne",
+      "slug": "charonne",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.855094,
+      "longitude": 2.3847,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Château d'Eau",
+      "slug": "chateau-d-eau",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.872621,
+      "longitude": 2.356154,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Château de Vincennes",
+      "slug": "chateau-de-vincennes",
+      "lignes": [
+        "Métro 1"
+      ],
+      "latitude": 48.844456,
+      "longitude": 2.44044,
+      "ville": "Vincennes"
+    },
+    {
+      "nom": "Château Rouge",
+      "slug": "chateau-rouge",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.886711,
+      "longitude": 2.349559,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Château-Landon",
+      "slug": "chateau-landon",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.878444,
+      "longitude": 2.361965,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Châtelet",
+      "slug": "chatelet",
+      "lignes": [
+        "Métro 1",
+        "Métro 4",
+        "Métro 7",
+        "Métro 11",
+        "Métro 14"
+      ],
+      "latitude": 48.858634,
+      "longitude": 2.347047,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Châtelet-Les Halles",
+      "slug": "chatelet-les-halles",
+      "lignes": [
+        "RER A",
+        "RER B",
+        "RER D"
+      ],
+      "latitude": 48.861822,
+      "longitude": 2.347013,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Châtillon-Montrouge",
+      "slug": "chatillon-montrouge",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.810746,
+      "longitude": 2.301679,
+      "ville": "Châtillon"
+    },
+    {
+      "nom": "Châtou-Croissy",
+      "slug": "chatou-croissy",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.885211,
+      "longitude": 2.155903,
+      "ville": "Chatou"
+    },
+    {
+      "nom": "Chaussée d'Antin - La Fayette",
+      "slug": "chaussee-d-antin-la-fayette",
+      "lignes": [
+        "Métro 7",
+        "Métro 9"
+      ],
+      "latitude": 48.873029,
+      "longitude": 2.334201,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Chaville-Vélizy",
+      "slug": "chaville-velizy",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.799729,
+      "longitude": 2.183684,
+      "ville": "Viroflay"
+    },
+    {
+      "nom": "Chelles-Gournay",
+      "slug": "chelles-gournay",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.874144,
+      "longitude": 2.583331,
+      "ville": "Chelles"
+    },
+    {
+      "nom": "Chemin d'Antony",
+      "slug": "chemin-d-antony",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.747942,
+      "longitude": 2.312711,
+      "ville": "Antony"
+    },
+    {
+      "nom": "Chemin Vert",
+      "slug": "chemin-vert",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.857103,
+      "longitude": 2.368184,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Chevaleret",
+      "slug": "chevaleret",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.834948,
+      "longitude": 2.368126,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Chevilly-Larue",
+      "slug": "chevilly-larue",
+      "lignes": [
+        "Métro 14"
+      ],
+      "latitude": 48.75955,
+      "longitude": 2.366485,
+      "ville": "Chevilly-Larue"
+    },
+    {
+      "nom": "Choisy-le-Roi",
+      "slug": "choisy-le-roi",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.763787,
+      "longitude": 2.411387,
+      "ville": "Choisy-le-Roi"
+    },
+    {
+      "nom": "Cité",
+      "slug": "cite",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.854936,
+      "longitude": 2.347321,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Cité Universitaire",
+      "slug": "cite-universitaire",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.82109,
+      "longitude": 2.338978,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Cluny-La Sorbonne",
+      "slug": "cluny-la-sorbonne",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.85105,
+      "longitude": 2.344273,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Colonel Fabien",
+      "slug": "colonel-fabien",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.87761,
+      "longitude": 2.370811,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Combs-la-Ville - Quincy",
+      "slug": "combs-la-ville-quincy",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.667902,
+      "longitude": 2.547548,
+      "ville": "Combs-la-Ville"
+    },
+    {
+      "nom": "Commerce",
+      "slug": "commerce",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.844795,
+      "longitude": 2.293952,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Concorde",
+      "slug": "concorde",
+      "lignes": [
+        "Métro 1",
+        "Métro 8",
+        "Métro 12"
+      ],
+      "latitude": 48.866424,
+      "longitude": 2.322734,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Conflans-Fin-d'Oise",
+      "slug": "conflans-fin-d-oise",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.990333,
+      "longitude": 2.073947,
+      "ville": "Conflans-Sainte-Honorine"
+    },
+    {
+      "nom": "Convention",
+      "slug": "convention",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.837099,
+      "longitude": 2.296231,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Corbeil-Essonnes",
+      "slug": "corbeil-essonnes",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.613428,
+      "longitude": 2.472934,
+      "ville": "Corbeil-Essonnes"
+    },
+    {
+      "nom": "Corentin Cariou",
+      "slug": "corentin-cariou",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.894656,
+      "longitude": 2.38216,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Corentin Celton",
+      "slug": "corentin-celton",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.827085,
+      "longitude": 2.279412,
+      "ville": "Issy-les-Moulineaux"
+    },
+    {
+      "nom": "Corvisart",
+      "slug": "corvisart",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.829791,
+      "longitude": 2.350415,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Coteaux Beauclair",
+      "slug": "coteaux-beauclair",
+      "lignes": [
+        "Métro 11"
+      ],
+      "latitude": 48.882244,
+      "longitude": 2.467356,
+      "ville": "Rosny-sous-Bois"
+    },
+    {
+      "nom": "Cour Saint-Émilion",
+      "slug": "cour-saint-emilion",
+      "lignes": [
+        "Métro 14"
+      ],
+      "latitude": 48.833339,
+      "longitude": 2.386632,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Courcelle-sur-Yvette",
+      "slug": "courcelle-sur-yvette",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.701218,
+      "longitude": 2.097976,
+      "ville": "Gif-sur-Yvette"
+    },
+    {
+      "nom": "Courcelles",
+      "slug": "courcelles",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.87933,
+      "longitude": 2.30407,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Couronnes",
+      "slug": "couronnes",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.869091,
+      "longitude": 2.380543,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Creil",
+      "slug": "creil",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 49.263944,
+      "longitude": 2.468914,
+      "ville": "Creil"
+    },
+    {
+      "nom": "Créteil - L'Échat",
+      "slug": "creteil-l-echat",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.796682,
+      "longitude": 2.449413,
+      "ville": "Créteil"
+    },
+    {
+      "nom": "Créteil - Pointe du Lac",
+      "slug": "creteil-pointe-du-lac",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.768811,
+      "longitude": 2.46428,
+      "ville": "Créteil"
+    },
+    {
+      "nom": "Créteil - Préfecture",
+      "slug": "creteil-prefecture",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.780003,
+      "longitude": 2.459363,
+      "ville": "Créteil"
+    },
+    {
+      "nom": "Créteil Pompadour",
+      "slug": "creteil-pompadour",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.771266,
+      "longitude": 2.435306,
+      "ville": "Créteil"
+    },
+    {
+      "nom": "Créteil-Université",
+      "slug": "creteil-universite",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.78992,
+      "longitude": 2.450512,
+      "ville": "Créteil"
+    },
+    {
+      "nom": "Crimée",
+      "slug": "crimee",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.890906,
+      "longitude": 2.37709,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Croix de Chavaux",
+      "slug": "croix-de-chavaux",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.857784,
+      "longitude": 2.434538,
+      "ville": "Montreuil"
+    },
+    {
+      "nom": "Danube",
+      "slug": "danube",
+      "lignes": [
+        "Métro 7bis"
+      ],
+      "latitude": 48.881816,
+      "longitude": 2.394012,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Daumesnil",
+      "slug": "daumesnil",
+      "lignes": [
+        "Métro 6",
+        "Métro 8"
+      ],
+      "latitude": 48.839498,
+      "longitude": 2.395943,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Denfert-Rochereau",
+      "slug": "denfert-rochereau",
+      "lignes": [
+        "Métro 4",
+        "Métro 6",
+        "RER B"
+      ],
+      "latitude": 48.833606,
+      "longitude": 2.332599,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Dourdan",
+      "slug": "dourdan",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.533733,
+      "longitude": 2.008772,
+      "ville": "Dourdan"
+    },
+    {
+      "nom": "Dourdan-la-Forêt",
+      "slug": "dourdan-la-foret",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.535621,
+      "longitude": 1.995902,
+      "ville": "Dourdan"
+    },
+    {
+      "nom": "Drancy",
+      "slug": "drancy",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.932706,
+      "longitude": 2.454766,
+      "ville": "Drancy"
+    },
+    {
+      "nom": "Dugommier",
+      "slug": "dugommier",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.839041,
+      "longitude": 2.38962,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Dupleix",
+      "slug": "dupleix",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.850435,
+      "longitude": 2.293612,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Duroc",
+      "slug": "duroc",
+      "lignes": [
+        "Métro 10",
+        "Métro 13"
+      ],
+      "latitude": 48.847021,
+      "longitude": 2.316715,
+      "ville": "Paris"
+    },
+    {
+      "nom": "École Militaire",
+      "slug": "ecole-militaire",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.854891,
+      "longitude": 2.306403,
+      "ville": "Paris"
+    },
+    {
+      "nom": "École Vétérinaire de Maisons-Alfort",
+      "slug": "ecole-veterinaire-de-maisons-alfort",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.814803,
+      "longitude": 2.422376,
+      "ville": "Maisons-Alfort"
+    },
+    {
+      "nom": "Edgar Quinet",
+      "slug": "edgar-quinet",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.840663,
+      "longitude": 2.326385,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Église d'Auteuil",
+      "slug": "eglise-d-auteuil",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.84715,
+      "longitude": 2.269136,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Église de Pantin",
+      "slug": "eglise-de-pantin",
+      "lignes": [
+        "Métro 5"
+      ],
+      "latitude": 48.89315,
+      "longitude": 2.412763,
+      "ville": "Pantin"
+    },
+    {
+      "nom": "Égly",
+      "slug": "egly",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.582725,
+      "longitude": 2.223449,
+      "ville": "Égly"
+    },
+    {
+      "nom": "Émerainville-Pontault-Combault",
+      "slug": "emerainville-pontault-combault",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.805841,
+      "longitude": 2.619194,
+      "ville": "Pontault-Combault"
+    },
+    {
+      "nom": "Épinay-sur-Orge",
+      "slug": "epinay-sur-orge",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.669484,
+      "longitude": 2.332623,
+      "ville": "Épinay-sur-Orge"
+    },
+    {
+      "nom": "Épinay-sur-Seine",
+      "slug": "epinay-sur-seine",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.953495,
+      "longitude": 2.302347,
+      "ville": "Épinay-sur-Seine"
+    },
+    {
+      "nom": "Ermont-Eaubonne",
+      "slug": "ermont-eaubonne",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.980646,
+      "longitude": 2.272085,
+      "ville": "Eaubonne"
+    },
+    {
+      "nom": "Esplanade de la Défense",
+      "slug": "esplanade-de-la-defense",
+      "lignes": [
+        "Métro 1"
+      ],
+      "latitude": 48.888138,
+      "longitude": 2.249793,
+      "ville": "Courbevoie"
+    },
+    {
+      "nom": "Essonnes-Robinson",
+      "slug": "essonnes-robinson",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.605556,
+      "longitude": 2.462456,
+      "ville": "Corbeil-Essonnes"
+    },
+    {
+      "nom": "Étampes",
+      "slug": "etampes",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.436924,
+      "longitude": 2.159531,
+      "ville": "Étampes"
+    },
+    {
+      "nom": "Étienne Marcel",
+      "slug": "etienne-marcel",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.863972,
+      "longitude": 2.349618,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Étréchy",
+      "slug": "etrechy",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.493645,
+      "longitude": 2.194582,
+      "ville": "Étréchy"
+    },
+    {
+      "nom": "Europe",
+      "slug": "europe",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.87877,
+      "longitude": 2.322265,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Évry",
+      "slug": "evry",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.634268,
+      "longitude": 2.452573,
+      "ville": "Évry-Courcouronnes"
+    },
+    {
+      "nom": "Évry Courcouronnes",
+      "slug": "evry-courcouronnes",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.625901,
+      "longitude": 2.430155,
+      "ville": "Évry-Courcouronnes"
+    },
+    {
+      "nom": "Exelmans",
+      "slug": "exelmans",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.842413,
+      "longitude": 2.259608,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Faidherbe Chaligny",
+      "slug": "faidherbe-chaligny",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.850178,
+      "longitude": 2.384092,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Falguière",
+      "slug": "falguiere",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.84447,
+      "longitude": 2.317853,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Félix Faure",
+      "slug": "felix-faure",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.842747,
+      "longitude": 2.291912,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Filles du Calvaire",
+      "slug": "filles-du-calvaire",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.863258,
+      "longitude": 2.366661,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Fontaine-Michalon",
+      "slug": "fontaine-michalon",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.743017,
+      "longitude": 2.295921,
+      "ville": "Antony"
+    },
+    {
+      "nom": "Fontenay-aux-Roses",
+      "slug": "fontenay-aux-roses",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.787567,
+      "longitude": 2.292988,
+      "ville": "Fontenay-aux-Roses"
+    },
+    {
+      "nom": "Fontenay-sous-Bois",
+      "slug": "fontenay-sous-bois",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.843794,
+      "longitude": 2.463501,
+      "ville": "Fontenay-sous-Bois"
+    },
+    {
+      "nom": "Fort d'Aubervilliers",
+      "slug": "fort-d-aubervilliers",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.91495,
+      "longitude": 2.404409,
+      "ville": "Aubervilliers"
+    },
+    {
+      "nom": "Franconville-Le Plessis-Bouchard",
+      "slug": "franconville-le-plessis-bouchard",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.993713,
+      "longitude": 2.234276,
+      "ville": "Franconville"
+    },
+    {
+      "nom": "Franklin D. Roosevelt",
+      "slug": "franklin-d-roosevelt",
+      "lignes": [
+        "Métro 1",
+        "Métro 9"
+      ],
+      "latitude": 48.869069,
+      "longitude": 2.309056,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Front Populaire",
+      "slug": "front-populaire",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.906567,
+      "longitude": 2.36592,
+      "ville": "Saint-Denis"
+    },
+    {
+      "nom": "Gabriel Péri",
+      "slug": "gabriel-peri",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.916382,
+      "longitude": 2.294685,
+      "ville": "Asnières-sur-Seine"
+    },
+    {
+      "nom": "Gagny",
+      "slug": "gagny",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.883734,
+      "longitude": 2.525434,
+      "ville": "Gagny"
+    },
+    {
+      "nom": "Gaîté",
+      "slug": "gaite",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.838632,
+      "longitude": 2.322492,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Gallieni",
+      "slug": "gallieni",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.865335,
+      "longitude": 2.416697,
+      "ville": "Bagnolet"
+    },
+    {
+      "nom": "Gambetta",
+      "slug": "gambetta",
+      "lignes": [
+        "Métro 3",
+        "Métro 3bis"
+      ],
+      "latitude": 48.865071,
+      "longitude": 2.39783,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Gare d'Austerlitz",
+      "slug": "gare-d-austerlitz",
+      "lignes": [
+        "Métro 5",
+        "Métro 10"
+      ],
+      "latitude": 48.842398,
+      "longitude": 2.365383,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Gare de l'Est",
+      "slug": "gare-de-l-est",
+      "lignes": [
+        "Métro 4",
+        "Métro 5",
+        "Métro 7"
+      ],
+      "latitude": 48.87613,
+      "longitude": 2.357995,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Gare de Lyon",
+      "slug": "gare-de-lyon",
+      "lignes": [
+        "Métro 1",
+        "Métro 14",
+        "RER A",
+        "RER D"
+      ],
+      "latitude": 48.844317,
+      "longitude": 2.373718,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Gare du Nord",
+      "slug": "gare-du-nord",
+      "lignes": [
+        "Métro 4",
+        "Métro 5",
+        "RER B",
+        "RER D"
+      ],
+      "latitude": 48.880877,
+      "longitude": 2.357141,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Garges-Sarcelles",
+      "slug": "garges-sarcelles",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.976748,
+      "longitude": 2.390594,
+      "ville": "Garges-lès-Gonesse"
+    },
+    {
+      "nom": "Garibaldi",
+      "slug": "garibaldi",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.906094,
+      "longitude": 2.331831,
+      "ville": "Saint-Ouen-sur-Seine"
+    },
+    {
+      "nom": "Gennevilliers",
+      "slug": "gennevilliers",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.932896,
+      "longitude": 2.307943,
+      "ville": "Gennevilliers"
+    },
+    {
+      "nom": "Gentilly",
+      "slug": "gentilly",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.81523,
+      "longitude": 2.340891,
+      "ville": "Gentilly"
+    },
+    {
+      "nom": "George V",
+      "slug": "george-v",
+      "lignes": [
+        "Métro 1"
+      ],
+      "latitude": 48.872024,
+      "longitude": 2.30056,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Gif-sur-Yvette",
+      "slug": "gif-sur-yvette",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.698197,
+      "longitude": 2.136567,
+      "ville": "Gif-sur-Yvette"
+    },
+    {
+      "nom": "Glacière",
+      "slug": "glaciere",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.83113,
+      "longitude": 2.343512,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Goncourt",
+      "slug": "goncourt",
+      "lignes": [
+        "Métro 11"
+      ],
+      "latitude": 48.869958,
+      "longitude": 2.371095,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Goussainville",
+      "slug": "goussainville",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 49.023162,
+      "longitude": 2.462169,
+      "ville": "Goussainville"
+    },
+    {
+      "nom": "Grand-Bourg",
+      "slug": "grand-bourg",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.648489,
+      "longitude": 2.435331,
+      "ville": "Ris-Orangis"
+    },
+    {
+      "nom": "Grands Boulevards",
+      "slug": "grands-boulevards",
+      "lignes": [
+        "Métro 8",
+        "Métro 9"
+      ],
+      "latitude": 48.871257,
+      "longitude": 2.344561,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Gretz-Armainvilliers",
+      "slug": "gretz-armainvilliers",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.746452,
+      "longitude": 2.727229,
+      "ville": "Gretz-Armainvilliers"
+    },
+    {
+      "nom": "Grigny-Centre",
+      "slug": "grigny-centre",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.654849,
+      "longitude": 2.396784,
+      "ville": "Grigny"
+    },
+    {
+      "nom": "Guy Môquet",
+      "slug": "guy-moquet",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.892207,
+      "longitude": 2.32722,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Haussmann-Saint-Lazare",
+      "slug": "haussmann-saint-lazare",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.875029,
+      "longitude": 2.326722,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Havre-Caumartin",
+      "slug": "havre-caumartin",
+      "lignes": [
+        "Métro 3",
+        "Métro 9"
+      ],
+      "latitude": 48.873613,
+      "longitude": 2.327619,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Hoche",
+      "slug": "hoche",
+      "lignes": [
+        "Métro 5"
+      ],
+      "latitude": 48.891229,
+      "longitude": 2.402352,
+      "ville": "Pantin"
+    },
+    {
+      "nom": "Hôpital Bicêtre",
+      "slug": "hopital-bicetre",
+      "lignes": [
+        "Métro 14"
+      ],
+      "latitude": 48.80981,
+      "longitude": 2.34975,
+      "ville": "Gentilly"
+    },
+    {
+      "nom": "Hôtel de Ville",
+      "slug": "hotel-de-ville",
+      "lignes": [
+        "Métro 1",
+        "Métro 11"
+      ],
+      "latitude": 48.857465,
+      "longitude": 2.351293,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Houilles-Carrières-sur-Seine",
+      "slug": "houilles-carrieres-sur-seine",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.920379,
+      "longitude": 2.185353,
+      "ville": "Houilles"
+    },
+    {
+      "nom": "Iéna",
+      "slug": "iena",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.864794,
+      "longitude": 2.294162,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Invalides",
+      "slug": "invalides",
+      "lignes": [
+        "Métro 8",
+        "Métro 13",
+        "RER C"
+      ],
+      "latitude": 48.861098,
+      "longitude": 2.313773,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Issy",
+      "slug": "issy",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.819344,
+      "longitude": 2.257894,
+      "ville": "Issy-les-Moulineaux"
+    },
+    {
+      "nom": "Issy-Val-de-Seine",
+      "slug": "issy-val-de-seine",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.830595,
+      "longitude": 2.26407,
+      "ville": "Issy-les-Moulineaux"
+    },
+    {
+      "nom": "Ivry-sur-Seine",
+      "slug": "ivry-sur-seine",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.813989,
+      "longitude": 2.391687,
+      "ville": "Ivry-sur-Seine"
+    },
+    {
+      "nom": "Jacques Bonsergent",
+      "slug": "jacques-bonsergent",
+      "lignes": [
+        "Métro 5"
+      ],
+      "latitude": 48.870396,
+      "longitude": 2.3614,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Jasmin",
+      "slug": "jasmin",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.852504,
+      "longitude": 2.268177,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Jaurès",
+      "slug": "jaures",
+      "lignes": [
+        "Métro 2",
+        "Métro 5",
+        "Métro 7bis"
+      ],
+      "latitude": 48.882428,
+      "longitude": 2.370783,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Javel",
+      "slug": "javel",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.847157,
+      "longitude": 2.278036,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Javel - André Citroën",
+      "slug": "javel-andre-citroen",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.846157,
+      "longitude": 2.2784,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Joinville-le-Pont",
+      "slug": "joinville-le-pont",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.821039,
+      "longitude": 2.463857,
+      "ville": "Joinville-le-Pont"
+    },
+    {
+      "nom": "Jourdain",
+      "slug": "jourdain",
+      "lignes": [
+        "Métro 11"
+      ],
+      "latitude": 48.875112,
+      "longitude": 2.389415,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Jules Joffrin",
+      "slug": "jules-joffrin",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.892419,
+      "longitude": 2.344765,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Jussieu",
+      "slug": "jussieu",
+      "lignes": [
+        "Métro 7",
+        "Métro 10"
+      ],
+      "latitude": 48.846051,
+      "longitude": 2.354984,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Juvisy",
+      "slug": "juvisy",
+      "lignes": [
+        "RER C",
+        "RER D"
+      ],
+      "latitude": 48.689666,
+      "longitude": 2.38334,
+      "ville": "Juvisy-sur-Orge"
+    },
+    {
+      "nom": "Kléber",
+      "slug": "kleber",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.871262,
+      "longitude": 2.293241,
+      "ville": "Paris"
+    },
+    {
+      "nom": "L'Haÿ-les-Roses",
+      "slug": "l-hay-les-roses",
+      "lignes": [
+        "Métro 14"
+      ],
+      "latitude": 48.775314,
+      "longitude": 2.354365,
+      "ville": "L'Haÿ-les-Roses"
+    },
+    {
+      "nom": "La Borne Blanche",
+      "slug": "la-borne-blanche",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 49.12621,
+      "longitude": 2.507014,
+      "ville": "Orry-la-Ville"
+    },
+    {
+      "nom": "La Chapelle",
+      "slug": "la-chapelle",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.8844,
+      "longitude": 2.3604,
+      "ville": "Paris"
+    },
+    {
+      "nom": "La Courneuve 8 Mai 1945",
+      "slug": "la-courneuve-8-mai-1945",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.920786,
+      "longitude": 2.410599,
+      "ville": "La Courneuve"
+    },
+    {
+      "nom": "La Courneuve-Aubervilliers",
+      "slug": "la-courneuve-aubervilliers",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.924354,
+      "longitude": 2.386388,
+      "ville": "La Courneuve"
+    },
+    {
+      "nom": "La Croix-de-Berny-Fresnes",
+      "slug": "la-croix-de-berny-fresnes",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.761694,
+      "longitude": 2.304227,
+      "ville": "Antony"
+    },
+    {
+      "nom": "La Défense",
+      "slug": "la-defense",
+      "lignes": [
+        "Métro 1",
+        "RER A",
+        "RER E"
+      ],
+      "latitude": 48.892247,
+      "longitude": 2.238394,
+      "ville": "Puteaux"
+    },
+    {
+      "nom": "La Dhuys",
+      "slug": "la-dhuys",
+      "lignes": [
+        "Métro 11"
+      ],
+      "latitude": 48.877993,
+      "longitude": 2.465472,
+      "ville": "Rosny-sous-Bois"
+    },
+    {
+      "nom": "La Ferté-Alais",
+      "slug": "la-ferte-alais",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.485514,
+      "longitude": 2.352194,
+      "ville": "Baulne"
+    },
+    {
+      "nom": "La Fourche",
+      "slug": "la-fourche",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.887184,
+      "longitude": 2.32578,
+      "ville": "Paris"
+    },
+    {
+      "nom": "La Hacquinière",
+      "slug": "la-hacquiniere",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.695264,
+      "longitude": 2.151642,
+      "ville": "Bures-sur-Yvette"
+    },
+    {
+      "nom": "La Motte Picquet-Grenelle",
+      "slug": "la-motte-picquet-grenelle",
+      "lignes": [
+        "Métro 6",
+        "Métro 8",
+        "Métro 10"
+      ],
+      "latitude": 48.849297,
+      "longitude": 2.298727,
+      "ville": "Paris"
+    },
+    {
+      "nom": "La Muette",
+      "slug": "la-muette",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.858046,
+      "longitude": 2.274155,
+      "ville": "Paris"
+    },
+    {
+      "nom": "La Norville",
+      "slug": "la-norville",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.591119,
+      "longitude": 2.266214,
+      "ville": "La Norville"
+    },
+    {
+      "nom": "La Plaine-Stade de France",
+      "slug": "la-plaine-stade-de-france",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.918008,
+      "longitude": 2.362471,
+      "ville": "Saint-Denis"
+    },
+    {
+      "nom": "La Tour Maubourg",
+      "slug": "la-tour-maubourg",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.857725,
+      "longitude": 2.310566,
+      "ville": "Paris"
+    },
+    {
+      "nom": "La Varenne-Chennevières",
+      "slug": "la-varenne-chennevieres",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.795384,
+      "longitude": 2.513423,
+      "ville": "Saint-Maur-des-Fossés"
+    },
+    {
+      "nom": "Lamarck-Caulaincourt",
+      "slug": "lamarck-caulaincourt",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.889674,
+      "longitude": 2.338761,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Laplace",
+      "slug": "laplace",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.808297,
+      "longitude": 2.334354,
+      "ville": "Arcueil"
+    },
+    {
+      "nom": "Lardy",
+      "slug": "lardy",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.520404,
+      "longitude": 2.25474,
+      "ville": "Lardy"
+    },
+    {
+      "nom": "Laumière",
+      "slug": "laumiere",
+      "lignes": [
+        "Métro 5"
+      ],
+      "latitude": 48.884971,
+      "longitude": 2.378717,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Le Blanc-Mesnil",
+      "slug": "le-blanc-mesnil",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.932305,
+      "longitude": 2.475674,
+      "ville": "Le Blanc-Mesnil"
+    },
+    {
+      "nom": "Le Bourget",
+      "slug": "le-bourget",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.93074,
+      "longitude": 2.425791,
+      "ville": "Le Bourget"
+    },
+    {
+      "nom": "Le Bras-de-Fer",
+      "slug": "le-bras-de-fer",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.623332,
+      "longitude": 2.451409,
+      "ville": "Évry-Courcouronnes"
+    },
+    {
+      "nom": "Le Chénay-Gagny",
+      "slug": "le-chenay-gagny",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.877158,
+      "longitude": 2.552882,
+      "ville": "Gagny"
+    },
+    {
+      "nom": "Le Coudray-Montceaux",
+      "slug": "le-coudray-montceaux",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.566118,
+      "longitude": 2.492713,
+      "ville": "Le Coudray-Montceaux"
+    },
+    {
+      "nom": "Le Guichet",
+      "slug": "le-guichet",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.705404,
+      "longitude": 2.192735,
+      "ville": "Orsay"
+    },
+    {
+      "nom": "Le Kremlin-Bicêtre",
+      "slug": "le-kremlin-bicetre",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.81013,
+      "longitude": 2.362263,
+      "ville": "Le Kremlin-Bicêtre"
+    },
+    {
+      "nom": "Le Mée",
+      "slug": "le-mee",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.538775,
+      "longitude": 2.625522,
+      "ville": "Le Mée-sur-Seine"
+    },
+    {
+      "nom": "Le Parc de Saint-Maur",
+      "slug": "le-parc-de-saint-maur",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.805378,
+      "longitude": 2.48635,
+      "ville": "Saint-Maur-des-Fossés"
+    },
+    {
+      "nom": "Le Peletier",
+      "slug": "le-peletier",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.874972,
+      "longitude": 2.340576,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Le Plessis-Chenet",
+      "slug": "le-plessis-chenet",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.573808,
+      "longitude": 2.479469,
+      "ville": "Le Coudray-Montceaux"
+    },
+    {
+      "nom": "Le Raincy-Villemomble-Montfermeil",
+      "slug": "le-raincy-villemomble-montfermeil",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.888866,
+      "longitude": 2.513158,
+      "ville": "Villemomble"
+    },
+    {
+      "nom": "Le Vert de Maisons",
+      "slug": "le-vert-de-maisons",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.788467,
+      "longitude": 2.432244,
+      "ville": "Alfortville"
+    },
+    {
+      "nom": "Le Vésinet-Centre",
+      "slug": "le-vesinet-centre",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.890086,
+      "longitude": 2.134601,
+      "ville": "Le Vésinet"
+    },
+    {
+      "nom": "Le Vésinet-Le Pecq",
+      "slug": "le-vesinet-le-pecq",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.897973,
+      "longitude": 2.122117,
+      "ville": "Le Vésinet"
+    },
+    {
+      "nom": "Ledru Rollin",
+      "slug": "ledru-rollin",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.851524,
+      "longitude": 2.375101,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Les Agnettes",
+      "slug": "les-agnettes",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.923104,
+      "longitude": 2.28628,
+      "ville": "Gennevilliers"
+    },
+    {
+      "nom": "Les Ardoines",
+      "slug": "les-ardoines",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.782226,
+      "longitude": 2.40959,
+      "ville": "Vitry-sur-Seine"
+    },
+    {
+      "nom": "Les Baconnets",
+      "slug": "les-baconnets",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.739681,
+      "longitude": 2.287667,
+      "ville": "Antony"
+    },
+    {
+      "nom": "Les Boullereaux-Champigny",
+      "slug": "les-boullereaux-champigny",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.824849,
+      "longitude": 2.511856,
+      "ville": "Champigny-sur-Marne"
+    },
+    {
+      "nom": "Les Courtilles",
+      "slug": "les-courtilles",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.930757,
+      "longitude": 2.284174,
+      "ville": "Gennevilliers"
+    },
+    {
+      "nom": "Les Gobelins",
+      "slug": "les-gobelins",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.83593,
+      "longitude": 2.352542,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Les Grésillons",
+      "slug": "les-gresillons",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.920873,
+      "longitude": 2.313835,
+      "ville": "Gennevilliers"
+    },
+    {
+      "nom": "Les Halles",
+      "slug": "les-halles",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.862515,
+      "longitude": 2.345786,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Les Noues",
+      "slug": "les-noues",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 49.033183,
+      "longitude": 2.478033,
+      "ville": "Goussainville"
+    },
+    {
+      "nom": "Les Sablons",
+      "slug": "les-sablons",
+      "lignes": [
+        "Métro 1"
+      ],
+      "latitude": 48.881016,
+      "longitude": 2.272239,
+      "ville": "Neuilly-sur-Seine"
+    },
+    {
+      "nom": "Les Saules",
+      "slug": "les-saules",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.745072,
+      "longitude": 2.417521,
+      "ville": "Orly"
+    },
+    {
+      "nom": "Les Yvris-Noisy-le-Grand",
+      "slug": "les-yvris-noisy-le-grand",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.823152,
+      "longitude": 2.579837,
+      "ville": "Noisy-le-Grand"
+    },
+    {
+      "nom": "Liberté",
+      "slug": "liberte",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.82662,
+      "longitude": 2.405852,
+      "ville": "Charenton-le-Pont"
+    },
+    {
+      "nom": "Liège",
+      "slug": "liege",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.879635,
+      "longitude": 2.327022,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Lieusaint-Moissy",
+      "slug": "lieusaint-moissy",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.628376,
+      "longitude": 2.569584,
+      "ville": "Moissy-Cramayel"
+    },
+    {
+      "nom": "Lognes",
+      "slug": "lognes",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.839219,
+      "longitude": 2.633211,
+      "ville": "Lognes"
+    },
+    {
+      "nom": "Louis Blanc",
+      "slug": "louis-blanc",
+      "lignes": [
+        "Métro 7",
+        "Métro 7bis"
+      ],
+      "latitude": 48.881069,
+      "longitude": 2.364686,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Louise Michel",
+      "slug": "louise-michel",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.888706,
+      "longitude": 2.288084,
+      "ville": "Levallois-Perret"
+    },
+    {
+      "nom": "Lourmel",
+      "slug": "lourmel",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.838735,
+      "longitude": 2.282143,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Louvre-Rivoli",
+      "slug": "louvre-rivoli",
+      "lignes": [
+        "Métro 1"
+      ],
+      "latitude": 48.860806,
+      "longitude": 2.341109,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Louvres",
+      "slug": "louvres",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 49.049326,
+      "longitude": 2.501758,
+      "ville": "Louvres"
+    },
+    {
+      "nom": "Lozère",
+      "slug": "lozere",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.705969,
+      "longitude": 2.212262,
+      "ville": "Palaiseau"
+    },
+    {
+      "nom": "Luxembourg",
+      "slug": "luxembourg",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.845434,
+      "longitude": 2.339763,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Mabillon",
+      "slug": "mabillon",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.853017,
+      "longitude": 2.335502,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Madeleine",
+      "slug": "madeleine",
+      "lignes": [
+        "Métro 8",
+        "Métro 12",
+        "Métro 14"
+      ],
+      "latitude": 48.870178,
+      "longitude": 2.325729,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Magenta",
+      "slug": "magenta",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.880775,
+      "longitude": 2.358733,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Mairie d'Aubervilliers",
+      "slug": "mairie-d-aubervilliers",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.913711,
+      "longitude": 2.380736,
+      "ville": "Aubervilliers"
+    },
+    {
+      "nom": "Mairie d'Issy",
+      "slug": "mairie-d-issy",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.824309,
+      "longitude": 2.273666,
+      "ville": "Issy-les-Moulineaux"
+    },
+    {
+      "nom": "Mairie d'Ivry",
+      "slug": "mairie-d-ivry",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.810521,
+      "longitude": 2.38429,
+      "ville": "Ivry-sur-Seine"
+    },
+    {
+      "nom": "Mairie de Clichy",
+      "slug": "mairie-de-clichy",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.903234,
+      "longitude": 2.306011,
+      "ville": "Clichy"
+    },
+    {
+      "nom": "Mairie de Montreuil",
+      "slug": "mairie-de-montreuil",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.862299,
+      "longitude": 2.441522,
+      "ville": "Montreuil"
+    },
+    {
+      "nom": "Mairie de Montrouge",
+      "slug": "mairie-de-montrouge",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.818676,
+      "longitude": 2.31974,
+      "ville": "Montrouge"
+    },
+    {
+      "nom": "Mairie de Saint-Ouen",
+      "slug": "mairie-de-saint-ouen",
+      "lignes": [
+        "Métro 13",
+        "Métro 14"
+      ],
+      "latitude": 48.912583,
+      "longitude": 2.334294,
+      "ville": "Saint-Ouen-sur-Seine"
+    },
+    {
+      "nom": "Mairie des Lilas",
+      "slug": "mairie-des-lilas",
+      "lignes": [
+        "Métro 11"
+      ],
+      "latitude": 48.879761,
+      "longitude": 2.41648,
+      "ville": "Les Lilas"
+    },
+    {
+      "nom": "Maison Blanche",
+      "slug": "maison-blanche",
+      "lignes": [
+        "Métro 7",
+        "Métro 14"
+      ],
+      "latitude": 48.821802,
+      "longitude": 2.358803,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Maisons-Alfort-Alfortville",
+      "slug": "maisons-alfort-alfortville",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.802049,
+      "longitude": 2.426482,
+      "ville": "Alfortville"
+    },
+    {
+      "nom": "Maisons-Alfort-Les Juilliottes",
+      "slug": "maisons-alfort-les-juilliottes",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.803355,
+      "longitude": 2.445574,
+      "ville": "Maisons-Alfort"
+    },
+    {
+      "nom": "Maisons-Alfort-Stade",
+      "slug": "maisons-alfort-stade",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.809144,
+      "longitude": 2.43451,
+      "ville": "Maisons-Alfort"
+    },
+    {
+      "nom": "Maisons-Laffitte",
+      "slug": "maisons-laffitte",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.945503,
+      "longitude": 2.145017,
+      "ville": "Maisons-Laffitte"
+    },
+    {
+      "nom": "Maisse",
+      "slug": "maisse",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.393642,
+      "longitude": 2.393411,
+      "ville": "Maisse"
+    },
+    {
+      "nom": "Malakoff - Plateau de Vanves",
+      "slug": "malakoff-plateau-de-vanves",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.822584,
+      "longitude": 2.298464,
+      "ville": "Malakoff"
+    },
+    {
+      "nom": "Malakoff - Rue Étienne Dolet",
+      "slug": "malakoff-rue-etienne-dolet",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.815308,
+      "longitude": 2.297078,
+      "ville": "Malakoff"
+    },
+    {
+      "nom": "Malesherbes",
+      "slug": "malesherbes",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.882892,
+      "longitude": 2.309052,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Malesherbes (RER D)",
+      "slug": "malesherbes-rer-d",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.293592,
+      "longitude": 2.401134,
+      "ville": "Le Malesherbois"
+    },
+    {
+      "nom": "Maraîchers",
+      "slug": "maraichers",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.852725,
+      "longitude": 2.406089,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Marcadet-Poissonniers",
+      "slug": "marcadet-poissonniers",
+      "lignes": [
+        "Métro 4",
+        "Métro 12"
+      ],
+      "latitude": 48.891452,
+      "longitude": 2.349721,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Marcel Sembat",
+      "slug": "marcel-sembat",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.833629,
+      "longitude": 2.243579,
+      "ville": "Boulogne-Billancourt"
+    },
+    {
+      "nom": "Marne-la-Vallée-Chessy",
+      "slug": "marne-la-vallee-chessy",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.86995,
+      "longitude": 2.782227,
+      "ville": "Chessy"
+    },
+    {
+      "nom": "Marolles-en-Hurepoix",
+      "slug": "marolles-en-hurepoix",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.565594,
+      "longitude": 2.290924,
+      "ville": "Marolles-en-Hurepoix"
+    },
+    {
+      "nom": "Marx Dormoy",
+      "slug": "marx-dormoy",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.890485,
+      "longitude": 2.359996,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Massy-Palaiseau",
+      "slug": "massy-palaiseau",
+      "lignes": [
+        "RER B",
+        "RER C"
+      ],
+      "latitude": 48.725548,
+      "longitude": 2.259135,
+      "ville": "Massy"
+    },
+    {
+      "nom": "Massy-Verrières",
+      "slug": "massy-verrieres",
+      "lignes": [
+        "RER B",
+        "RER C"
+      ],
+      "latitude": 48.734888,
+      "longitude": 2.274002,
+      "ville": "Massy"
+    },
+    {
+      "nom": "Maubert-Mutualité",
+      "slug": "maubert-mutualite",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.85009,
+      "longitude": 2.348209,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Melun",
+      "slug": "melun",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.527243,
+      "longitude": 2.65499,
+      "ville": "Melun"
+    },
+    {
+      "nom": "Ménilmontant",
+      "slug": "menilmontant",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.866447,
+      "longitude": 2.383599,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Mennecy",
+      "slug": "mennecy",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.570597,
+      "longitude": 2.432099,
+      "ville": "Mennecy"
+    },
+    {
+      "nom": "Meudon-Val-Fleury",
+      "slug": "meudon-val-fleury",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.807493,
+      "longitude": 2.240883,
+      "ville": "Meudon"
+    },
+    {
+      "nom": "Michel Ange-Auteuil",
+      "slug": "michel-ange-auteuil",
+      "lignes": [
+        "Métro 9",
+        "Métro 10"
+      ],
+      "latitude": 48.847915,
+      "longitude": 2.26415,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Michel Ange-Molitor",
+      "slug": "michel-ange-molitor",
+      "lignes": [
+        "Métro 9",
+        "Métro 10"
+      ],
+      "latitude": 48.845153,
+      "longitude": 2.261684,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Michel Bizot",
+      "slug": "michel-bizot",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.837117,
+      "longitude": 2.402333,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Mirabeau",
+      "slug": "mirabeau",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.847131,
+      "longitude": 2.272764,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Miromesnil",
+      "slug": "miromesnil",
+      "lignes": [
+        "Métro 9",
+        "Métro 13"
+      ],
+      "latitude": 48.873752,
+      "longitude": 2.3146,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Mitry-Claye",
+      "slug": "mitry-claye",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.975859,
+      "longitude": 2.642406,
+      "ville": "Mitry-Mory"
+    },
+    {
+      "nom": "Monceau",
+      "slug": "monceau",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.880325,
+      "longitude": 2.308774,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Montgallet",
+      "slug": "montgallet",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.844066,
+      "longitude": 2.390482,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Montgeron-Crosne",
+      "slug": "montgeron-crosne",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.708238,
+      "longitude": 2.462282,
+      "ville": "Montgeron"
+    },
+    {
+      "nom": "Montigny-Beauchamp",
+      "slug": "montigny-beauchamp",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 49.007768,
+      "longitude": 2.196503,
+      "ville": "Beauchamp"
+    },
+    {
+      "nom": "Montparnasse-Bienvenüe",
+      "slug": "montparnasse-bienvenue",
+      "lignes": [
+        "Métro 4",
+        "Métro 6",
+        "Métro 12",
+        "Métro 13"
+      ],
+      "latitude": 48.842987,
+      "longitude": 2.322753,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Montreuil - Hôpital",
+      "slug": "montreuil-hopital",
+      "lignes": [
+        "Métro 11"
+      ],
+      "latitude": 48.878337,
+      "longitude": 2.454714,
+      "ville": "Noisy-le-Sec"
+    },
+    {
+      "nom": "Moulin-Galant",
+      "slug": "moulin-galant",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.587154,
+      "longitude": 2.47349,
+      "ville": "Corbeil-Essonnes"
+    },
+    {
+      "nom": "Mouton-Duvernet",
+      "slug": "mouton-duvernet",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.831113,
+      "longitude": 2.329705,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Musée d'Orsay",
+      "slug": "musee-d-orsay",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.860351,
+      "longitude": 2.32676,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Nanterre - La Folie",
+      "slug": "nanterre-la-folie",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.897587,
+      "longitude": 2.223739,
+      "ville": "Nanterre"
+    },
+    {
+      "nom": "Nanterre-Préfecture",
+      "slug": "nanterre-prefecture",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.895745,
+      "longitude": 2.223213,
+      "ville": "Nanterre"
+    },
+    {
+      "nom": "Nanterre-Université",
+      "slug": "nanterre-universite",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.90101,
+      "longitude": 2.213557,
+      "ville": "Nanterre"
+    },
+    {
+      "nom": "Nanterre-Ville",
+      "slug": "nanterre-ville",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.895126,
+      "longitude": 2.195364,
+      "ville": "Nanterre"
+    },
+    {
+      "nom": "Nation",
+      "slug": "nation",
+      "lignes": [
+        "Métro 1",
+        "Métro 2",
+        "Métro 6",
+        "Métro 9",
+        "RER A"
+      ],
+      "latitude": 48.848122,
+      "longitude": 2.395556,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Nationale",
+      "slug": "nationale",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.833217,
+      "longitude": 2.362856,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Neuilly Porte Maillot",
+      "slug": "neuilly-porte-maillot",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.877908,
+      "longitude": 2.284431,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Neuilly-Plaisance",
+      "slug": "neuilly-plaisance",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.852907,
+      "longitude": 2.514312,
+      "ville": "Neuilly-Plaisance"
+    },
+    {
+      "nom": "Neuville Université",
+      "slug": "neuville-universite",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 49.014134,
+      "longitude": 2.078307,
+      "ville": "Neuville-sur-Oise"
+    },
+    {
+      "nom": "Nogent-le-Perreux",
+      "slug": "nogent-le-perreux",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.839342,
+      "longitude": 2.494188,
+      "ville": "Le Perreux-sur-Marne"
+    },
+    {
+      "nom": "Nogent-sur-Marne",
+      "slug": "nogent-sur-marne",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.834289,
+      "longitude": 2.471681,
+      "ville": "Nogent-sur-Marne"
+    },
+    {
+      "nom": "Noisiel",
+      "slug": "noisiel",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.843509,
+      "longitude": 2.616679,
+      "ville": "Noisiel"
+    },
+    {
+      "nom": "Noisy - Champs",
+      "slug": "noisy-champs",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.842885,
+      "longitude": 2.580086,
+      "ville": "Noisy-le-Grand"
+    },
+    {
+      "nom": "Noisy-le-Grand-Mont d'Est",
+      "slug": "noisy-le-grand-mont-d-est",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.840844,
+      "longitude": 2.5499,
+      "ville": "Noisy-le-Grand"
+    },
+    {
+      "nom": "Noisy-le-Sec",
+      "slug": "noisy-le-sec",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.896652,
+      "longitude": 2.458363,
+      "ville": "Noisy-le-Sec"
+    },
+    {
+      "nom": "Notre-Dame-de-Lorette",
+      "slug": "notre-dame-de-lorette",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.876047,
+      "longitude": 2.337496,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Notre-Dame-des-Champs",
+      "slug": "notre-dame-des-champs",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.844943,
+      "longitude": 2.328778,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Oberkampf",
+      "slug": "oberkampf",
+      "lignes": [
+        "Métro 5",
+        "Métro 9"
+      ],
+      "latitude": 48.864992,
+      "longitude": 2.367956,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Odéon",
+      "slug": "odeon",
+      "lignes": [
+        "Métro 4",
+        "Métro 10"
+      ],
+      "latitude": 48.852118,
+      "longitude": 2.34017,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Olympiades",
+      "slug": "olympiades",
+      "lignes": [
+        "Métro 14"
+      ],
+      "latitude": 48.827164,
+      "longitude": 2.367173,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Opéra",
+      "slug": "opera",
+      "lignes": [
+        "Métro 3",
+        "Métro 7",
+        "Métro 8"
+      ],
+      "latitude": 48.870577,
+      "longitude": 2.331758,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Orangis-Bois de l'Epine",
+      "slug": "orangis-bois-de-l-epine",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.636351,
+      "longitude": 2.407796,
+      "ville": "Ris-Orangis"
+    },
+    {
+      "nom": "Orly Ville",
+      "slug": "orly-ville",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.741879,
+      "longitude": 2.402909,
+      "ville": "Orly"
+    },
+    {
+      "nom": "Orry-la-Ville-Coye-la-Forêt",
+      "slug": "orry-la-ville-coye-la-foret",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 49.138286,
+      "longitude": 2.490179,
+      "ville": "Orry-la-Ville"
+    },
+    {
+      "nom": "Orsay-Ville",
+      "slug": "orsay-ville",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.697506,
+      "longitude": 2.181054,
+      "ville": "Orsay"
+    },
+    {
+      "nom": "Ourcq",
+      "slug": "ourcq",
+      "lignes": [
+        "Métro 5"
+      ],
+      "latitude": 48.886857,
+      "longitude": 2.385913,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Ozoir-la-Ferrière",
+      "slug": "ozoir-la-ferriere",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.770779,
+      "longitude": 2.690253,
+      "ville": "Ozoir-la-Ferrière"
+    },
+    {
+      "nom": "Palais Royal - Musée du Louvre",
+      "slug": "palais-royal-musee-du-louvre",
+      "lignes": [
+        "Métro 1",
+        "Métro 7"
+      ],
+      "latitude": 48.862589,
+      "longitude": 2.336687,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Palaiseau",
+      "slug": "palaiseau",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.716946,
+      "longitude": 2.245673,
+      "ville": "Palaiseau"
+    },
+    {
+      "nom": "Palaiseau-Villebon",
+      "slug": "palaiseau-villebon",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.708141,
+      "longitude": 2.237314,
+      "ville": "Palaiseau"
+    },
+    {
+      "nom": "Pantin",
+      "slug": "pantin",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.898112,
+      "longitude": 2.400362,
+      "ville": "Pantin"
+    },
+    {
+      "nom": "Parc de Sceaux",
+      "slug": "parc-de-sceaux",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.769563,
+      "longitude": 2.309905,
+      "ville": "Antony"
+    },
+    {
+      "nom": "Parc des Expositions",
+      "slug": "parc-des-expositions",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.973425,
+      "longitude": 2.51436,
+      "ville": "Villepinte"
+    },
+    {
+      "nom": "Paris Austerlitz",
+      "slug": "paris-austerlitz",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.842528,
+      "longitude": 2.365433,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Parmentier",
+      "slug": "parmentier",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.865254,
+      "longitude": 2.374582,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Passy",
+      "slug": "passy",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.857449,
+      "longitude": 2.285812,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Pasteur",
+      "slug": "pasteur",
+      "lignes": [
+        "Métro 6",
+        "Métro 12"
+      ],
+      "latitude": 48.842774,
+      "longitude": 2.31263,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Pelleport",
+      "slug": "pelleport",
+      "lignes": [
+        "Métro 3bis"
+      ],
+      "latitude": 48.86844,
+      "longitude": 2.401562,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Père Lachaise",
+      "slug": "pere-lachaise",
+      "lignes": [
+        "Métro 2",
+        "Métro 3"
+      ],
+      "latitude": 48.862653,
+      "longitude": 2.386859,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Pereire-Levallois",
+      "slug": "pereire-levallois",
+      "lignes": [
+        "Métro 3",
+        "RER C"
+      ],
+      "latitude": 48.885469,
+      "longitude": 2.298502,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Pernety",
+      "slug": "pernety",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.834226,
+      "longitude": 2.318616,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Philippe Auguste",
+      "slug": "philippe-auguste",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.858062,
+      "longitude": 2.390861,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Picpus",
+      "slug": "picpus",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.845062,
+      "longitude": 2.401289,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Pierre et Marie Curie",
+      "slug": "pierre-et-marie-curie",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.815931,
+      "longitude": 2.377267,
+      "ville": "Ivry-sur-Seine"
+    },
+    {
+      "nom": "Pierrefitte Stains",
+      "slug": "pierrefitte-stains",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.963755,
+      "longitude": 2.372103,
+      "ville": "Saint-Denis"
+    },
+    {
+      "nom": "Pierrelaye",
+      "slug": "pierrelaye",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 49.019137,
+      "longitude": 2.154663,
+      "ville": "Pierrelaye"
+    },
+    {
+      "nom": "Pigalle",
+      "slug": "pigalle",
+      "lignes": [
+        "Métro 2",
+        "Métro 12"
+      ],
+      "latitude": 48.882237,
+      "longitude": 2.337699,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Place d'Italie",
+      "slug": "place-d-italie",
+      "lignes": [
+        "Métro 5",
+        "Métro 6",
+        "Métro 7"
+      ],
+      "latitude": 48.831111,
+      "longitude": 2.355782,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Place de Clichy",
+      "slug": "place-de-clichy",
+      "lignes": [
+        "Métro 2",
+        "Métro 13"
+      ],
+      "latitude": 48.883902,
+      "longitude": 2.327887,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Place des Fêtes",
+      "slug": "place-des-fetes",
+      "lignes": [
+        "Métro 7bis",
+        "Métro 11"
+      ],
+      "latitude": 48.876878,
+      "longitude": 2.39302,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Place Monge",
+      "slug": "place-monge",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.842867,
+      "longitude": 2.352225,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Plaisance",
+      "slug": "plaisance",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.831826,
+      "longitude": 2.314122,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Poissonnière",
+      "slug": "poissonniere",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.8771,
+      "longitude": 2.348776,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Poissy",
+      "slug": "poissy",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.933265,
+      "longitude": 2.041072,
+      "ville": "Poissy"
+    },
+    {
+      "nom": "Pont Cardinet",
+      "slug": "pont-cardinet",
+      "lignes": [
+        "Métro 14"
+      ],
+      "latitude": 48.889561,
+      "longitude": 2.315177,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Pont de l'Alma",
+      "slug": "pont-de-l-alma",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.862662,
+      "longitude": 2.30099,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Pont de Levallois",
+      "slug": "pont-de-levallois",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.897154,
+      "longitude": 2.280414,
+      "ville": "Levallois-Perret"
+    },
+    {
+      "nom": "Pont de Neuilly",
+      "slug": "pont-de-neuilly",
+      "lignes": [
+        "Métro 1"
+      ],
+      "latitude": 48.884708,
+      "longitude": 2.260515,
+      "ville": "Neuilly-sur-Seine"
+    },
+    {
+      "nom": "Pont de Rungis",
+      "slug": "pont-de-rungis",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.74835,
+      "longitude": 2.373112,
+      "ville": "Thiais"
+    },
+    {
+      "nom": "Pont de Sèvres",
+      "slug": "pont-de-sevres",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.829746,
+      "longitude": 2.231028,
+      "ville": "Boulogne-Billancourt"
+    },
+    {
+      "nom": "Pont du Garigliano",
+      "slug": "pont-du-garigliano",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.83909,
+      "longitude": 2.270458,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Pont Marie",
+      "slug": "pont-marie",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.853575,
+      "longitude": 2.357163,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Pont Neuf",
+      "slug": "pont-neuf",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.858554,
+      "longitude": 2.342233,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Ponthierry-Pringy",
+      "slug": "ponthierry-pringy",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.53514,
+      "longitude": 2.544349,
+      "ville": "Saint-Fargeau-Ponthierry"
+    },
+    {
+      "nom": "Pontoise",
+      "slug": "pontoise",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 49.046646,
+      "longitude": 2.095195,
+      "ville": "Pontoise"
+    },
+    {
+      "nom": "Porchefontaine",
+      "slug": "porchefontaine",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.796528,
+      "longitude": 2.152379,
+      "ville": "Versailles"
+    },
+    {
+      "nom": "Port Royal",
+      "slug": "port-royal",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.840034,
+      "longitude": 2.337096,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte d'Auteuil",
+      "slug": "porte-d-auteuil",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.847972,
+      "longitude": 2.257745,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte d'Italie",
+      "slug": "porte-d-italie",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.819223,
+      "longitude": 2.359705,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte d'Ivry",
+      "slug": "porte-d-ivry",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.821356,
+      "longitude": 2.369291,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte d'Orléans",
+      "slug": "porte-d-orleans",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.823412,
+      "longitude": 2.325576,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte Dauphine",
+      "slug": "porte-dauphine",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.871467,
+      "longitude": 2.277083,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de Bagnolet",
+      "slug": "porte-de-bagnolet",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.8646,
+      "longitude": 2.408031,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de Champerret",
+      "slug": "porte-de-champerret",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.886006,
+      "longitude": 2.29353,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de Charenton",
+      "slug": "porte-de-charenton",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.832737,
+      "longitude": 2.40031,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de Choisy",
+      "slug": "porte-de-choisy",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.819876,
+      "longitude": 2.364532,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de Clichy",
+      "slug": "porte-de-clichy",
+      "lignes": [
+        "Métro 13",
+        "Métro 14",
+        "RER C"
+      ],
+      "latitude": 48.894467,
+      "longitude": 2.314054,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de Clignancourt",
+      "slug": "porte-de-clignancourt",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.897402,
+      "longitude": 2.344848,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de la Chapelle",
+      "slug": "porte-de-la-chapelle",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.897245,
+      "longitude": 2.359508,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de la Villette",
+      "slug": "porte-de-la-villette",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.89739,
+      "longitude": 2.385508,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de Montreuil",
+      "slug": "porte-de-montreuil",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.853773,
+      "longitude": 2.411895,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de Pantin",
+      "slug": "porte-de-pantin",
+      "lignes": [
+        "Métro 5"
+      ],
+      "latitude": 48.888417,
+      "longitude": 2.391784,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de Saint-Cloud",
+      "slug": "porte-de-saint-cloud",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.837961,
+      "longitude": 2.257122,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de Saint-Ouen",
+      "slug": "porte-de-saint-ouen",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.897375,
+      "longitude": 2.328943,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de Vanves",
+      "slug": "porte-de-vanves",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.827796,
+      "longitude": 2.305535,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de Versailles",
+      "slug": "porte-de-versailles",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.832449,
+      "longitude": 2.288022,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte de Vincennes",
+      "slug": "porte-de-vincennes",
+      "lignes": [
+        "Métro 1"
+      ],
+      "latitude": 48.847336,
+      "longitude": 2.408089,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte des Lilas",
+      "slug": "porte-des-lilas",
+      "lignes": [
+        "Métro 3bis",
+        "Métro 11"
+      ],
+      "latitude": 48.877143,
+      "longitude": 2.406605,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte Dorée",
+      "slug": "porte-doree",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.834785,
+      "longitude": 2.405383,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Porte Maillot",
+      "slug": "porte-maillot",
+      "lignes": [
+        "Métro 1",
+        "RER E"
+      ],
+      "latitude": 48.877742,
+      "longitude": 2.283069,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Pré Saint-Gervais",
+      "slug": "pre-saint-gervais",
+      "lignes": [
+        "Métro 7bis"
+      ],
+      "latitude": 48.880272,
+      "longitude": 2.398468,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Pyramides",
+      "slug": "pyramides",
+      "lignes": [
+        "Métro 7",
+        "Métro 14"
+      ],
+      "latitude": 48.865822,
+      "longitude": 2.334314,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Pyrénées",
+      "slug": "pyrenees",
+      "lignes": [
+        "Métro 11"
+      ],
+      "latitude": 48.873882,
+      "longitude": 2.385316,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Quai de la Gare",
+      "slug": "quai-de-la-gare",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.837045,
+      "longitude": 2.372826,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Quai de la Rapée",
+      "slug": "quai-de-la-rapee",
+      "lignes": [
+        "Métro 5"
+      ],
+      "latitude": 48.846485,
+      "longitude": 2.36591,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Quatre Septembre",
+      "slug": "quatre-septembre",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.869638,
+      "longitude": 2.336233,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Rambuteau",
+      "slug": "rambuteau",
+      "lignes": [
+        "Métro 11"
+      ],
+      "latitude": 48.861205,
+      "longitude": 2.353496,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Ranelagh",
+      "slug": "ranelagh",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.855485,
+      "longitude": 2.270109,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Raspail",
+      "slug": "raspail",
+      "lignes": [
+        "Métro 4",
+        "Métro 6"
+      ],
+      "latitude": 48.838964,
+      "longitude": 2.330754,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Réaumur Sébastopol",
+      "slug": "reaumur-sebastopol",
+      "lignes": [
+        "Métro 3",
+        "Métro 4"
+      ],
+      "latitude": 48.866615,
+      "longitude": 2.352094,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Rennes",
+      "slug": "rennes",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.848458,
+      "longitude": 2.327782,
+      "ville": "Paris"
+    },
+    {
+      "nom": "République",
+      "slug": "republique",
+      "lignes": [
+        "Métro 3",
+        "Métro 5",
+        "Métro 8",
+        "Métro 9",
+        "Métro 11"
+      ],
+      "latitude": 48.867647,
+      "longitude": 2.36375,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Reuilly-Diderot",
+      "slug": "reuilly-diderot",
+      "lignes": [
+        "Métro 1",
+        "Métro 8"
+      ],
+      "latitude": 48.847154,
+      "longitude": 2.386134,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Richard Lenoir",
+      "slug": "richard-lenoir",
+      "lignes": [
+        "Métro 5"
+      ],
+      "latitude": 48.859874,
+      "longitude": 2.371914,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Richelieu-Drouot",
+      "slug": "richelieu-drouot",
+      "lignes": [
+        "Métro 8",
+        "Métro 9"
+      ],
+      "latitude": 48.871942,
+      "longitude": 2.33866,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Riquet",
+      "slug": "riquet",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.887968,
+      "longitude": 2.373457,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Ris-Orangis",
+      "slug": "ris-orangis",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.658975,
+      "longitude": 2.415207,
+      "ville": "Ris-Orangis"
+    },
+    {
+      "nom": "Robespierre",
+      "slug": "robespierre",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.855726,
+      "longitude": 2.422983,
+      "ville": "Montreuil"
+    },
+    {
+      "nom": "Robinson",
+      "slug": "robinson",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.780237,
+      "longitude": 2.281431,
+      "ville": "Sceaux"
+    },
+    {
+      "nom": "Roissy-en-Brie",
+      "slug": "roissy-en-brie",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.795655,
+      "longitude": 2.650388,
+      "ville": "Roissy-en-Brie"
+    },
+    {
+      "nom": "Romainville - Carnot",
+      "slug": "romainville-carnot",
+      "lignes": [
+        "Métro 11"
+      ],
+      "latitude": 48.883136,
+      "longitude": 2.440822,
+      "ville": "Romainville"
+    },
+    {
+      "nom": "Rome",
+      "slug": "rome",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.882333,
+      "longitude": 2.321802,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Rosa Parks",
+      "slug": "rosa-parks",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.896581,
+      "longitude": 2.373819,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Rosny-Bois-Perrier",
+      "slug": "rosny-bois-perrier",
+      "lignes": [
+        "Métro 11",
+        "RER E"
+      ],
+      "latitude": 48.88264,
+      "longitude": 2.480862,
+      "ville": "Rosny-sous-Bois"
+    },
+    {
+      "nom": "Rosny-sous-Bois",
+      "slug": "rosny-sous-bois",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.869912,
+      "longitude": 2.485761,
+      "ville": "Rosny-sous-Bois"
+    },
+    {
+      "nom": "Rue de la Pompe",
+      "slug": "rue-de-la-pompe",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.86394,
+      "longitude": 2.278442,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Rue des Boulets",
+      "slug": "rue-des-boulets",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.852168,
+      "longitude": 2.389626,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Rue du Bac",
+      "slug": "rue-du-bac",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.855196,
+      "longitude": 2.325816,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Rue Saint-Maur",
+      "slug": "rue-saint-maur",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.864286,
+      "longitude": 2.379742,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Rueil-Malmaison",
+      "slug": "rueil-malmaison",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.887574,
+      "longitude": 2.172579,
+      "ville": "Rueil-Malmaison"
+    },
+    {
+      "nom": "Rungis-La Fraternelle",
+      "slug": "rungis-la-fraternelle",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.740195,
+      "longitude": 2.351633,
+      "ville": "Rungis"
+    },
+    {
+      "nom": "Saint-Ambroise",
+      "slug": "saint-ambroise",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.861476,
+      "longitude": 2.373944,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Augustin",
+      "slug": "saint-augustin",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.874476,
+      "longitude": 2.322002,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Chéron",
+      "slug": "saint-cheron",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.550927,
+      "longitude": 2.124937,
+      "ville": "Saint-Chéron"
+    },
+    {
+      "nom": "Saint-Cyr",
+      "slug": "saint-cyr",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.798708,
+      "longitude": 2.071847,
+      "ville": "Saint-Cyr-l'École"
+    },
+    {
+      "nom": "Saint-Denis",
+      "slug": "saint-denis",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.934456,
+      "longitude": 2.345604,
+      "ville": "Saint-Denis"
+    },
+    {
+      "nom": "Saint-Denis - Porte de Paris",
+      "slug": "saint-denis-porte-de-paris",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.929936,
+      "longitude": 2.356036,
+      "ville": "Saint-Denis"
+    },
+    {
+      "nom": "Saint-Denis - Université",
+      "slug": "saint-denis-universite",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.945867,
+      "longitude": 2.364636,
+      "ville": "Saint-Denis"
+    },
+    {
+      "nom": "Saint-Denis Pleyel",
+      "slug": "saint-denis-pleyel",
+      "lignes": [
+        "Métro 14"
+      ],
+      "latitude": 48.917469,
+      "longitude": 2.346545,
+      "ville": "Saint-Denis"
+    },
+    {
+      "nom": "Saint-Fargeau",
+      "slug": "saint-fargeau",
+      "lignes": [
+        "Métro 3bis"
+      ],
+      "latitude": 48.872101,
+      "longitude": 2.404515,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Fargeau (RER D)",
+      "slug": "saint-fargeau-rer-d",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.565073,
+      "longitude": 2.542609,
+      "ville": "Saint-Fargeau-Ponthierry"
+    },
+    {
+      "nom": "Saint-François-Xavier",
+      "slug": "saint-francois-xavier",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.851442,
+      "longitude": 2.314408,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Georges",
+      "slug": "saint-georges",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.878173,
+      "longitude": 2.337858,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Germain-des-Prés",
+      "slug": "saint-germain-des-pres",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.853719,
+      "longitude": 2.333776,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Germain-en-Laye",
+      "slug": "saint-germain-en-laye",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.898076,
+      "longitude": 2.094837,
+      "ville": "Saint-Germain-en-Laye"
+    },
+    {
+      "nom": "Saint-Gratien",
+      "slug": "saint-gratien",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.96359,
+      "longitude": 2.285931,
+      "ville": "Saint-Gratien"
+    },
+    {
+      "nom": "Saint-Jacques",
+      "slug": "saint-jacques",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.832901,
+      "longitude": 2.337135,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Lazare",
+      "slug": "saint-lazare",
+      "lignes": [
+        "Métro 3",
+        "Métro 12",
+        "Métro 13",
+        "Métro 14"
+      ],
+      "latitude": 48.875491,
+      "longitude": 2.325481,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Mandé",
+      "slug": "saint-mande",
+      "lignes": [
+        "Métro 1"
+      ],
+      "latitude": 48.846423,
+      "longitude": 2.41876,
+      "ville": "Vincennes"
+    },
+    {
+      "nom": "Saint-Marcel",
+      "slug": "saint-marcel",
+      "lignes": [
+        "Métro 5"
+      ],
+      "latitude": 48.838427,
+      "longitude": 2.360967,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Martin-d'Étampes",
+      "slug": "saint-martin-d-etampes",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.427363,
+      "longitude": 2.145247,
+      "ville": "Étampes"
+    },
+    {
+      "nom": "Saint-Maur-Créteil",
+      "slug": "saint-maur-creteil",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.8062,
+      "longitude": 2.47272,
+      "ville": "Saint-Maur-des-Fossés"
+    },
+    {
+      "nom": "Saint-Michel",
+      "slug": "saint-michel",
+      "lignes": [
+        "Métro 4",
+        "RER B",
+        "RER C"
+      ],
+      "latitude": 48.85294,
+      "longitude": 2.344198,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Michel-sur-Orge",
+      "slug": "saint-michel-sur-orge",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.635876,
+      "longitude": 2.306833,
+      "ville": "Saint-Michel-sur-Orge"
+    },
+    {
+      "nom": "Saint-Ouen",
+      "slug": "saint-ouen",
+      "lignes": [
+        "Métro 14",
+        "RER C"
+      ],
+      "latitude": 48.904531,
+      "longitude": 2.322185,
+      "ville": "Saint-Ouen-sur-Seine"
+    },
+    {
+      "nom": "Saint-Ouen-l'Aumône",
+      "slug": "saint-ouen-l-aumone",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 49.045312,
+      "longitude": 2.105111,
+      "ville": "Saint-Ouen-l'Aumône"
+    },
+    {
+      "nom": "Saint-Ouen-l'Aumône-Liesse",
+      "slug": "saint-ouen-l-aumone-liesse",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 49.033988,
+      "longitude": 2.128264,
+      "ville": "Saint-Ouen-l'Aumône"
+    },
+    {
+      "nom": "Saint-Paul",
+      "slug": "saint-paul",
+      "lignes": [
+        "Métro 1"
+      ],
+      "latitude": 48.855236,
+      "longitude": 2.360956,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Philippe du Roule",
+      "slug": "saint-philippe-du-roule",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.872046,
+      "longitude": 2.310019,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Placide",
+      "slug": "saint-placide",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.846878,
+      "longitude": 2.326793,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Quentin-en-Yvelines",
+      "slug": "saint-quentin-en-yvelines",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.78739,
+      "longitude": 2.044622,
+      "ville": "Montigny-le-Bretonneux"
+    },
+    {
+      "nom": "Saint-Rémy-lès-Chevreuse",
+      "slug": "saint-remy-les-chevreuse",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.702751,
+      "longitude": 2.071243,
+      "ville": "Saint-Rémy-lès-Chevreuse"
+    },
+    {
+      "nom": "Saint-Sébastien-Froissart",
+      "slug": "saint-sebastien-froissart",
+      "lignes": [
+        "Métro 8"
+      ],
+      "latitude": 48.861169,
+      "longitude": 2.367211,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Saint-Sulpice",
+      "slug": "saint-sulpice",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.851071,
+      "longitude": 2.330701,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Sainte-Geneviève-des-Bois",
+      "slug": "sainte-genevieve-des-bois",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.652811,
+      "longitude": 2.312736,
+      "ville": "Sainte-Geneviève-des-Bois"
+    },
+    {
+      "nom": "Sartrouville",
+      "slug": "sartrouville",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.937736,
+      "longitude": 2.157086,
+      "ville": "Sartrouville"
+    },
+    {
+      "nom": "Savigny-le-Temple-Nandy",
+      "slug": "savigny-le-temple-nandy",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.595564,
+      "longitude": 2.583948,
+      "ville": "Savigny-le-Temple"
+    },
+    {
+      "nom": "Savigny-sur-Orge",
+      "slug": "savigny-sur-orge",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.676447,
+      "longitude": 2.352481,
+      "ville": "Savigny-sur-Orge"
+    },
+    {
+      "nom": "Sceaux",
+      "slug": "sceaux",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.781357,
+      "longitude": 2.297648,
+      "ville": "Sceaux"
+    },
+    {
+      "nom": "Ségur",
+      "slug": "segur",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.847066,
+      "longitude": 2.307402,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Sentier",
+      "slug": "sentier",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.867513,
+      "longitude": 2.346552,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Serge Gainsbourg",
+      "slug": "serge-gainsbourg",
+      "lignes": [
+        "Métro 11"
+      ],
+      "latitude": 48.881316,
+      "longitude": 2.427186,
+      "ville": "Les Lilas"
+    },
+    {
+      "nom": "Sermaise",
+      "slug": "sermaise",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.535807,
+      "longitude": 2.069382,
+      "ville": "Sermaise"
+    },
+    {
+      "nom": "Sevran-Beaudottes",
+      "slug": "sevran-beaudottes",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.946894,
+      "longitude": 2.524779,
+      "ville": "Sevran"
+    },
+    {
+      "nom": "Sevran-Livry",
+      "slug": "sevran-livry",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.93628,
+      "longitude": 2.534715,
+      "ville": "Sevran"
+    },
+    {
+      "nom": "Sèvres-Babylone",
+      "slug": "sevres-babylone",
+      "lignes": [
+        "Métro 10",
+        "Métro 12"
+      ],
+      "latitude": 48.851397,
+      "longitude": 2.326462,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Sèvres-Lecourbe",
+      "slug": "sevres-lecourbe",
+      "lignes": [
+        "Métro 6"
+      ],
+      "latitude": 48.845627,
+      "longitude": 2.309531,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Simplon",
+      "slug": "simplon",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.894344,
+      "longitude": 2.347431,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Solférino",
+      "slug": "solferino",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.858499,
+      "longitude": 2.323168,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Stade de France-Saint-Denis",
+      "slug": "stade-de-france-saint-denis",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.917567,
+      "longitude": 2.35039,
+      "ville": "Saint-Denis"
+    },
+    {
+      "nom": "Stalingrad",
+      "slug": "stalingrad",
+      "lignes": [
+        "Métro 2",
+        "Métro 5",
+        "Métro 7"
+      ],
+      "latitude": 48.884469,
+      "longitude": 2.367591,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Strasbourg-Saint-Denis",
+      "slug": "strasbourg-saint-denis",
+      "lignes": [
+        "Métro 4",
+        "Métro 8",
+        "Métro 9"
+      ],
+      "latitude": 48.869478,
+      "longitude": 2.354035,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Sucy-Bonneuil",
+      "slug": "sucy-bonneuil",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.771708,
+      "longitude": 2.507483,
+      "ville": "Sucy-en-Brie"
+    },
+    {
+      "nom": "Sully-Morland",
+      "slug": "sully-morland",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.851621,
+      "longitude": 2.361525,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Survilliers-Fosses",
+      "slug": "survilliers-fosses",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 49.099587,
+      "longitude": 2.525532,
+      "ville": "Fosses"
+    },
+    {
+      "nom": "Télégraphe",
+      "slug": "telegraphe",
+      "lignes": [
+        "Métro 11"
+      ],
+      "latitude": 48.875474,
+      "longitude": 2.398868,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Temple",
+      "slug": "temple",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.866514,
+      "longitude": 2.360804,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Ternes",
+      "slug": "ternes",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.877973,
+      "longitude": 2.29831,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Thiais - Orly",
+      "slug": "thiais-orly",
+      "lignes": [
+        "Métro 14"
+      ],
+      "latitude": 48.746979,
+      "longitude": 2.37284,
+      "ville": "Thiais"
+    },
+    {
+      "nom": "Tolbiac",
+      "slug": "tolbiac",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.826426,
+      "longitude": 2.357246,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Torcy",
+      "slug": "torcy",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.839646,
+      "longitude": 2.65513,
+      "ville": "Torcy"
+    },
+    {
+      "nom": "Tournan",
+      "slug": "tournan",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.739487,
+      "longitude": 2.758825,
+      "ville": "Tournan-en-Brie"
+    },
+    {
+      "nom": "Trinité d'Estienne d'Orves",
+      "slug": "trinite-d-estienne-d-orves",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.87633,
+      "longitude": 2.333109,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Trocadéro",
+      "slug": "trocadero",
+      "lignes": [
+        "Métro 6",
+        "Métro 9"
+      ],
+      "latitude": 48.863338,
+      "longitude": 2.286912,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Tuileries",
+      "slug": "tuileries",
+      "lignes": [
+        "Métro 1"
+      ],
+      "latitude": 48.864344,
+      "longitude": 2.33013,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Val d'Europe",
+      "slug": "val-d-europe",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.854825,
+      "longitude": 2.772428,
+      "ville": "Serris"
+    },
+    {
+      "nom": "Val de Fontenay",
+      "slug": "val-de-fontenay",
+      "lignes": [
+        "RER A",
+        "RER E"
+      ],
+      "latitude": 48.854183,
+      "longitude": 2.488932,
+      "ville": "Fontenay-sous-Bois"
+    },
+    {
+      "nom": "Vaneau",
+      "slug": "vaneau",
+      "lignes": [
+        "Métro 10"
+      ],
+      "latitude": 48.848816,
+      "longitude": 2.321258,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Varenne",
+      "slug": "varenne",
+      "lignes": [
+        "Métro 13"
+      ],
+      "latitude": 48.856871,
+      "longitude": 2.315057,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Vaugirard",
+      "slug": "vaugirard",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.839517,
+      "longitude": 2.301108,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Vavin",
+      "slug": "vavin",
+      "lignes": [
+        "Métro 4"
+      ],
+      "latitude": 48.842218,
+      "longitude": 2.329009,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Versailles Château",
+      "slug": "versailles-chateau",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.800216,
+      "longitude": 2.129044,
+      "ville": "Versailles"
+    },
+    {
+      "nom": "Versailles-Chantiers",
+      "slug": "versailles-chantiers",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.795138,
+      "longitude": 2.135156,
+      "ville": "Versailles"
+    },
+    {
+      "nom": "Vert-Galant",
+      "slug": "vert-galant",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.944181,
+      "longitude": 2.566448,
+      "ville": "Villepinte"
+    },
+    {
+      "nom": "Victor Hugo",
+      "slug": "victor-hugo",
+      "lignes": [
+        "Métro 2"
+      ],
+      "latitude": 48.869799,
+      "longitude": 2.285335,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Vigneux-sur-Seine",
+      "slug": "vigneux-sur-seine",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.708121,
+      "longitude": 2.413871,
+      "ville": "Vigneux-sur-Seine"
+    },
+    {
+      "nom": "Villabé",
+      "slug": "villabe",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.592812,
+      "longitude": 2.46155,
+      "ville": "Villabé"
+    },
+    {
+      "nom": "Villejuif - Gustave Roussy",
+      "slug": "villejuif-gustave-roussy",
+      "lignes": [
+        "Métro 14"
+      ],
+      "latitude": 48.793055,
+      "longitude": 2.349365,
+      "ville": "Villejuif"
+    },
+    {
+      "nom": "Villejuif - Léo Lagrange",
+      "slug": "villejuif-leo-lagrange",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.804688,
+      "longitude": 2.363953,
+      "ville": "Villejuif"
+    },
+    {
+      "nom": "Villejuif - Louis Aragon",
+      "slug": "villejuif-louis-aragon",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.787563,
+      "longitude": 2.367804,
+      "ville": "Villejuif"
+    },
+    {
+      "nom": "Villejuif Paul Vaillant-Couturier",
+      "slug": "villejuif-paul-vaillant-couturier",
+      "lignes": [
+        "Métro 7"
+      ],
+      "latitude": 48.796483,
+      "longitude": 2.36827,
+      "ville": "Villejuif"
+    },
+    {
+      "nom": "Villeneuve-le-Roi",
+      "slug": "villeneuve-le-roi",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.739831,
+      "longitude": 2.4264,
+      "ville": "Villeneuve-le-Roi"
+    },
+    {
+      "nom": "Villeneuve-Saint-Georges",
+      "slug": "villeneuve-saint-georges",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.730638,
+      "longitude": 2.446226,
+      "ville": "Villeneuve-Saint-Georges"
+    },
+    {
+      "nom": "Villeneuve-Triage",
+      "slug": "villeneuve-triage",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.744501,
+      "longitude": 2.438668,
+      "ville": "Villeneuve-Saint-Georges"
+    },
+    {
+      "nom": "Villeparisis-Mitry-le-Neuf",
+      "slug": "villeparisis-mitry-le-neuf",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.953148,
+      "longitude": 2.603135,
+      "ville": "Mitry-Mory"
+    },
+    {
+      "nom": "Villepinte",
+      "slug": "villepinte",
+      "lignes": [
+        "RER B"
+      ],
+      "latitude": 48.96271,
+      "longitude": 2.512645,
+      "ville": "Aulnay-sous-Bois"
+    },
+    {
+      "nom": "Villiers",
+      "slug": "villiers",
+      "lignes": [
+        "Métro 2",
+        "Métro 3"
+      ],
+      "latitude": 48.881094,
+      "longitude": 2.314721,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Villiers-le-Bel-Gonesse-Arnouville",
+      "slug": "villiers-le-bel-gonesse-arnouville",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.993777,
+      "longitude": 2.416187,
+      "ville": "Arnouville"
+    },
+    {
+      "nom": "Villiers-sur-Marne - Le Plessis-Trévise",
+      "slug": "villiers-sur-marne-le-plessis-trevise",
+      "lignes": [
+        "RER E"
+      ],
+      "latitude": 48.823267,
+      "longitude": 2.54268,
+      "ville": "Villiers-sur-Marne"
+    },
+    {
+      "nom": "Vincennes",
+      "slug": "vincennes",
+      "lignes": [
+        "RER A"
+      ],
+      "latitude": 48.84734,
+      "longitude": 2.432435,
+      "ville": "Vincennes"
+    },
+    {
+      "nom": "Viroflay Rive Gauche",
+      "slug": "viroflay-rive-gauche",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.800718,
+      "longitude": 2.17139,
+      "ville": "Viroflay"
+    },
+    {
+      "nom": "Viry-Châtillon",
+      "slug": "viry-chatillon",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.676092,
+      "longitude": 2.386784,
+      "ville": "Viry-Châtillon"
+    },
+    {
+      "nom": "Vitry-sur-Seine",
+      "slug": "vitry-sur-seine",
+      "lignes": [
+        "RER C"
+      ],
+      "latitude": 48.800209,
+      "longitude": 2.402713,
+      "ville": "Vitry-sur-Seine"
+    },
+    {
+      "nom": "Volontaires",
+      "slug": "volontaires",
+      "lignes": [
+        "Métro 12"
+      ],
+      "latitude": 48.841506,
+      "longitude": 2.307949,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Voltaire",
+      "slug": "voltaire",
+      "lignes": [
+        "Métro 9"
+      ],
+      "latitude": 48.857878,
+      "longitude": 2.380021,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Vosves",
+      "slug": "vosves",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.515151,
+      "longitude": 2.599304,
+      "ville": "Dammarie-les-Lys"
+    },
+    {
+      "nom": "Wagram",
+      "slug": "wagram",
+      "lignes": [
+        "Métro 3"
+      ],
+      "latitude": 48.883809,
+      "longitude": 2.304674,
+      "ville": "Paris"
+    },
+    {
+      "nom": "Yerres",
+      "slug": "yerres",
+      "lignes": [
+        "RER D"
+      ],
+      "latitude": 48.706611,
+      "longitude": 2.484243,
+      "ville": "Yerres"
+    }
+  ]
+}

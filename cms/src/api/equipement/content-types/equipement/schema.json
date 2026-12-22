@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "equipements",
+  "info": {
+    "singularName": "equipement",
+    "pluralName": "equipements",
+    "displayName": "Équipement",
+    "description": "Taxonomie des équipements (Wi-Fi, vidéoprojecteur, vestiaire…), avec un nom et une icône."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "icone": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

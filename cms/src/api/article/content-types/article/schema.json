@@ -1,0 +1,102 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": {
+    "singularName": "article",
+    "pluralName": "articles",
+    "displayName": "Article",
+    "description": "Article éditorial complet : média principal, titre, sous-titre, corps composé de blocs (zone dynamique), SEO et GEO. Peut être lié à des rubriques, des lieux et d'autres articles."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "webtools": {
+      "enabled": true
+    },
+    "urban-station": {
+      "listeEditoriale": true
+    }
+  },
+  "attributes": {
+    "titre": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "titre",
+      "required": true
+    },
+    "sousTitre": {
+      "type": "string"
+    },
+    "datePublication": {
+      "type": "date"
+    },
+    "mediaPrincipal": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "contenu": {
+      "type": "dynamiczone",
+      "components": [
+        "blocs.texte-riche",
+        "blocs.image",
+        "blocs.galerie",
+        "blocs.citation",
+        "blocs.video",
+        "blocs.appel-a-l-action"
+      ]
+    },
+    "rubriques": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::rubrique.rubrique"
+    },
+    "rubriquesTexte": {
+      "type": "string",
+      "private": true
+    },
+    "lieux": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::lieu.lieu"
+    },
+    "lieuxTexte": {
+      "type": "string",
+      "private": true
+    },
+    "articlesLies": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::article.article"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "required": true,
+      "component": "seo.seo",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    },
+    "geo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "seo.geo",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    }
+  }
+}

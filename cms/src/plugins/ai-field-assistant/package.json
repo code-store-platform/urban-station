@@ -1,0 +1,42 @@
+{
+  "name": "ai-field-assistant",
+  "version": "1.0.0",
+  "description": "Remplit les champs du Content Manager avec Anthropic ou OpenAI (Vercel AI SDK), selon des règles configurables.",
+  "license": "MIT",
+  "private": true,
+  "strapi": {
+    "kind": "plugin",
+    "name": "ai-field-assistant",
+    "displayName": "Assistant IA des champs",
+    "description": "Boutons « Remplir / Régénérer » sur les champs, règles de génération configurables."
+  },
+  "exports": {
+    "./strapi-admin": {
+      "source": "./admin/src/index.tsx",
+      "import": "./admin/src/index.tsx",
+      "default": "./admin/src/index.tsx"
+    },
+    "./strapi-server": {
+      "source": "./strapi-server.js",
+      "require": "./strapi-server.js",
+      "default": "./strapi-server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.121",
+    "@ai-sdk/openai": "^4.0.136",
+    "ai": "^7.1.7",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@strapi/design-system": "^2.0.0",
+    "@strapi/icons": "^2.0.0",
+    "@strapi/strapi": "^5.0.0",
+    "@strapi/utils": "^5.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-intl": "^6.0.0",
+    "react-router-dom": "^6.0.0"
+  }
+}

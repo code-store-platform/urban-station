@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_acces_stations_velib",
+  "info": {
+    "displayName": "Station Vélib'",
+    "icon": "pin",
+    "description": "Station Vélib' Métropole proche d'un lieu. Le numéro suffit : nom et position sont repris des données ouvertes Vélib' Métropole (Licence Ouverte)."
+  },
+  "options": {},
+  "attributes": {
+    "nom": {
+      "type": "string"
+    },
+    "numero": {
+      "type": "string",
+      "maxLength": 10
+    },
+    "latitude": {
+      "type": "float",
+      "min": -90,
+      "max": 90
+    },
+    "longitude": {
+      "type": "float",
+      "min": -180,
+      "max": 180
+    },
+    "lienGoogleMaps": {
+      "type": "string"
+    },
+    "osm": {
+      "type": "string"
+    }
+  }
+}

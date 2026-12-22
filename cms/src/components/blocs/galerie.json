@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_blocs_galeries",
+  "info": {
+    "displayName": "Galerie",
+    "icon": "landscape",
+    "description": "Plusieurs images ou vidéos présentées ensemble."
+  },
+  "options": {},
+  "attributes": {
+    "medias": {
+      "type": "media",
+      "multiple": true,
+      "required": true,
+      "allowedTypes": ["images", "videos"]
+    },
+    "legende": {
+      "type": "string"
+    }
+  }
+}

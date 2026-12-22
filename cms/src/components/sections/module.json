@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_sections_modules",
+  "info": {
+    "displayName": "Module",
+    "icon": "puzzle",
+    "description": "Emplacement d’un module que le site sait afficher (moteur de réservation, plan des lieux…)."
+  },
+  "options": {},
+  "attributes": {
+    "surtitre": {
+      "type": "string"
+    },
+    "titre": {
+      "type": "string"
+    },
+    "chapo": {
+      "type": "text"
+    },
+    "fond": {
+      "type": "enumeration",
+      "enum": [
+        "clair",
+        "gris",
+        "sombre",
+        "accent"
+      ],
+      "default": "clair"
+    },
+    "module": {
+      "type": "enumeration",
+      "enum": [
+        "moteurReservation",
+        "rechercheEvenement",
+        "catalogueBureaux",
+        "planDesLieux"
+      ],
+      "required": true
+    }
+  }
+}

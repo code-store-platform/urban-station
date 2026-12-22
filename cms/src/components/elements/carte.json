@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_elements_cartes",
+  "info": {
+    "displayName": "Carte",
+    "icon": "apps",
+    "description": "Une carte : image, titre, texte et bouton."
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "titre": {
+      "type": "string",
+      "required": true
+    },
+    "texte": {
+      "type": "text"
+    },
+    "libelleBouton": {
+      "type": "string"
+    },
+    "lien": {
+      "type": "string"
+    }
+  }
+}

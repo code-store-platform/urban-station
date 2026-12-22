@@ -1,0 +1,52 @@
+diff --git a/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Input.js b/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Input.js
+index d2b091d..44afbad 100644
+--- a/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Input.js
++++ b/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Input.js
+@@ -46,7 +46,7 @@ const ComponentInput = ({ label, required, name, attribute, disabled, labelActio
+     const { currentDocumentMeta, currentDocument: { components, document } } = useDocumentContext.useDocumentContext('ComponentInput');
+     // A reference into the document: it only changes when the document is refetched
+     const savedComponent = strapiAdmin.useForm('ComponentInput', (state)=>componentCopy.getSavedComponent(document, state.values, name));
+-    const canCopyFromExisting = currentDocumentMeta.collectionType === collections.COLLECTION_TYPES;
++    const canCopyFromExisting = currentDocumentMeta.collectionType === collections.COLLECTION_TYPES && attribute.pluginOptions?.['urban-station']?.copieDepuisUneAutreEntree !== false;
+     const hasComponent = !attribute.repeatable && field.value !== undefined && field.value !== null;
+     const showResetComponent = hasComponent && !disabled;
+     /**
+diff --git a/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Input.mjs b/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Input.mjs
+index 3327ce8..aeae1a0 100644
+--- a/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Input.mjs
++++ b/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Input.mjs
+@@ -24,7 +24,7 @@ const ComponentInput = ({ label, required, name, attribute, disabled, labelActio
+     const { currentDocumentMeta, currentDocument: { components, document } } = useDocumentContext('ComponentInput');
+     // A reference into the document: it only changes when the document is refetched
+     const savedComponent = useForm('ComponentInput', (state)=>getSavedComponent(document, state.values, name));
+-    const canCopyFromExisting = currentDocumentMeta.collectionType === COLLECTION_TYPES;
++    const canCopyFromExisting = currentDocumentMeta.collectionType === COLLECTION_TYPES && attribute.pluginOptions?.['urban-station']?.copieDepuisUneAutreEntree !== false;
+     const hasComponent = !attribute.repeatable && field.value !== undefined && field.value !== null;
+     const showResetComponent = hasComponent && !disabled;
+     /**
+diff --git a/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Repeatable.js b/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Repeatable.js
+index 19fc949..58fae3e 100644
+--- a/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Repeatable.js
++++ b/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Repeatable.js
+@@ -58,7 +58,7 @@ const RepeatableComponent = ({ attribute, disabled, label, name, mainField, chil
+     ]);
+     const { currentDocument, currentDocumentMeta } = useDocumentContext.useDocumentContext('RepeatableComponent');
+     const components = currentDocument.components;
+-    const canCopyFromExisting = currentDocumentMeta.collectionType === collections.COLLECTION_TYPES;
++    const canCopyFromExisting = currentDocumentMeta.collectionType === collections.COLLECTION_TYPES && attribute.pluginOptions?.['urban-station']?.copieDepuisUneAutreEntree !== false;
+     const { value: rawValue, error, rawError } = strapiAdmin.useField(name);
+     const addFieldRow = strapiAdmin.useForm('RepeatableComponent', (state)=>state.addFieldRow);
+     const moveFieldRow = strapiAdmin.useForm('RepeatableComponent', (state)=>state.moveFieldRow);
+diff --git a/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Repeatable.mjs b/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Repeatable.mjs
+index d53281d..27b00bc 100644
+--- a/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Repeatable.mjs
++++ b/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/Component/Repeatable.mjs
+@@ -36,7 +36,7 @@ const RepeatableComponent = ({ attribute, disabled, label, name, mainField, chil
+     ]);
+     const { currentDocument, currentDocumentMeta } = useDocumentContext('RepeatableComponent');
+     const components = currentDocument.components;
+-    const canCopyFromExisting = currentDocumentMeta.collectionType === COLLECTION_TYPES;
++    const canCopyFromExisting = currentDocumentMeta.collectionType === COLLECTION_TYPES && attribute.pluginOptions?.['urban-station']?.copieDepuisUneAutreEntree !== false;
+     const { value: rawValue, error, rawError } = useField(name);
+     const addFieldRow = useForm('RepeatableComponent', (state)=>state.addFieldRow);
+     const moveFieldRow = useForm('RepeatableComponent', (state)=>state.moveFieldRow);

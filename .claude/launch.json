@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "strapi",
+      "runtimeExecutable": "/bin/bash",
+      "runtimeArgs": ["/Users/maxime-topolov/Claude/Projets/Urban Station/start.sh"],
+      "port": 1337
+    }
+  ]
+}

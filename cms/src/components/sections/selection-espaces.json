@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_sections_selections_espaces",
+  "info": {
+    "displayName": "Sélection d’espaces",
+    "icon": "house",
+    "description": "Espaces choisis à la main, avec un bouton facultatif."
+  },
+  "options": {},
+  "attributes": {
+    "fond": {
+      "type": "enumeration",
+      "enum": [
+        "clair",
+        "gris",
+        "sombre",
+        "accent"
+      ],
+      "default": "clair"
+    },
+    "espaces": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::espace.espace"
+    },
+    "libelleBouton": {
+      "type": "string"
+    },
+    "lien": {
+      "type": "string"
+    }
+  }
+}

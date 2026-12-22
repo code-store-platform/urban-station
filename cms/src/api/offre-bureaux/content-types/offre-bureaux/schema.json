@@ -1,0 +1,169 @@
+{
+  "kind": "collectionType",
+  "collectionName": "offres_bureaux",
+  "info": {
+    "singularName": "offre-bureaux",
+    "pluralName": "offres-bureaux",
+    "displayName": "Offre de bureaux",
+    "description": "Offre de bureaux d’un lieu (bureau privatif, coworking, plateau, postes de travail), avec ses prix et sa disponibilité."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "webtools": {
+      "enabled": true
+    }
+  },
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "lieu": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::lieu.lieu",
+      "required": true
+    },
+    "typeOffre": {
+      "type": "enumeration",
+      "enum": [
+        "bureauPrivatif",
+        "coworking",
+        "plateau",
+        "postesDeTravail"
+      ],
+      "required": true
+    },
+    "accroche": {
+      "type": "string"
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "postesMin": {
+      "type": "integer",
+      "min": 1
+    },
+    "postesMax": {
+      "type": "integer",
+      "min": 1
+    },
+    "surface": {
+      "type": "integer",
+      "min": 0
+    },
+    "prixAPartirDeHT": {
+      "type": "decimal",
+      "min": 0
+    },
+    "prixJusquaHT": {
+      "type": "decimal",
+      "min": 0
+    },
+    "unitePrix": {
+      "type": "enumeration",
+      "enum": [
+        "parPosteParMois",
+        "parMois"
+      ],
+      "default": "parPosteParMois"
+    },
+    "disponibilite": {
+      "type": "enumeration",
+      "enum": [
+        "disponible",
+        "aPartirDu",
+        "complet"
+      ],
+      "default": "disponible"
+    },
+    "disponibleAPartirDu": {
+      "type": "date",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "disponibilite"
+            },
+            "aPartirDu"
+          ]
+        }
+      }
+    },
+    "postesDisponibles": {
+      "type": "integer",
+      "min": 0
+    },
+    "servicesInclus": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service.service"
+    },
+    "equipements": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::equipement.equipement"
+    },
+    "mediaPrincipal": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "galerie": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "contenu": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.chiffres-cles",
+        "sections.temoignages",
+        "sections.selection-espaces",
+        "sections.selection-lieux",
+        "sections.cartes",
+        "sections.arguments",
+        "sections.texte-image",
+        "sections.module",
+        "sections.formulaire",
+        "blocs.texte-riche",
+        "blocs.image",
+        "blocs.galerie",
+        "blocs.citation",
+        "blocs.video",
+        "blocs.appel-a-l-action"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "required": true,
+      "component": "seo.seo",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    },
+    "geo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "seo.geo",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+diff --git a/node_modules/strapi-plugin-content-manager-organizer/dist/_chunks/index-BoEGpRa0.mjs b/node_modules/strapi-plugin-content-manager-organizer/dist/_chunks/index-BoEGpRa0.mjs
+index e36dd8a..73e5975 100644
+--- a/node_modules/strapi-plugin-content-manager-organizer/dist/_chunks/index-BoEGpRa0.mjs
++++ b/node_modules/strapi-plugin-content-manager-organizer/dist/_chunks/index-BoEGpRa0.mjs
+@@ -86147,13 +86147,14 @@ const baseUrl = `/${PLUGIN_ID}`;
+ function cloneDefaultConfig() {
+   return JSON.parse(JSON.stringify(DEFAULT_MENU_CONFIG));
+ }
+-async function fetchMenuConfig() {
++async function fetchMenuConfig(signalerLEchec = false) {
+   try {
+     const { get: get2 } = getFetchClient();
+     const { data } = await get2(`${baseUrl}/config`);
+     const response = data;
+     return response.config || cloneDefaultConfig();
+-  } catch {
++  } catch (error) {
++    if (signalerLEchec) throw error;
+     return cloneDefaultConfig();
+   }
+ }
+@@ -86713,9 +86714,24 @@ function handleSearchInput(event) {
+ function isContentManagerPage() {
+   return /\/content-manager(\/|$)/.test(window.location.pathname);
+ }
++let configRetryTimer = null;
++let configRetryDelay = 2e3;
+ async function refreshConfig(force = false) {
+   if (!force && !isContentManagerPage()) return;
+-  menuConfig = await fetchMenuConfig();
++  try {
++    menuConfig = await fetchMenuConfig(true);
++  } catch {
++    // Urban Station : sans cela, un échec laissait le menu sans groupes jusqu'au rechargement de la page.
++    configLoaded = false;
++    if (configRetryTimer) clearTimeout(configRetryTimer);
++    configRetryTimer = setTimeout(() => {
++      configRetryTimer = null;
++      refreshConfig(force);
++    }, configRetryDelay);
++    configRetryDelay = Math.min(configRetryDelay * 2, 3e4);
++    return;
++  }
++  configRetryDelay = 2e3;
+   configLoaded = true;
+   if (force) {
+     reorganizeMenu(true);
+@@ -86735,6 +86751,8 @@ function handleNavigation() {
+   if (url === lastUrl) return;
+   lastUrl = url;
+   if (!configLoaded && isContentManagerPage()) {
++    if (configRetryTimer) clearTimeout(configRetryTimer);
++    configRetryTimer = null;
+     refreshConfig();
+     return;
+   }
+diff --git a/node_modules/strapi-plugin-content-manager-organizer/dist/_chunks/index-BrM7LZZg.js b/node_modules/strapi-plugin-content-manager-organizer/dist/_chunks/index-BrM7LZZg.js
+index 0556c6b..f85e7d7 100644
+--- a/node_modules/strapi-plugin-content-manager-organizer/dist/_chunks/index-BrM7LZZg.js
++++ b/node_modules/strapi-plugin-content-manager-organizer/dist/_chunks/index-BrM7LZZg.js
+@@ -86165,13 +86165,14 @@ const baseUrl = `/${PLUGIN_ID}`;
+ function cloneDefaultConfig() {
+   return JSON.parse(JSON.stringify(DEFAULT_MENU_CONFIG));
+ }
+-async function fetchMenuConfig() {
++async function fetchMenuConfig(signalerLEchec = false) {
+   try {
+     const { get: get2 } = getFetchClient();
+     const { data } = await get2(`${baseUrl}/config`);
+     const response = data;
+     return response.config || cloneDefaultConfig();
+-  } catch {
++  } catch (error) {
++    if (signalerLEchec) throw error;
+     return cloneDefaultConfig();
+   }
+ }
+@@ -86731,9 +86732,24 @@ function handleSearchInput(event) {
+ function isContentManagerPage() {
+   return /\/content-manager(\/|$)/.test(window.location.pathname);
+ }
++let configRetryTimer = null;
++let configRetryDelay = 2e3;
+ async function refreshConfig(force = false) {
+   if (!force && !isContentManagerPage()) return;
+-  menuConfig = await fetchMenuConfig();
++  try {
++    menuConfig = await fetchMenuConfig(true);
++  } catch {
++    // Urban Station : sans cela, un échec laissait le menu sans groupes jusqu'au rechargement de la page.
++    configLoaded = false;
++    if (configRetryTimer) clearTimeout(configRetryTimer);
++    configRetryTimer = setTimeout(() => {
++      configRetryTimer = null;
++      refreshConfig(force);
++    }, configRetryDelay);
++    configRetryDelay = Math.min(configRetryDelay * 2, 3e4);
++    return;
++  }
++  configRetryDelay = 2e3;
+   configLoaded = true;
+   if (force) {
+     reorganizeMenu(true);
+@@ -86753,6 +86769,8 @@ function handleNavigation() {
+   if (url === lastUrl) return;
+   lastUrl = url;
+   if (!configLoaded && isContentManagerPage()) {
++    if (configRetryTimer) clearTimeout(configRetryTimer);
++    configRetryTimer = null;
+     refreshConfig();
+     return;
+   }

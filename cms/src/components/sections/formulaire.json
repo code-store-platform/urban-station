@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_sections_formulaires",
+  "info": {
+    "displayName": "Formulaire",
+    "icon": "envelop",
+    "description": "Formulaire de contact affiché par le site, avec un titre et un texte."
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "texte": {
+      "type": "text"
+    }
+  }
+}

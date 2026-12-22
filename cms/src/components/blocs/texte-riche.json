@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_blocs_textes_riches",
+  "info": {
+    "displayName": "Texte riche",
+    "icon": "feather",
+    "description": "Paragraphes, intertitres, listes, liens et citations courtes, saisis dans l'éditeur visuel."
+  },
+  "options": {},
+  "attributes": {
+    "texte": {
+      "type": "blocks",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_sections_cartes",
+  "info": {
+    "displayName": "Cartes",
+    "icon": "grid",
+    "description": "Deux à huit cartes (image, titre, texte, bouton) sur deux à quatre colonnes."
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "fond": {
+      "type": "enumeration",
+      "enum": [
+        "clair",
+        "gris",
+        "sombre",
+        "accent"
+      ],
+      "default": "clair"
+    },
+    "colonnes": {
+      "type": "integer",
+      "min": 2,
+      "max": 4,
+      "default": 3
+    },
+    "cartes": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.carte",
+      "min": 2,
+      "max": 8,
+      "required": true
+    }
+  }
+}

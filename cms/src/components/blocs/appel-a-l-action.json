@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_blocs_appels_a_l_action",
+  "info": {
+    "displayName": "Appel à l'action",
+    "icon": "cursor",
+    "description": "Encart avec un titre, un texte court et un bouton."
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "texte": {
+      "type": "text"
+    },
+    "libelleBouton": {
+      "type": "string",
+      "required": true
+    },
+    "lien": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_seo_point_cles",
+  "info": {
+    "displayName": "Point clé",
+    "icon": "bulletList",
+    "description": "Fait ou enseignement à retenir, formulé en une phrase."
+  },
+  "options": {},
+  "attributes": {
+    "texte": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

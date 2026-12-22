@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_sections_temoignages",
+  "info": {
+    "displayName": "Témoignages",
+    "icon": "discuss",
+    "description": "Témoignages de clients choisis dans la collection Témoignages."
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "fond": {
+      "type": "enumeration",
+      "enum": [
+        "clair",
+        "gris",
+        "sombre",
+        "accent"
+      ],
+      "default": "clair"
+    },
+    "temoignages": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::temoignage.temoignage"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_sections_textes_images",
+  "info": {
+    "displayName": "Texte et image",
+    "icon": "layout",
+    "description": "Un texte riche avec une image, et un bouton facultatif."
+  },
+  "options": {},
+  "attributes": {
+    "texte": {
+      "type": "blocks",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "libelleBouton": {
+      "type": "string"
+    },
+    "lien": {
+      "type": "string"
+    }
+  }
+}

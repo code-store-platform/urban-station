@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_seo_geos",
+  "info": {
+    "displayName": "GEO (moteurs IA)",
+    "icon": "magic",
+    "description": "Contenu visible sur la page, rédigé pour être repris par les IA : réponse courte, points clés, FAQ, sources et date de mise à jour."
+  },
+  "options": {},
+  "attributes": {
+    "resume": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "pointsCles": {
+      "type": "component",
+      "repeatable": true,
+      "component": "seo.point-cle",
+      "pluginOptions": {
+        "urban-station": { "copieDepuisUneAutreEntree": false }
+      }
+    },
+    "faq": {
+      "type": "component",
+      "repeatable": true,
+      "component": "seo.question-reponse",
+      "pluginOptions": {
+        "urban-station": { "copieDepuisUneAutreEntree": false }
+      }
+    },
+    "sources": {
+      "type": "component",
+      "repeatable": true,
+      "component": "seo.source",
+      "pluginOptions": {
+        "urban-station": { "copieDepuisUneAutreEntree": false }
+      }
+    },
+    "dateMiseAJour": {
+      "type": "date"
+    }
+  }
+}

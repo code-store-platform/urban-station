@@ -1,0 +1,38 @@
+{
+  "kind": "collectionType",
+  "collectionName": "plages",
+  "info": {
+    "singularName": "plage",
+    "pluralName": "plages",
+    "displayName": "Plage horaire",
+    "description": "Créneaux de réservation (matinée, après-midi, journée, soirée), avec leurs heures de début et de fin."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "unique": true,
+      "required": true
+    },
+    "code": {
+      "type": "string",
+      "unique": true,
+      "regex": "^[a-z][A-Za-z0-9]*$",
+      "required": true
+    },
+    "heureDebut": {
+      "type": "time",
+      "required": true
+    },
+    "heureFin": {
+      "type": "time",
+      "required": true
+    },
+    "ordre": {
+      "type": "integer"
+    }
+  }
+}

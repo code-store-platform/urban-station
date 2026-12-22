@@ -1,0 +1,168 @@
+{
+  "kind": "collectionType",
+  "collectionName": "lieux",
+  "info": {
+    "singularName": "lieu",
+    "pluralName": "lieux",
+    "displayName": "Lieu",
+    "description": "Bâtiment Urban Station dans lequel on trouve des bureaux, des salles de réunion ou des espaces événementiels."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "webtools": {
+      "enabled": true
+    }
+  },
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nom",
+      "required": true
+    },
+    "statut": {
+      "type": "enumeration",
+      "enum": [
+        "ouvert",
+        "ouvertureProchaine",
+        "ferme"
+      ],
+      "default": "ouvert"
+    },
+    "dateOuverture": {
+      "type": "date",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "statut"
+            },
+            "ouvertureProchaine"
+          ]
+        }
+      }
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "adresse": {
+      "type": "component",
+      "repeatable": false,
+      "component": "commun.adresse",
+      "required": true
+    },
+    "mediaPrincipal": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "galerie": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "contenu": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.chiffres-cles",
+        "sections.temoignages",
+        "sections.selection-espaces",
+        "sections.selection-lieux",
+        "sections.cartes",
+        "sections.arguments",
+        "sections.texte-image",
+        "sections.module",
+        "sections.formulaire",
+        "blocs.texte-riche",
+        "blocs.image",
+        "blocs.galerie",
+        "blocs.citation",
+        "blocs.video",
+        "blocs.appel-a-l-action"
+      ]
+    },
+    "stations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::station.station"
+    },
+    "arretsBus": {
+      "type": "component",
+      "repeatable": true,
+      "component": "acces.arret-bus"
+    },
+    "stationsVelib": {
+      "type": "component",
+      "repeatable": true,
+      "component": "acces.station-velib"
+    },
+    "parkings": {
+      "type": "component",
+      "repeatable": true,
+      "component": "acces.parking"
+    },
+    "services": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service.service"
+    },
+    "equipements": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::equipement.equipement"
+    },
+    "rubriques": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::rubrique.rubrique"
+    },
+    "digifactoryVenueNr": {
+      "type": "integer",
+      "unique": true
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "required": true,
+      "component": "seo.seo",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    },
+    "geo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "seo.geo-lieu",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    },
+    "donneesStructurees": {
+      "type": "component",
+      "repeatable": false,
+      "component": "seo.donnees-structurees",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    }
+  }
+}

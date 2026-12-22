@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_sections_selections_lieux",
+  "info": {
+    "displayName": "Sélection de lieux",
+    "icon": "pinMap",
+    "description": "Lieux choisis à la main."
+  },
+  "options": {},
+  "attributes": {
+    "titre": {
+      "type": "string"
+    },
+    "fond": {
+      "type": "enumeration",
+      "enum": [
+        "clair",
+        "gris",
+        "sombre",
+        "accent"
+      ],
+      "default": "clair"
+    },
+    "lieux": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::lieu.lieu"
+    }
+  }
+}

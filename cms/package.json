@@ -1,0 +1,55 @@
+{
+  "name": "cms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "blog:extraire": "node scripts/blog-extraire.js",
+    "blog:importer": "node scripts/import-blog.js",
+    "build": "strapi build",
+    "console": "strapi console",
+    "deploy": "strapi deploy",
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "import:transports": "node scripts/import-transports.js",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "postinstall": "patch-package"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.121",
+    "@ai-sdk/openai": "4.0.136",
+    "@strapi/database": "5.67.0",
+    "@strapi/plugin-cloud": "5.67.0",
+    "@strapi/plugin-color-picker": "5.67.0",
+    "@strapi/plugin-users-permissions": "5.67.0",
+    "@strapi/strapi": "5.67.0",
+    "ai": "7.1.7",
+    "better-sqlite3": "12.11.1",
+    "patch-package": "8.0.1",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.30.3",
+    "strapi-plugin-content-manager-organizer": "2.1.0",
+    "strapi-plugin-webtools": "1.10.3",
+    "styled-components": "^6.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.0.0 <=26.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "9b8af73d-03df-43d3-83f1-727a3100f58a",
+    "installId": "ba59a7170771f988a6206b505f294ed43e0df797504f3c974e0d0bd05673d3dc",
+    "telemetryDisabled": true
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "systeme": {
+    "id": "ID",
+    "documentId": "Identifiant du document",
+    "createdAt": "Créé le",
+    "updatedAt": "Modifié le",
+    "publishedAt": "Publié le",
+    "createdBy": "Créé par",
+    "updatedBy": "Modifié par",
+    "status": "Statut",
+    "locale": "Langue"
+  },
+  "types": {
+    "api::article.article": {
+      "titre": "Titre",
+      "slug": "Slug (identifiant d'URL)",
+      "sousTitre": "Sous-titre",
+      "datePublication": "Date de publication",
+      "mediaPrincipal": "Média principal",
+      "contenu": "Contenu",
+      "rubriques": "Rubriques",
+      "rubriquesTexte": "Rubriques",
+      "lieux": "Lieux",
+      "lieuxTexte": "Lieux",
+      "articlesLies": "Articles liés",
+      "seo": "SEO",
+      "geo": "GEO (moteurs IA)",
+      "createdBy": "Auteur"
+    },
+    "api::lieu.lieu": {
+      "nom": "Nom",
+      "slug": "Slug (identifiant d'URL)",
+      "description": "Description",
+      "adresse": "Adresse",
+      "mediaPrincipal": "Média principal",
+      "galerie": "Galerie",
+      "stations": "Stations de métro et RER",
+      "arretsBus": "Arrêts de bus",
+      "stationsVelib": "Stations Vélib'",
+      "parkings": "Parkings",
+      "services": "Services",
+      "rubriques": "Rubriques",
+      "seo": "SEO",
+      "geo": "GEO du lieu (moteurs IA)",
+      "donneesStructurees": "Données structurées (schema.org)",
+      "statut": "Statut",
+      "dateOuverture": "Date d'ouverture",
+      "contenu": "Contenu (sections)",
+      "equipements": "Équipements",
+      "digifactoryVenueNr": "N° de lieu Digifactory"
+    },
+    "api::ligne-metro.ligne-metro": {
+      "nom": "Nom",
+      "numero": "Numéro",
+      "typeTransport": "Type de transport",
+      "couleur": "Couleur",
+      "icone": "Icône",
+      "stations": "Stations"
+    },
+    "api::station.station": {
+      "nom": "Nom",
+      "slug": "Slug (identifiant d'URL)",
+      "lignes": "Lignes",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "ville": "Ville",
+      "lienGoogleMaps": "Lien Google Maps"
+    },
+    "api::rubrique.rubrique": {
+      "nom": "Nom",
+      "slug": "Slug (identifiant d'URL)",
+      "description": "Description",
+      "seo": "SEO",
+      "geo": "GEO (moteurs IA)"
+    },
+    "api::service.service": {
+      "nom": "Nom",
+      "slug": "Slug (identifiant d'URL)",
+      "icone": "Icône",
+      "description": "Description",
+      "categorie": "Catégorie",
+      "photo": "Photo",
+      "minimumPersonnes": "Minimum de personnes",
+      "delaiCommandeJours": "Délai de commande (jours)",
+      "surDevis": "Sur devis",
+      "digifactoryProductNr": "N° de produit Digifactory"
+    },
+    "api::equipement.equipement": {
+      "nom": "Nom",
+      "icone": "Icône"
+    },
+    "plugin::users-permissions.user": {
+      "username": "Nom d'utilisateur",
+      "email": "E-mail",
+      "provider": "Fournisseur",
+      "password": "Mot de passe",
+      "confirmed": "Confirmé",
+      "blocked": "Bloqué",
+      "role": "Rôle"
+    },
+    "api::disposition.disposition": {
+      "nom": "Nom",
+      "slug": "Slug (identifiant d'URL)",
+      "icone": "Icône"
+    },
+    "api::plage.plage": {
+      "nom": "Nom",
+      "code": "Code",
+      "heureDebut": "Heure de début",
+      "heureFin": "Heure de fin",
+      "ordre": "Ordre"
+    },
+    "api::espace.espace": {
+      "nom": "Nom",
+      "slug": "Slug (identifiant d'URL)",
+      "lieu": "Lieu",
+      "typeEspace": "Type d'espace",
+      "accroche": "Accroche",
+      "description": "Description",
+      "mediaPrincipal": "Média principal",
+      "galerie": "Galerie",
+      "contenu": "Contenu (sections)",
+      "seo": "SEO",
+      "geo": "GEO (moteurs IA)",
+      "surface": "Surface (m²)",
+      "capaciteMax": "Capacité maximale",
+      "dispositions": "Capacités par disposition",
+      "equipements": "Équipements",
+      "servicesInclus": "Services inclus",
+      "servicesEnOption": "Services en option",
+      "typesEvenement": "Types d'événement",
+      "reservableEnLigne": "Réservable en ligne",
+      "prixAPartirDeHT": "Prix à partir de (HT)",
+      "digifactoryVenueNr": "N° de salle Digifactory"
+    },
+    "api::type-evenement.type-evenement": {
+      "nom": "Nom",
+      "slug": "Slug (identifiant d'URL)",
+      "accroche": "Accroche",
+      "description": "Description",
+      "mediaPrincipal": "Média principal",
+      "galerie": "Galerie",
+      "contenu": "Contenu (sections)",
+      "seo": "SEO",
+      "geo": "GEO (moteurs IA)",
+      "icone": "Icône",
+      "jaugeMin": "Jauge minimale",
+      "jaugeMax": "Jauge maximale",
+      "dispositionsConseillees": "Dispositions conseillées",
+      "servicesRecommandes": "Services recommandés"
+    },
+    "api::offre-bureaux.offre-bureaux": {
+      "nom": "Nom",
+      "lieu": "Lieu",
+      "typeOffre": "Type d'offre",
+      "accroche": "Accroche",
+      "description": "Description",
+      "mediaPrincipal": "Média principal",
+      "galerie": "Galerie",
+      "contenu": "Contenu (sections)",
+      "seo": "SEO",
+      "geo": "GEO (moteurs IA)",
+      "postesMin": "Postes (minimum)",
+      "postesMax": "Postes (maximum)",
+      "surface": "Surface (m²)",
+      "prixAPartirDeHT": "Prix à partir de (HT)",
+      "prixJusquaHT": "Prix jusqu'à (HT)",
+      "unitePrix": "Unité de prix",
+      "disponibilite": "Disponibilité",
+      "disponibleAPartirDu": "Disponible à partir du",
+      "postesDisponibles": "Postes disponibles",
+      "servicesInclus": "Services inclus",
+      "equipements": "Équipements"
+    },
+    "api::temoignage.temoignage": {
+      "citation": "Citation",
+      "auteur": "Auteur",
+      "fonction": "Fonction",
+      "entreprise": "Entreprise",
+      "logoEntreprise": "Logo de l'entreprise",
+      "photo": "Photo",
+      "note": "Note (sur 5)",
+      "dateTemoignage": "Date du témoignage",
+      "rubriques": "Rubriques",
+      "lieu": "Lieu",
+      "espace": "Espace",
+      "typeEvenement": "Type d'événement",
+      "accordPublication": "Accord de publication",
+      "noteInterne": "Note interne"
+    },
+    "api::page-accueil.page-accueil": {
+      "titre": "Titre",
+      "surtitre": "Surtitre",
+      "chapo": "Chapô",
+      "mediaPrincipal": "Média principal",
+      "video": "Vidéo",
+      "libelleBouton": "Libellé du bouton",
+      "lien": "Lien du bouton",
+      "libelleBoutonSecondaire": "Libellé du bouton secondaire",
+      "lienSecondaire": "Lien du bouton secondaire",
+      "contenu": "Contenu (sections)",
+      "seo": "SEO",
+      "geo": "GEO (moteurs IA)"
+    },
+    "api::page-reunions-evenements.page-reunions-evenements": {
+      "titre": "Titre",
+      "surtitre": "Surtitre",
+      "chapo": "Chapô",
+      "mediaPrincipal": "Média principal",
+      "video": "Vidéo",
+      "libelleBouton": "Libellé du bouton",
+      "lien": "Lien du bouton",
+      "libelleBoutonSecondaire": "Libellé du bouton secondaire",
+      "lienSecondaire": "Lien du bouton secondaire",
+      "contenu": "Contenu (sections)",
+      "seo": "SEO",
+      "geo": "GEO (moteurs IA)"
+    },
+    "api::page-bureaux.page-bureaux": {
+      "titre": "Titre",
+      "surtitre": "Surtitre",
+      "chapo": "Chapô",
+      "mediaPrincipal": "Média principal",
+      "video": "Vidéo",
+      "libelleBouton": "Libellé du bouton",
+      "lien": "Lien du bouton",
+      "libelleBoutonSecondaire": "Libellé du bouton secondaire",
+      "lienSecondaire": "Lien du bouton secondaire",
+      "contenu": "Contenu (sections)",
+      "seo": "SEO",
+      "geo": "GEO (moteurs IA)"
+    },
+    "api::page-gestion-de-lieux.page-gestion-de-lieux": {
+      "titre": "Titre",
+      "surtitre": "Surtitre",
+      "chapo": "Chapô",
+      "mediaPrincipal": "Média principal",
+      "video": "Vidéo",
+      "libelleBouton": "Libellé du bouton",
+      "lien": "Lien du bouton",
+      "libelleBoutonSecondaire": "Libellé du bouton secondaire",
+      "lienSecondaire": "Lien du bouton secondaire",
+      "contenu": "Contenu (sections)",
+      "seo": "SEO",
+      "geo": "GEO (moteurs IA)"
+    }
+  },
+  "composants": {
+    "seo.seo": {
+      "titreAuto": "Méta-titre identique au titre",
+      "metaTitre": "Méta-titre",
+      "metaDescription": "Méta-description",
+      "imageAuto": "Image de partage identique au média principal",
+      "imagePartage": "Image de partage"
+    },
+    "seo.geo": {
+      "resume": "Réponse courte",
+      "pointsCles": "Points clés",
+      "faq": "Questions fréquentes",
+      "sources": "Sources citées",
+      "dateMiseAJour": "Dernière mise à jour du contenu"
+    },
+    "seo.source": {
+      "titre": "Titre",
+      "url": "Lien"
+    },
+    "seo.question-reponse": {
+      "question": "Question",
+      "reponse": "Réponse"
+    },
+    "seo.point-cle": {
+      "texte": "Texte"
+    },
+    "commun.adresse": {
+      "rue": "Rue",
+      "complement": "Complément d'adresse",
+      "codePostal": "Code postal",
+      "ville": "Ville",
+      "pays": "Pays",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "lienGoogleMaps": "Lien Google Maps"
+    },
+    "blocs.texte-riche": {
+      "texte": "Texte"
+    },
+    "blocs.image": {
+      "image": "Image",
+      "legende": "Légende"
+    },
+    "blocs.galerie": {
+      "medias": "Médias",
+      "legende": "Légende"
+    },
+    "blocs.citation": {
+      "texte": "Texte",
+      "auteur": "Auteur",
+      "fonction": "Fonction"
+    },
+    "blocs.video": {
+      "url": "Lien de la vidéo",
+      "fichier": "Fichier vidéo",
+      "legende": "Légende"
+    },
+    "blocs.appel-a-l-action": {
+      "titre": "Titre",
+      "texte": "Texte",
+      "libelleBouton": "Libellé du bouton",
+      "lien": "Lien"
+    },
+    "acces.arret-bus": {
+      "nom": "Nom de l'arrêt",
+      "lignes": "Lignes",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "lienGoogleMaps": "Lien Google Maps",
+      "osm": "Référence OpenStreetMap"
+    },
+    "acces.station-velib": {
+      "nom": "Nom de la station",
+      "numero": "Numéro",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "lienGoogleMaps": "Lien Google Maps",
+      "osm": "Référence OpenStreetMap"
+    },
+    "acces.parking": {
+      "nom": "Nom",
+      "exploitant": "Exploitant",
+      "adresse": "Adresse",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "lienGoogleMaps": "Lien Google Maps",
+      "osm": "Référence OpenStreetMap"
+    },
+    "seo.geo-lieu": {
+      "enBref": "Le lieu en bref",
+      "quartier": "Quartier",
+      "pointsForts": "Points forts",
+      "faq": "Questions fréquentes",
+      "profils": "Le lieu sur d'autres sites",
+      "dateMiseAJour": "Informations vérifiées le"
+    },
+    "seo.point-fort": {
+      "titre": "Titre",
+      "texte": "Texte"
+    },
+    "seo.profil": {
+      "site": "Site",
+      "url": "Lien"
+    },
+    "seo.donnees-structurees": {
+      "auto": "Générées automatiquement",
+      "jsonLd": "JSON-LD",
+      "empreintes": "Empreintes des versions générées"
+    },
+    "sections.chiffres-cles": {
+      "titre": "Titre",
+      "fond": "Fond",
+      "chiffres": "Chiffres"
+    },
+    "sections.temoignages": {
+      "titre": "Titre",
+      "fond": "Fond",
+      "temoignages": "Témoignages"
+    },
+    "sections.selection-espaces": {
+      "fond": "Fond",
+      "espaces": "Espaces",
+      "libelleBouton": "Libellé du bouton",
+      "lien": "Lien du bouton"
+    },
+    "sections.selection-lieux": {
+      "titre": "Titre",
+      "fond": "Fond",
+      "lieux": "Lieux"
+    },
+    "sections.cartes": {
+      "titre": "Titre",
+      "fond": "Fond",
+      "colonnes": "Colonnes",
+      "cartes": "Cartes"
+    },
+    "sections.arguments": {
+      "titre": "Titre",
+      "fond": "Fond",
+      "arguments": "Arguments"
+    },
+    "sections.texte-image": {
+      "texte": "Texte",
+      "image": "Image",
+      "libelleBouton": "Libellé du bouton",
+      "lien": "Lien du bouton"
+    },
+    "sections.module": {
+      "surtitre": "Surtitre",
+      "titre": "Titre",
+      "chapo": "Chapô",
+      "fond": "Fond",
+      "module": "Module"
+    },
+    "sections.formulaire": {
+      "titre": "Titre",
+      "texte": "Texte"
+    },
+    "elements.chiffre": {
+      "valeur": "Valeur",
+      "unite": "Unité",
+      "libelle": "Libellé",
+      "source": "Source (non publiée)"
+    },
+    "elements.carte": {
+      "image": "Image",
+      "titre": "Titre",
+      "texte": "Texte",
+      "libelleBouton": "Libellé du bouton",
+      "lien": "Lien du bouton"
+    },
+    "elements.argument": {
+      "icone": "Icône",
+      "titre": "Titre",
+      "texte": "Texte"
+    },
+    "espace.capacite": {
+      "disposition": "Disposition",
+      "capacite": "Capacité",
+      "digifactoryConfigNr": "N° de configuration Digifactory"
+    }
+  },
+  "divers": {
+    "blocs": "Blocs",
+    "seo": "SEO",
+    "commun": "Commun",
+    "User": "Utilisateur",
+    "acces": "Accès",
+    "sections": "Sections",
+    "elements": "Éléments",
+    "espace": "Espace"
+  },
+  "valeurs": {
+    "ouvert": "Ouvert",
+    "ouvertureProchaine": "Ouverture prochaine",
+    "ferme": "Fermé",
+    "restauration": "Restauration",
+    "technique": "Technique",
+    "accueilEtPersonnel": "Accueil et personnel",
+    "captationEtHybride": "Captation et hybride",
+    "amenagement": "Aménagement",
+    "animation": "Animation",
+    "salleDeReunion": "Salle de réunion",
+    "espaceEvenementiel": "Espace événementiel",
+    "auditorium": "Auditorium",
+    "bureauPrivatif": "Bureau privatif",
+    "coworking": "Coworking",
+    "plateau": "Plateau",
+    "postesDeTravail": "Postes de travail",
+    "parPosteParMois": "Par poste et par mois",
+    "parMois": "Par mois",
+    "disponible": "Disponible",
+    "aPartirDu": "À partir du",
+    "complet": "Complet",
+    "clair": "Clair",
+    "gris": "Gris",
+    "sombre": "Sombre",
+    "accent": "Couleur d’accent",
+    "moteurReservation": "Moteur de réservation",
+    "rechercheEvenement": "Recherche d'événement",
+    "catalogueBureaux": "Catalogue des bureaux",
+    "planDesLieux": "Plan des lieux"
+  }
+}

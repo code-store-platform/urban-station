@@ -1,0 +1,7 @@
+# Node.js embarqué (binaire local, à ne pas versionner)
+.tools/
+.DS_Store
+
+# Images sources du blog (117 Mo) : déjà importées dans Strapi, et retéléchargeables
+# depuis le site actuel par cms/scripts/blog-extraire.js
+cms/data/blog/medias/

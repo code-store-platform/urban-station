@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_elements_chiffres",
+  "info": {
+    "displayName": "Chiffre",
+    "icon": "hashtag",
+    "description": "Un chiffre marquant : sa valeur, son unité, son libellé et sa source."
+  },
+  "options": {},
+  "attributes": {
+    "valeur": {
+      "type": "string",
+      "required": true
+    },
+    "unite": {
+      "type": "string"
+    },
+    "libelle": {
+      "type": "string",
+      "required": true
+    },
+    "source": {
+      "type": "string",
+      "private": true
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "lignes_metro",
+  "info": {
+    "singularName": "ligne-metro",
+    "pluralName": "lignes-metro",
+    "displayName": "Ligne de métro",
+    "description": "Ligne de transport (métro, RER, tramway, bus) avec son nom, sa couleur et son icône."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "numero": {
+      "type": "string",
+      "maxLength": 8
+    },
+    "typeTransport": {
+      "type": "enumeration",
+      "enum": ["metro", "rer", "tramway", "bus"],
+      "default": "metro",
+      "required": true
+    },
+    "couleur": {
+      "type": "customField",
+      "customField": "plugin::color-picker.color",
+      "regex": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
+      "required": true
+    },
+    "icone": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "stations": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::station.station",
+      "mappedBy": "lignes"
+    }
+  }
+}

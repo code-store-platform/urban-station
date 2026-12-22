@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_blocs_citations",
+  "info": {
+    "displayName": "Citation",
+    "icon": "quote",
+    "description": "Citation mise en exergue, avec son auteur."
+  },
+  "options": {},
+  "attributes": {
+    "texte": {
+      "type": "text",
+      "required": true
+    },
+    "auteur": {
+      "type": "string"
+    },
+    "fonction": {
+      "type": "string"
+    }
+  }
+}

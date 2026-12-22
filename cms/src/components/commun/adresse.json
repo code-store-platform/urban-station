@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_commun_adresses",
+  "info": {
+    "displayName": "Adresse",
+    "icon": "pinMap",
+    "description": "Adresse postale et coordonnées GPS."
+  },
+  "options": {},
+  "attributes": {
+    "rue": {
+      "type": "string",
+      "required": true
+    },
+    "complement": {
+      "type": "string"
+    },
+    "codePostal": {
+      "type": "string",
+      "required": true,
+      "maxLength": 10
+    },
+    "ville": {
+      "type": "string",
+      "required": true,
+      "default": "Paris"
+    },
+    "pays": {
+      "type": "string",
+      "default": "France"
+    },
+    "latitude": {
+      "type": "float",
+      "min": -90,
+      "max": 90
+    },
+    "longitude": {
+      "type": "float",
+      "min": -180,
+      "max": 180
+    },
+    "lienGoogleMaps": {
+      "type": "string"
+    }
+  }
+}

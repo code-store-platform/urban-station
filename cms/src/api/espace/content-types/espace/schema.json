@@ -1,0 +1,155 @@
+{
+  "kind": "collectionType",
+  "collectionName": "espaces",
+  "info": {
+    "singularName": "espace",
+    "pluralName": "espaces",
+    "displayName": "Espace",
+    "description": "Salle de réunion, espace événementiel ou auditorium d’un lieu, avec ses capacités par disposition, ses équipements et ses services."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "webtools": {
+      "enabled": true
+    }
+  },
+  "attributes": {
+    "nom": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nom",
+      "required": true
+    },
+    "lieu": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::lieu.lieu",
+      "required": true
+    },
+    "typeEspace": {
+      "type": "enumeration",
+      "enum": [
+        "salleDeReunion",
+        "espaceEvenementiel",
+        "auditorium"
+      ],
+      "required": true
+    },
+    "accroche": {
+      "type": "string"
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "surface": {
+      "type": "integer",
+      "min": 0
+    },
+    "capaciteMax": {
+      "type": "integer",
+      "min": 1,
+      "required": true
+    },
+    "dispositions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "espace.capacite"
+    },
+    "equipements": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::equipement.equipement"
+    },
+    "servicesInclus": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service.service"
+    },
+    "servicesEnOption": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::service.service"
+    },
+    "typesEvenement": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::type-evenement.type-evenement"
+    },
+    "mediaPrincipal": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "galerie": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "reservableEnLigne": {
+      "type": "boolean",
+      "default": false
+    },
+    "prixAPartirDeHT": {
+      "type": "decimal",
+      "min": 0
+    },
+    "digifactoryVenueNr": {
+      "type": "integer",
+      "unique": true
+    },
+    "contenu": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.chiffres-cles",
+        "sections.temoignages",
+        "sections.selection-espaces",
+        "sections.selection-lieux",
+        "sections.cartes",
+        "sections.arguments",
+        "sections.texte-image",
+        "sections.module",
+        "sections.formulaire",
+        "blocs.texte-riche",
+        "blocs.image",
+        "blocs.galerie",
+        "blocs.citation",
+        "blocs.video",
+        "blocs.appel-a-l-action"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "required": true,
+      "component": "seo.seo",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    },
+    "geo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "seo.geo",
+      "pluginOptions": {
+        "urban-station": {
+          "copieDepuisUneAutreEntree": false
+        }
+      }
+    }
+  }
+}
