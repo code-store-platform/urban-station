@@ -53,7 +53,8 @@ npm audit --omit=dev --audit-level=high
 | Local | laptop, SQLite, http://localhost:1337 | `.env` copied from `.env.example`, secrets replaced |
 | Production | Render, Frankfurt, SQLite on a 5 GB disk | see below |
 
-Production deploys by itself on each commit to `main` that touches `cms/`, with a short downtime each time. Its
+Production deploys by itself on each commit to `main` that touches `cms/`, once the CI checks of that commit
+pass (`autoDeployTrigger: checksPass`), with a short downtime each time. Its
 health check is `/_health`. **No preproduction exists.** The service is described in `render.yaml` at the
 repository root.
 

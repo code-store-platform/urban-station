@@ -15,7 +15,9 @@ services:
     region: frankfurt # ne peut plus changer après la création
     plan: 1c-2g
     rootDir: cms # un changement hors de ce dossier ne redéploie pas
-    autoDeployTrigger: commit
+    # Déploie seulement si les vérifications du commit passent (.github/workflows/ci.yml).
+    # Sans aucune vérification sur le commit, Render ne déploie pas.
+    autoDeployTrigger: checksPass
     # --include=dev : la compilation a besoin de TypeScript et de ses types
     buildCommand: npm ci --include=dev && npm run build
     # public/ (robots.txt, dossier uploads) est recopié sur le disque, que Render ne monte qu'au démarrage.
