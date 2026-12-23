@@ -79,6 +79,24 @@ than an hour. Paths are relative to `cms/` unless they say otherwise.
 - **The patches are tied to exact versions** (2026-12-23). After an upgrade of `@strapi/content-manager` or
   `strapi-plugin-content-manager-organizer`, redo the matching file of `patches/`.
 
+## Tests
+
+- **Test files run one after the other** (2026-12-23, `maxWorkers: 1` in `jest.config.js`). Each one boots its own
+  Strapi, and they all share `dist/` and one database path. In parallel they would delete each other's database.
+- **The test database is `.tmp/test/data.db`, in its own folder** (2026-12-23). The boot writes a backup next to the
+  database, so in `.tmp/` the tests would replace the developer's backup of the day. The folder is deleted before
+  and after each file: keep nothing in it.
+- **The network is cut in tests** (2026-12-23, `tests/reseau.ts`). Every `fetch` outside localhost is recorded and
+  fails, unless the test gave an answer with `simulerReponse`. Both are reset before each test, so a call made in
+  `beforeAll` is not in the list. The stub covers `fetch` only, not `node:http`.
+- **The tests never read `.env`** (2026-12-23). Strapi loads it on import, so `tests/environnement.ts` sets the
+  variables before that. A new variable that a test depends on goes there.
+- **The tests compile into the same `dist/` as the dev server** (2026-12-23), which can make it reload. Stop it
+  before `npm test`.
+- **A packaged ES module cannot be loaded in a test** (2026-12-23): `import()` fails in Jest without
+  `--experimental-vm-modules`. The AI SDK is one, so a successful generation or "Tester" call is not covered.
+- **A successful restore is never tested** (2026-12-23): it replaces the database and exits the process.
+
 ## Edition
 
 - **Paid features show up in the settings menu as purchase pages when `FLAG_PROMOTE_EE` is true, and here it is

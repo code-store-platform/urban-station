@@ -62,6 +62,23 @@ Arrêter Strapi avant de les lancer, sauf `blog:extraire`.
 | `npm run blog:extraire` | Relit les articles de l'ancien site |
 | `npm run blog:importer` | Importe ces articles dans Strapi (rejouable) |
 
+## Tests
+
+| Commande | Effet |
+|---|---|
+| `npm run typecheck` | Vérifie les types du serveur et de l'administration |
+| `npm run lint` | Analyse le code avec Biome (sans mise en forme) |
+| `npm test` | Lance tous les tests et mesure la couverture, dont le seuil ne baisse jamais |
+| `npx jest tests/outils` | Lance un seul fichier de tests |
+
+GitHub lance les mêmes commandes à chaque pull request.
+
+À savoir :
+
+- Les fichiers de tests passent l'un après l'autre : chacun démarre son propre Strapi et tous partagent `dist/`. Arrêter le serveur de développement avant de les lancer.
+- La base de test est dans son propre dossier, `.tmp/test/`, vidé avant et après : la base et les sauvegardes du poste ne sont pas touchées.
+- Le réseau est coupé : un appel à un service extérieur échoue, sauf si le test en fournit la réponse.
+
 ## Sauvegardes
 
 Strapi sauvegarde sa base chaque nuit à 3 h, et au démarrage s'il était arrêté cette nuit-là. Il garde les 7 derniers jours, puis une sauvegarde par semaine sur 4 semaines : 11 fichiers au plus, dans le dossier `sauvegardes/`, à côté de la base.
