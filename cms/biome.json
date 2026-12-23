@@ -1,0 +1,43 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "files": {
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/build",
+      "!**/.tmp",
+      "!**/.cache",
+      "!**/.strapi",
+      "!**/coverage",
+      "!types/generated",
+      "!data",
+      "!patches",
+      "!public",
+      "!package-lock.json",
+      "!.strapi-updater.json"
+    ]
+  },
+  "formatter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": false
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "suspicious": {
+        "noAssignInExpressions": "warn",
+        "noExplicitAny": "warn",
+        "noMisleadingCharacterClass": "warn",
+        "useIterableCallbackReturn": "warn"
+      },
+      "correctness": {
+        "useExhaustiveDependencies": "warn",
+        "useHookAtTopLevel": "warn"
+      }
+    }
+  }
+}
