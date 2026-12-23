@@ -7,6 +7,9 @@ than an hour. Paths are relative to `cms/` unless they say otherwise.
 
 - **A merge to `main` is a production deploy** (2026-12-23). It brings a short downtime, and the schema sync then
   runs on the live content.
+- **Render deploys only a commit whose CI checks pass** (2026-12-23), `autoDeployTrigger: checksPass` in
+  `render.yaml`. A commit with no check at all is not deployed either, so the workflow has no path filter: do
+  not add one.
 - **Render does not deploy when the commit does not touch `cms/`** (2026-12-23), because of `rootDir` in
   `render.yaml`. The reverse holds too: a change to `cms/README.md` alone does deploy. That is why
   the rule files live in `.agent/rules/` and not in `cms/`.
