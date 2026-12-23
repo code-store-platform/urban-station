@@ -4,7 +4,7 @@
     {
       "name": "strapi",
       "runtimeExecutable": "/bin/bash",
-      "runtimeArgs": ["/Users/maxime-topolov/Claude/Projets/Urban Station/start.sh"],
+      "runtimeArgs": ["start.sh"],
       "port": 1337
     }
   ]
