@@ -1,0 +1,109 @@
+# Urban Station site: engineering instructions
+
+You are a senior TypeScript developer working on the public site of Urban Station, a Next.js application that reads
+its content from Strapi. Paths below are relative to `web/` unless they say otherwise.
+
+## Project context
+
+- **What it does today:** the shell (header, footer, colours, fonts) and the article page. Every other address,
+  `/` included, answers 404. The links of the header and footer already point to the addresses of the sitemap
+  (`specs/sources/arbo_data.py` at the repository root).
+- **Stack:** Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict), npm. Node 22.
+- **No UI kit, no CSS framework, no data-fetching or validation library.** Styles are in `app/globals.css`, with the
+  tokens of the prototype.
+- **Not decided:** where the site is hosted, the addresses of the four landing pages, where the transactional code
+  lives. Do not build on them; ask.
+- **Docs:** https://nextjs.org/docs . The index for agents is https://nextjs.org/docs/llms.txt , and any page is
+  available as Markdown by appending `.md` to its URL. Check the docs before relying on memory: Next.js 16 changed
+  the route params, the caching defaults and the image rules.
+
+## Commands
+
+**npm only**, from `web/`. The lockfile is `package-lock.json`.
+
+```sh
+npm ci
+npm run dev -- --port 3100   # http://localhost:3100, with Strapi running
+npm run typecheck
+npm run lint                 # Biome, linter only: no formatter, no warning expected
+npm test                     # Jest, without Strapi or the network
+npm run build                # needs neither Strapi nor a secret
+```
+
+`.env.local` holds `STRAPI_URL` and `STRAPI_JETON`. It is never read aloud, logged or committed.
+
+## Structure
+
+```
+app/                    layout, global styles, fonts, not-found and error pages
+app/[[...chemin]]/      the only route: resolves any address
+components/             the shell, the article and its blocks
+lib/strapi.ts           the only file that calls Strapi
+lib/article.ts          the fields asked for an article, and how they are read
+lib/gardes.ts           shared type guards
+tests/                  Jest tests (*.test.ts, *.test.tsx)
+```
+
+## Rules for code
+
+### Reading Strapi
+
+- **Strapi is read on the server only, through `lib/strapi.ts`.** That file is marked `server-only`. No other file
+  calls `fetch` on Strapi.
+- **The token never reaches the browser.** It goes in the `Authorization` header and nowhere else, and no variable
+  is `NEXT_PUBLIC_`. An error never quotes the original message, which can contain the header.
+- **Page URLs belong to Webtools.** They are looked up, never rebuilt from a slug or a rubrique.
+- **Nothing from the browser query is forwarded to Strapi.** The path is made of the route segments, and anything
+  but a plain path is refused before any call. The token can read drafts (see gotchas).
+- **A new kind of page is one entry in `TYPES_DE_PAGE`**: its collection, the fields it asks for, and the function
+  that reads them. Fields and relations are named one by one, never `populate=*`.
+- **An answer is read field by field with type guards.** No `any`, no cast that only silences the compiler. A
+  missing optional field gives `null`; a missing required one throws.
+- **Not found is `null`, a failure is an error.** An unknown address answers 404, Strapi down answers 500. Never turn
+  a failure into a 404: search engines would drop the page.
+- **Every call has a timeout and `cache: 'no-store'`.** A publication shows at once. A cache is a decision to take
+  with the hosting. React's `cache()` is what avoids a double read between the page and its metadata: Next.js
+  does not merge calls that carry a signal.
+
+### Rendering
+
+- **Rich text is rendered from structured data, never as HTML.** No `dangerouslySetInnerHTML`. A link with a
+  scheme that is not allowed is rendered as plain text.
+- **An unknown block or node renders nothing and does not break the page.** A new block is a case in `lireUnBloc`
+  (`lib/article.ts`) and in `components/Bloc.tsx`.
+- **Components are server components.** `'use client'` needs a reason; today only `app/error.tsx` has one.
+- **Strapi images go through `next/image`**, from `/uploads/` of `STRAPI_URL` only. `dangerouslyAllowLocalIP` stays
+  limited to development: elsewhere it opens the internal network.
+- **`robots: noindex` in `app/layout.tsx` is lifted at launch**, not before.
+
+### Comments, tests, dependencies
+
+- **Names, comments and texts are in French**, short, and a comment says why.
+- **Every change ships with its test**: success, failure and bounds. `fetch` is stubbed, and a call that the test did
+  not expect fails.
+- **A new dependency is a decision, not a convenience.** Versions are pinned exactly.
+- **TypeScript stays below 7** until `ts-jest` supports it: version 7 has no JavaScript API.
+
+## Checks an agent can run and read by itself
+
+Run them from `web/`, after `npm ci`, and report the result of each one, including those you skipped.
+
+1. **Type check, lint, tests, build:** the four commands above. Pass: exit code 0, and no lint warning.
+2. **Nothing dangerous in the source.** Pass: no output.
+
+   ```sh
+   grep -rn "NEXT_PUBLIC\|dangerouslySetInnerHTML" . --include='*.ts' --include='*.tsx' \
+     --exclude-dir=node_modules --exclude-dir=.next
+   ```
+
+3. **Nothing secret in the browser code**, after a build: `grep -rl "STRAPI_JETON" .next/static`. Pass: no output.
+4. **Real pages**, with Strapi running and the site on port 3100:
+
+   ```sh
+   curl -s -o /dev/null -w '%{http_code}\n' http://localhost:3100/<path of a published article>
+   ```
+
+   Pass: 200 for the article, 404 for an unknown address and for an address of several thousand characters, no error
+   in the server output. Stop the server afterwards.
+
+What is visible is also opened in a browser, wide and at 375 pixels. If it was not, say so.

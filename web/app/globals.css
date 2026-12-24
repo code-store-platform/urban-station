@@ -1,0 +1,602 @@
+/* Couleurs, polices et rythme du prototype. */
+:root {
+  --bleu: #0a0082;
+  --jade: #00ab95;
+  --rose: #eba0c8;
+  --gris: #d8dee7;
+  --marge: 7.5vw;
+  --hauteur-en-tete: clamp(78px, 6.66667vw, 112px);
+  --texte: var(--police-texte), Arial, sans-serif;
+  --titres: var(--police-titres), Arial, sans-serif;
+  color: var(--bleu);
+  font: 400 16px/1.35 var(--titres);
+  scroll-padding-top: var(--hauteur-en-tete);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ol,
+ul,
+figure,
+blockquote,
+button {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: white;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--jade);
+  outline-offset: 4px;
+}
+
+main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--rose);
+  color: var(--bleu);
+}
+
+.evitement {
+  background: white;
+  left: 1em;
+  padding: 16px;
+  position: fixed;
+  top: -200px;
+  z-index: 10;
+}
+
+.evitement:focus {
+  top: 12px;
+}
+
+.bouton {
+  align-items: center;
+  background: var(--bleu);
+  border: 0;
+  border-radius: 100px;
+  color: white;
+  cursor: pointer;
+  display: inline-flex;
+  font: 600 clamp(14px, 1.11111vw, 21px)/1.25 var(--titres);
+  height: clamp(48px, 3.8889vw, 66px);
+  justify-content: center;
+  letter-spacing: -0.01em;
+  padding: 0 clamp(20px, 1.7361vw, 36px);
+  transition: background 0.22s, color 0.22s;
+  white-space: nowrap;
+}
+
+/* Article */
+.article {
+  padding: clamp(36px, 5vw, 80px) var(--marge) clamp(56px, 7vw, 112px);
+}
+
+.article > * {
+  margin-inline: auto;
+  max-width: 640px;
+}
+
+.article h1,
+.message h1 {
+  font-size: clamp(34px, 3.6vw, 52px);
+  font-weight: 900;
+  letter-spacing: -0.033em;
+  line-height: 1.07;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.article-rubriques {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+.article-rubriques li {
+  background: var(--rose);
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 14px;
+}
+
+.article-sous-titre {
+  font: 400 clamp(18px, 1.5vw, 22px)/1.45 var(--texte);
+  text-wrap: pretty;
+  margin-top: 20px;
+}
+
+.article-date {
+  font: 400 14px/1.4 var(--texte);
+  margin-top: 20px;
+}
+
+.article-media,
+.bloc-image img {
+  border-radius: clamp(24px, 2.778vw, 40px);
+  width: 100%;
+}
+
+.article-media {
+  margin-top: clamp(28px, 3.5vw, 48px);
+}
+
+.article-corps {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+
+/* Pas de grille : la marge d'un intertitre en tête de bloc fusionne avec celle du bloc */
+.article-corps > * + * {
+  margin-top: 32px;
+}
+
+/* L'image va avec l'intertitre qui la précède, même suivi d'un paragraphe vide */
+.article-corps > .texte-riche:has(> :is(h2, h3, h4, h5, h6):nth-last-child(1 of :not(p:empty))) + .bloc-image {
+  margin-top: 20px;
+}
+
+/* Un retour à la ligne saisi dans Strapi est un « \n » dans le texte */
+.texte-riche {
+  font: 400 clamp(17px, 1.332vw, 19px)/1.45 var(--texte);
+  white-space: pre-line;
+}
+
+.texte-riche > * + * {
+  margin-top: 1.1em;
+}
+
+/* Un titre tient à son texte plus qu'au paragraphe précédent */
+.texte-riche > :is(h2, h3, h4, h5, h6) + * {
+  margin-top: 12px;
+}
+
+.texte-riche p {
+  text-wrap: pretty;
+}
+
+.texte-riche p:empty {
+  display: none;
+}
+
+.texte-riche :is(h2, h3, h4, h5, h6) {
+  font-family: var(--titres);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.2333;
+  overflow-wrap: anywhere;
+}
+
+.texte-riche h2 {
+  font-size: clamp(26px, 2.6vw, 40px);
+  font-weight: 900;
+  letter-spacing: -0.033em;
+  line-height: 1.08;
+}
+
+.texte-riche h3 {
+  font-size: clamp(19px, 1.6vw, 23px);
+}
+
+/* Au moins la marge entre deux blocs : le même espace après un texte et après une image */
+.texte-riche > :is(h2, h3, h4, h5, h6) {
+  margin-top: max(32px, 1.5em);
+}
+
+.texte-riche :is(ul, ol) {
+  padding-left: 1.4em;
+}
+
+.texte-riche li + li {
+  margin-top: 0.45em;
+}
+
+.texte-riche li::marker {
+  color: var(--jade);
+}
+
+.texte-riche a {
+  text-decoration: underline;
+  text-decoration-color: var(--jade);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.texte-riche blockquote,
+.bloc-citation {
+  border-left: 4px solid var(--rose);
+  padding-left: 24px;
+}
+
+.bloc-image figcaption,
+.bloc-citation figcaption {
+  font: 400 14px/1.45 var(--texte);
+  margin-top: 12px;
+}
+
+.bloc-citation blockquote {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 600;
+  white-space: pre-line;
+}
+
+/* En-tête */
+.en-tete {
+  align-items: center;
+  background: white;
+  display: flex;
+  height: var(--hauteur-en-tete);
+  justify-content: space-between;
+  padding-inline: var(--marge);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.en-tete-logo {
+  flex: none;
+  width: clamp(104px, 8.958vw, 154px);
+}
+
+.en-tete-logo img {
+  width: 100%;
+}
+
+.en-tete nav {
+  align-items: center;
+  display: flex;
+  font: 400 clamp(14px, 1.25vw, 22px)/1.44 var(--texte);
+  gap: 2.5vw;
+  letter-spacing: -0.02em;
+}
+
+.en-tete nav a {
+  align-items: center;
+  display: flex;
+  min-height: 44px;
+  position: relative;
+  white-space: nowrap;
+}
+
+.en-tete nav a::after {
+  background: var(--bleu);
+  content: "";
+  height: 1px;
+  inset: auto 0 6px;
+  position: absolute;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s;
+}
+
+.en-tete-offres {
+  display: flex;
+  gap: inherit;
+}
+
+.en-tete .en-tete-lieux {
+  font-weight: 600;
+  gap: 0.38em;
+}
+
+.en-tete-lieux svg {
+  height: 1.15em;
+  width: 1.04em;
+}
+
+.en-tete-contact {
+  font-size: clamp(13px, 1.04167vw, 18px);
+  height: clamp(42px, 3.333vw, 58px);
+  padding: 0;
+  width: clamp(134px, 11.528vw, 202px);
+}
+
+/* Pied de page */
+.pied {
+  background: var(--bleu);
+  color: white;
+  font: 400 clamp(14px, 1.11111vw, 20px)/1.5625 var(--texte);
+  letter-spacing: -0.008em;
+  padding: 0 var(--marge) 2.71vw;
+}
+
+.pied strong {
+  font: 700 clamp(16px, 1.38889vw, 26px)/1.3 var(--titres);
+  letter-spacing: -0.018em;
+}
+
+.pied-haut,
+.pied-bas {
+  align-items: flex-start;
+  border-top: 1px solid #ffffff73;
+  display: flex;
+  gap: 2vw;
+  justify-content: space-between;
+  padding-block: 4.72vw;
+}
+
+.pied-marque {
+  width: 22%;
+}
+
+.pied-filiale {
+  letter-spacing: -0.012em;
+  line-height: 1.4375;
+  max-width: 18.06vw;
+}
+
+.pied-marque img {
+  margin-bottom: 1.46vw;
+  width: 12.56vw;
+}
+
+.pied-menus {
+  column-gap: 3.54vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 42%;
+}
+
+.pied-menus nav,
+.pied-nouvelles {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.97222vw;
+}
+
+.pied-nouvelles {
+  gap: 1.18vw;
+  width: 27%;
+}
+
+.pied-nouvelles .bouton {
+  background: white;
+  color: var(--bleu);
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+}
+
+.pied-bas {
+  align-items: center;
+  font-size: clamp(12px, 0.97222vw, 17px);
+  padding-bottom: 0;
+}
+
+.pied-bas nav {
+  display: flex;
+  gap: 2.08333vw;
+}
+
+/* Page introuvable, page en erreur */
+.message {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-inline: auto;
+  /* Aligné sur la colonne de l'article */
+  max-width: calc(640px + 2 * var(--marge));
+  padding: clamp(56px, 9vw, 140px) var(--marge);
+}
+
+@media (hover: hover) {
+  .bouton:hover {
+    background: var(--rose);
+    color: var(--bleu);
+  }
+
+  .en-tete nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .pied a:not(.bouton):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+@media (min-width: 761px) {
+  .article-media {
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1120px) {
+  :root {
+    --marge: 6vw;
+  }
+
+  .en-tete nav {
+    font-size: clamp(12px, 1.56vw, 15px);
+    gap: 1.7vw;
+  }
+
+  .en-tete-contact {
+    font-size: clamp(11px, 1.375vw, 14px);
+    width: 14.8vw;
+  }
+
+  .pied-filiale {
+    max-width: 100%;
+  }
+
+  .pied-menus {
+    column-gap: 2vw;
+    width: 43%;
+  }
+
+  .pied-nouvelles {
+    width: 29%;
+  }
+
+  .pied-nouvelles .bouton {
+    font-size: 13px;
+    padding-inline: 14px;
+  }
+
+  .pied-bas {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .pied-bas nav {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --marge: 7.179487vw;
+    --hauteur-en-tete: 111px;
+  }
+
+  .en-tete {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: 72px 39px;
+  }
+
+  .en-tete-logo {
+    width: min(22vw, 93px);
+  }
+
+  .en-tete nav {
+    display: contents;
+  }
+
+  .en-tete .en-tete-lieux {
+    font: 600 min(3.34vw, 15px)/1.44 var(--texte);
+    grid-area: 1 / 2;
+    justify-self: center;
+  }
+
+  .en-tete-contact {
+    font-size: min(3.1282vw, 13px);
+    grid-area: 1 / 3;
+    height: 40px;
+    width: min(33vw, 137px);
+  }
+
+  .en-tete-offres {
+    border-top: 1px solid var(--gris);
+    font: 400 min(3.205vw, 16px)/1.44 var(--texte);
+    grid-area: 2 / 1 / 3 / -1;
+    justify-content: space-between;
+  }
+
+  .en-tete .en-tete-offres a {
+    min-height: 38px;
+  }
+
+  .pied {
+    font-size: 14px;
+    line-height: 22px;
+    padding-bottom: 31px;
+  }
+
+  .pied strong {
+    font-size: 17px;
+  }
+
+  .pied-haut,
+  .pied-bas {
+    flex-direction: column;
+    gap: 42px;
+    padding-block: 42px;
+  }
+
+  .pied-marque,
+  .pied-menus,
+  .pied-nouvelles {
+    width: 100%;
+  }
+
+  .pied-marque img {
+    margin-bottom: 16px;
+    width: 130px;
+  }
+
+  .pied-filiale {
+    max-width: 265px;
+  }
+
+  .pied-menus {
+    column-gap: 16px;
+  }
+
+  .pied-menus nav {
+    gap: 13px;
+  }
+
+  .pied-nouvelles {
+    gap: 18px;
+  }
+
+  .pied-nouvelles .bouton {
+    height: 49px;
+    padding-inline: 21px;
+  }
+
+  .pied-bas {
+    align-items: flex-start;
+    font-size: 13px;
+    gap: 15px;
+    padding-bottom: 0;
+  }
+
+  .pied-bas nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 359px) {
+  :root {
+    --marge: 6.25vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouton,
+  .en-tete nav a::after {
+    transition: none;
+  }
+}

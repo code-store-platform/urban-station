@@ -1,0 +1,9 @@
+node_modules
+.next
+coverage
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+# Écrit par next dev à chaque démarrage ; nos règles sont dans .agent/rules/
+AGENTS.md
