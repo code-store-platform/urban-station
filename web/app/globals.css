@@ -266,6 +266,21 @@ main:focus {
   z-index: 1;
 }
 
+/* Une ombre dès que la page défile ; sans cette fonction du navigateur, pas d'ombre */
+@supports (animation-timeline: scroll()) {
+  .en-tete {
+    animation: ombre-en-tete linear both;
+    animation-range: 0 8px;
+    animation-timeline: scroll();
+  }
+
+  @keyframes ombre-en-tete {
+    to {
+      box-shadow: 0 1px 0 color-mix(in srgb, var(--bleu) 10%, transparent);
+    }
+  }
+}
+
 .en-tete-logo {
   flex: none;
   width: clamp(104px, 8.958vw, 154px);

@@ -1,7 +1,7 @@
 /** Rend le JSON de l'éditeur « blocks » de Strapi en éléments React, jamais en HTML brut. */
 import { createElement, Fragment, type ReactNode } from 'react';
 import { estUnObjet, lireUneListe } from '@/lib/gardes';
-import { espacesInsecables } from '@/lib/typographie';
+import { composerUnTitre } from '@/lib/typographie';
 
 const STYLES = [
   ['code', 'code'],
@@ -58,7 +58,7 @@ function rendreUnNoeud(noeud: unknown, dansUnTitre = false): ReactNode {
       return typeof noeud.text === 'string'
         ? STYLES.reduce<ReactNode>(
             (contenu, [style, balise]) => (noeud[style] === true ? element(balise, [contenu]) : contenu),
-            dansUnTitre ? espacesInsecables(noeud.text) : noeud.text,
+            dansUnTitre ? composerUnTitre(noeud.text) : noeud.text,
           )
         : null;
     case 'paragraph':

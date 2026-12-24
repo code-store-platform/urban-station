@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import type { Article as ContenuDArticle } from '@/lib/article';
-import { espacesInsecables } from '@/lib/typographie';
+import { composerUnTitre, espacesInsecables } from '@/lib/typographie';
 import { Bloc } from './Bloc';
 
 // Strapi donne un jour sans heure : en UTC, il ne change pas avec le fuseau du serveur
@@ -18,7 +18,7 @@ export function Article({ article }: { article: ContenuDArticle }) {
             ))}
           </ul>
         )}
-        <h1>{espacesInsecables(titre)}</h1>
+        <h1>{composerUnTitre(titre)}</h1>
         {sousTitre && <p className="article-sous-titre">{espacesInsecables(sousTitre)}</p>}
         {datePublication && (
           <p className="article-date">

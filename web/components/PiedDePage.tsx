@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { ListeDeLiens } from './ListeDeLiens';
 import { A_PROPOS, INFORMATIONS_LEGALES, NOS_LIEUX, OFFRES } from './liens';
 
+const NOUVEL_ONGLET = { target: '_blank', rel: 'noopener noreferrer' };
+
 export function PiedDePage() {
   return (
     <footer className="pied">
@@ -21,17 +23,17 @@ export function PiedDePage() {
           <nav aria-label="Urban Station">
             <strong>Urban Station</strong>
             <ListeDeLiens liens={A_PROPOS} />
-            <a href="https://www.welcometothejungle.com/fr/companies/ratp-real-estate" rel="noopener noreferrer">
+            <a href="https://www.welcometothejungle.com/fr/companies/ratp-real-estate" {...NOUVEL_ONGLET}>
               Nous rejoindre
             </a>
           </nav>
         </div>
         <div className="pied-nouvelles">
           <strong>Les nouvelles de nos lieux</strong>
-          <a className="bouton" href="https://urbanstation.fr/#newsletter-customer-email" rel="noopener noreferrer">
+          <a className="bouton" href="https://urbanstation.fr/#newsletter-customer-email" {...NOUVEL_ONGLET}>
             S’abonner à la newsletter
           </a>
-          <a href="https://www.linkedin.com/company/urban-station-paris/" rel="noopener noreferrer">
+          <a href="https://www.linkedin.com/company/urban-station-paris/" {...NOUVEL_ONGLET}>
             Suivre Urban Station sur LinkedIn
           </a>
         </div>

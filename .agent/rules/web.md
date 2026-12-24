@@ -37,6 +37,7 @@ npm run build                # needs neither Strapi nor a secret
 ```
 app/                    layout, global styles, fonts, not-found and error pages
 app/[[...chemin]]/      the only route: resolves any address
+proxy.ts                answers 404 to a path that cannot be decoded, before the route
 components/             the shell, the article and its blocks
 lib/strapi.ts           the only file that calls Strapi
 lib/article.ts          the fields asked for an article, and how they are read

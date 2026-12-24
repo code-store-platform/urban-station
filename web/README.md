@@ -30,6 +30,7 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 | `app/layout.tsx`, `app/globals.css` | Structure commune, polices, couleurs, styles |
 | `app/[[...chemin]]/page.tsx` | Toutes les adresses : cherche la page, l'affiche ou répond 404 |
 | `app/not-found.tsx`, `app/error.tsx` | Page introuvable, page en erreur |
+| `proxy.ts` | Répond 404 à une adresse mal encodée, avant Next.js |
 | `lib/strapi.ts` | Le seul fichier qui appelle Strapi |
 | `lib/article.ts` | Champs demandés pour un article, et leur lecture un par un |
 | `lib/gardes.ts` | Vérifications de forme partagées |

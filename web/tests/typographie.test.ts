@@ -1,4 +1,4 @@
-import { espacesInsecables } from '@/lib/typographie';
+import { composerUnTitre, espacesInsecables } from '@/lib/typographie';
 
 it.each([
   ['Bureaux : les critères', 'Bureaux\u00a0: les critères'],
@@ -13,4 +13,17 @@ it.each([
 
 it.each(['', 'Bien choisir ses bureaux', 'Déjà fait\u00a0: oui', 'https://x', 'Voir https://x ici'])('ne change pas %j', (texte) => {
   expect(espacesInsecables(texte)).toBe(texte);
+});
+
+it.each([
+  ['au-delà', 'au-\u2060delà'],
+  ['Nation-Philidor', 'Nation-\u2060Philidor'],
+  ['À-État', 'À-\u2060État'],
+  ['Va-t-il au-delà ?', 'Va-\u2060t-\u2060il au-\u2060delà\u00a0?'],
+])('garde entier dans un titre le mot composé de %j', (texte, attendu) => {
+  expect(composerUnTitre(texte)).toBe(attendu);
+});
+
+it.each(['', '-', '-delà', 'au-', 'Paris - Lyon', '2026-12', 'au-\u2060delà'])('ne change pas le titre %j', (texte) => {
+  expect(composerUnTitre(texte)).toBe(texte);
 });
