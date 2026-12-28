@@ -173,6 +173,8 @@ main:focus {
 .texte-riche {
   font: 400 clamp(17px, 1.332vw, 19px)/1.45 var(--texte);
   white-space: pre-line;
+  /* Une adresse collée telle quelle dans le texte dépasse sinon de l'écran sur téléphone */
+  overflow-wrap: break-word;
 }
 
 .texte-riche > * + * {
