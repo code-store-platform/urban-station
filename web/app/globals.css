@@ -98,6 +98,470 @@ main:focus {
   white-space: nowrap;
 }
 
+/* Lieu */
+.lieu {
+  --section: clamp(94px, 10.416667vw, 198px);
+  --rayon: clamp(26px, 2.778vw, 58px);
+  font-size: clamp(16px, 1.45833vw, 23px);
+  letter-spacing: -0.012em;
+  line-height: 1.42857;
+}
+
+.lieu :is(h1, h2) {
+  font-weight: 900;
+  letter-spacing: -0.033em;
+  overflow-wrap: anywhere;
+}
+
+.lieu h3 {
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.2333;
+}
+
+.lieu :is(p, dd, li) {
+  font-family: var(--texte);
+}
+
+.lieu :is(ol, ul) {
+  list-style: none;
+}
+
+.lieu .bouton {
+  flex: none;
+}
+
+:is(.lieu-adresse, .lieu-texte-image) .bouton {
+  font-size: clamp(14px, 1.015vw, 18px);
+  height: clamp(48px, 3.55222vw, 62px);
+  padding-inline: clamp(20px, 1.586vw, 28px);
+}
+
+.symbole {
+  aspect-ratio: 1;
+  flex: none;
+  width: var(--symbole);
+}
+
+.fond-gris {
+  background: var(--gris);
+}
+
+.fond-sombre {
+  background: var(--bleu);
+  color: white;
+}
+
+.fond-accent {
+  background: var(--rose);
+}
+
+.fond-sombre .bouton {
+  background: var(--rose);
+  color: var(--bleu);
+}
+
+.lieu-tete {
+  padding: clamp(22px, 2.56vw, 50px) var(--marge) clamp(36px, 3.184vw, 66px);
+}
+
+.lieu-fil {
+  margin-bottom: 1.389vw;
+}
+
+.lieu-fil ol {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.lieu-fil li {
+  align-items: center;
+  display: flex;
+}
+
+.lieu-fil li + li::before {
+  content: "/";
+  margin-inline: 19px;
+}
+
+.lieu-fil a {
+  align-items: center;
+  display: inline-flex;
+  min-height: 34px;
+}
+
+.lieu-fil .lieu-fil-accueil {
+  font: 600 15px/22px var(--titres);
+  gap: 15px;
+}
+
+.lieu-fil svg {
+  width: 15px;
+}
+
+.lieu-titre,
+.lieu-titre h1,
+.lieu-cartes h2,
+.lieu-visite h2 {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.lieu-titre {
+  gap: 2.284vw;
+}
+
+.lieu-titre h1 {
+  --symbole: min(6.85076vw, 132px);
+  font-size: min(9.45146vw, 183px);
+  gap: 2.284vw;
+  letter-spacing: -0.036em;
+  line-height: 1.06712;
+}
+
+.lieu-titre .symbole {
+  color: var(--jade);
+}
+
+.lieu-adresse {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  font-size: clamp(16px, 1.33208vw, 23px);
+  font-weight: 700;
+  gap: clamp(16px, 1.142vw, 22px);
+  letter-spacing: -0.025em;
+  line-height: 1.33333;
+  min-width: max(215px, 16.74625vw);
+}
+
+.lieu-adresse p {
+  font-family: inherit;
+}
+
+/* Une photo par écran ; la barre de défilement reste visible pour annoncer les suivantes */
+.lieu-galerie {
+  background: var(--bleu);
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.lieu-galerie:focus-visible {
+  outline-offset: -3px;
+}
+
+.lieu-galerie::-webkit-scrollbar {
+  height: 12px;
+}
+
+.lieu-galerie::-webkit-scrollbar-thumb {
+  background: var(--rose);
+}
+
+.lieu-galerie img {
+  aspect-ratio: 1440 / 667;
+  flex: none;
+  object-fit: cover;
+  scroll-snap-align: start;
+  width: 100%;
+}
+
+.lieu-bloc {
+  margin-inline: auto;
+  max-width: calc(640px + 2 * var(--marge));
+  padding: clamp(32px, 4vw, 56px) var(--marge);
+}
+
+.lieu-texte-image,
+.lieu-services,
+.lieu-acces {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--section) var(--marge);
+}
+
+.lieu-texte-image > div,
+.lieu-acces > div {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 2.15674vw, 41px);
+}
+
+.lieu-texte-image > div {
+  width: 43.65672%;
+}
+
+.lieu-texte-image > img {
+  aspect-ratio: 676 / 528;
+  border-radius: var(--rayon);
+  object-fit: cover;
+  width: 50.44776%;
+}
+
+.lieu-cartes {
+  padding: 9.028vw var(--marge);
+}
+
+.lieu-cartes h2 {
+  --symbole: min(5.97222vw, 104px);
+  font-size: min(6.18056vw, 120px);
+  gap: 2.5vw;
+  line-height: 1.07865;
+  margin-bottom: 5.556vw;
+  min-height: 6.875vw;
+}
+
+.lieu-cartes ul {
+  display: grid;
+  gap: 2.5vw;
+}
+
+.colonnes-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.colonnes-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.colonnes-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lieu-cartes img {
+  aspect-ratio: 43 / 30;
+  border-radius: var(--coins);
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Un seul coin arrondi, différent d'une carte à l'autre */
+.lieu-cartes ul > :nth-child(3n + 1) {
+  --coins: 0 var(--rayon) 0 0;
+}
+
+.lieu-cartes ul > :nth-child(3n + 2) {
+  --coins: 0 0 var(--rayon);
+}
+
+.lieu-cartes ul > :nth-child(3n) {
+  --coins: var(--rayon) 0 0;
+}
+
+.lieu-cartes h3 {
+  font-family: var(--titres);
+  font-size: clamp(18px, 2.08333vw, 37px);
+  margin-block: 1.94vw 1vw;
+}
+
+.lieu-cartes p {
+  font-size: clamp(15px, 1.25vw, 22px);
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.lieu-cartes .bouton {
+  margin-top: 20px;
+}
+
+.lieu-services {
+  padding-top: 0;
+}
+
+/* Après une section de couleur, l'espace du haut revient */
+[class*="fond-"]:not(.fond-clair) + .lieu-services {
+  padding-top: var(--section);
+}
+
+.lieu-services h2 {
+  font-size: min(4.79vw, 94px);
+  line-height: 1.04;
+}
+
+.lieu-services ul {
+  display: grid;
+  font-size: clamp(14px, 1.28472vw, 21px);
+  gap: 16px 5.9%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  letter-spacing: -0.017em;
+  line-height: 1.35135;
+  width: 48.28358%;
+}
+
+.lieu-services li {
+  align-items: center;
+  display: flex;
+  gap: clamp(7px, 0.97222vw, 16px);
+  min-height: 44px;
+}
+
+.lieu-services img {
+  flex: none;
+  height: 44px;
+  object-fit: contain;
+  width: 44px;
+}
+
+.lieu-services + .lieu-acces {
+  padding-top: 0;
+}
+
+.lieu-acces h2 {
+  font-size: clamp(46px, 5.69444vw, 98px);
+  line-height: 1;
+}
+
+.lieu-acces p {
+  font: 700 clamp(19px, 1.80556vw, 29px)/1.23077 var(--titres);
+  letter-spacing: -0.025em;
+}
+
+.lieu-acces dl {
+  border-top: 1px solid var(--gris);
+  width: 48.28358%;
+}
+
+.lieu-rangee {
+  align-content: center;
+  align-items: center;
+  border-bottom: 1px solid var(--gris);
+  display: grid;
+  font-size: clamp(15px, 1.31944vw, 23px);
+  gap: 6px 0;
+  grid-template-columns: 24.72952% 1fr;
+  line-height: 1.42105;
+  min-height: clamp(58px, 5.34722vw, 92px);
+  padding-block: 1.6vw;
+}
+
+.lieu-acces dt {
+  font-size: clamp(15px, 1.45833vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.024em;
+}
+
+.lieu-acces dd {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  grid-column: 2;
+  margin: 0;
+}
+
+.lieu-ligne {
+  flex: none;
+  height: clamp(26px, 2.4vw, 36px);
+  width: auto;
+}
+
+/* Sans icône : le numéro, cerclé de la couleur de la ligne pour rester lisible sur toutes */
+span.lieu-ligne {
+  align-items: center;
+  border: 3px solid;
+  border-radius: 100px;
+  display: inline-flex;
+  font-size: 0.8em;
+  font-weight: 700;
+  justify-content: center;
+  min-width: clamp(26px, 2.4vw, 36px);
+  padding-inline: 4px;
+}
+
+.lieu-autres a {
+  align-items: center;
+  display: grid;
+  gap: 3.75vw;
+  grid-template-columns: 24.40299% 1fr min-content;
+  padding: 6.25vw var(--marge);
+}
+
+.lieu-autres img {
+  aspect-ratio: 327 / 216;
+  border-radius: clamp(18px, 1.667vw, 36px);
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Sans photo, le texte garde sa colonne */
+.lieu-autres div {
+  display: grid;
+  gap: clamp(10px, 1.18056vw, 20px);
+  grid-column: 2;
+}
+
+.lieu-autres span {
+  font-size: clamp(12px, 0.97222vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.42857;
+  text-transform: uppercase;
+}
+
+.lieu-autres h2 {
+  font-size: min(5vw, 90px);
+  line-height: 1.06944;
+}
+
+.lieu-fleche {
+  transition: transform 0.25s ease-out;
+  width: clamp(40px, 4.93vw, 88px);
+}
+
+.lieu-visite {
+  background: var(--bleu);
+  color: white;
+  padding: 8.33333vw var(--marge);
+}
+
+.lieu-visite h2 {
+  --symbole: min(9.58333vw, 178px);
+  font-size: 7.778vw;
+  gap: 2.5vw;
+  line-height: 1.00813;
+  margin-bottom: 3.05556vw;
+}
+
+.lieu-visite .symbole {
+  color: var(--rose);
+  margin-block: max(-4px, -0.27778vw);
+}
+
+.lieu-visite > div {
+  align-items: center;
+  display: flex;
+  gap: clamp(20px, 3.26389vw, 56px);
+}
+
+.lieu-visite p {
+  font-size: clamp(16px, 1.52778vw, 26px);
+  line-height: 1.40909;
+  margin-right: auto;
+  white-space: pre-line;
+}
+
+.lieu-visite .bouton {
+  background: var(--rose);
+  color: var(--bleu);
+}
+
+.lieu-telephone {
+  font-size: clamp(21px, 1.94444vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
 /* Article */
 .article {
   padding: clamp(36px, 5vw, 80px) var(--marge) clamp(56px, 7vw, 112px);
@@ -241,6 +705,24 @@ main:focus {
 .bloc-citation {
   border-left: 4px solid var(--rose);
   padding-left: 24px;
+}
+
+.lieu-texte-image .texte-riche {
+  font-size: clamp(16px, 1.33208vw, 23px);
+  line-height: 1.42857;
+}
+
+.lieu-texte-image .texte-riche h2 {
+  font-size: min(4.94778vw, 94px);
+  line-height: 1.013;
+}
+
+.lieu-texte-image .texte-riche h2 + * {
+  margin-top: clamp(22px, 2.15674vw, 41px);
+}
+
+.lieu-texte-image .texte-riche p {
+  max-width: 90.77%;
 }
 
 .bloc-image figcaption,
@@ -437,6 +919,20 @@ main:focus {
     color: var(--bleu);
   }
 
+  :is(.lieu-visite, .fond-sombre) .bouton:hover {
+    background: white;
+  }
+
+  :is(.lieu-fil, .lieu-adresse) a:not(.bouton):hover,
+  .lieu-telephone:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.21em;
+  }
+
+  .lieu-autres a:hover .lieu-fleche {
+    transform: translateX(10%);
+  }
+
   .en-tete nav a:hover::after {
     transform: scaleX(1);
   }
@@ -457,6 +953,32 @@ main:focus {
 @media (min-width: 761px) and (max-width: 1120px) {
   :root {
     --marge: 6vw;
+  }
+
+  .lieu-titre h1 {
+    --symbole: 6.6vw;
+    font-size: min(9vw, calc((100vw - 280px) / 7));
+  }
+
+  .lieu-adresse {
+    min-width: 0;
+  }
+
+  .lieu-galerie img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .lieu-visite p {
+    white-space: normal;
+  }
+
+  .lieu-texte-image .texte-riche h2 {
+    font-size: 4.79vw;
+    line-height: 1.04;
+  }
+
+  .lieu-texte-image .texte-riche p {
+    max-width: none;
   }
 
   .en-tete nav {
@@ -503,6 +1025,246 @@ main:focus {
   :root {
     --marge: 7.179487vw;
     --hauteur-en-tete: 111px;
+  }
+
+  .lieu {
+    --section: clamp(76px, 22.5641vw, 112px);
+    --rayon: 24px;
+    font-size: clamp(16px, 3.8vw, 19px);
+    line-height: 1.4375;
+  }
+
+  .lieu .bouton {
+    height: 49px;
+    padding-inline: 21px;
+  }
+
+  .lieu-tete {
+    padding-block: 19px 36px;
+  }
+
+  .lieu-fil {
+    margin-bottom: 21px;
+  }
+
+  .lieu-fil ol {
+    font-size: min(3.33333vw, 15px);
+    line-height: 18px;
+  }
+
+  .lieu-fil li + li::before {
+    margin-inline: min(3.07692vw, 12px);
+  }
+
+  .lieu-fil a {
+    min-height: 32px;
+  }
+
+  .lieu-fil .lieu-fil-accueil {
+    font-size: min(3.07692vw, 14px);
+    gap: 7px;
+    line-height: 18px;
+  }
+
+  .lieu-titre {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .lieu-titre h1 {
+    --symbole: min(9.5vw, 68px);
+    font-size: min(12.3vw, 83px);
+    line-height: 1.04854;
+    width: 100%;
+  }
+
+  .lieu-adresse {
+    align-items: flex-start;
+    font-size: 16.5px;
+    gap: 21px;
+    line-height: 21px;
+  }
+
+  /* Le bord de la photo suivante dépasse : sur téléphone, la barre de défilement est masquée */
+  .lieu-galerie img {
+    aspect-ratio: 1;
+    flex: 1 0 calc(100% - 28px);
+    max-height: 74svh;
+    min-height: 265px;
+    min-width: 0;
+  }
+
+  .lieu-texte-image,
+  .lieu-services,
+  .lieu-acces {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 44px;
+  }
+
+  .lieu-acces {
+    gap: 39px;
+  }
+
+  .lieu-texte-image > *,
+  .lieu-texte-image > img,
+  .lieu-services ul,
+  .lieu-acces dl {
+    width: 100%;
+  }
+
+  .lieu-texte-image > div {
+    gap: 23px;
+    width: 100%;
+  }
+
+  .lieu-services h2 {
+    font-size: min(11.8vw, 68px);
+    line-height: 1.04;
+  }
+
+  .lieu-texte-image > img {
+    aspect-ratio: 350 / 295;
+  }
+
+  .lieu-cartes {
+    padding-block: 72px;
+  }
+
+  .lieu-cartes h2 {
+    --symbole: min(14.87179vw, 85px);
+    font-size: min(10.85vw, 66px);
+    margin-bottom: 54px;
+    text-wrap: balance;
+  }
+
+  .lieu-cartes ul {
+    gap: 52px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lieu-cartes img {
+    aspect-ratio: 350 / 227;
+  }
+
+  .lieu-cartes h3 {
+    font-size: clamp(21px, 5.89744vw, 32px);
+    line-height: 1.21739;
+    margin-block: 21px 10px;
+  }
+
+  .lieu-cartes p {
+    font-size: clamp(15px, 3.7vw, 18px);
+  }
+
+  .lieu-services ul {
+    font-size: clamp(13px, 3.61538vw, 16px);
+    line-height: 1.41844;
+  }
+
+  .lieu-services li {
+    gap: 6px;
+    min-height: 36px;
+  }
+
+  .lieu-services img {
+    height: 32px;
+    width: 32px;
+  }
+
+  .lieu-acces h2 {
+    font-size: min(12.5641vw, 70px);
+  }
+
+  .lieu-acces p {
+    font-size: 19px;
+    line-height: 25px;
+  }
+
+  .lieu-rangee {
+    font-size: 15px;
+    grid-template-columns: 27.42857% 1fr;
+    line-height: 21px;
+    padding-block: 17px;
+  }
+
+  .lieu-acces dt {
+    font-size: 15px;
+    line-height: 21px;
+  }
+
+  .lieu-acces dd {
+    column-gap: 8px;
+  }
+
+  .lieu-autres a {
+    gap: 39px 12px;
+    grid-template-columns: 1fr min-content;
+    padding-block: 62px;
+  }
+
+  .lieu-autres img {
+    aspect-ratio: 350 / 197;
+    border-radius: 16px;
+    grid-column: 1 / -1;
+  }
+
+  .lieu-autres div {
+    gap: 10px;
+    grid-column: 1;
+  }
+
+  .lieu-autres h2 {
+    font-size: min(8.58974vw, 52px);
+    line-height: 1.13433;
+  }
+
+  .lieu-autres p {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .lieu-visite {
+    padding-block: 68px;
+  }
+
+  .lieu-visite h2 {
+    --symbole: min(13.84615vw, 80px);
+    font-size: 11.2vw;
+    line-height: 1.06522;
+    margin-bottom: 27px;
+  }
+
+  .lieu-visite > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 23px;
+  }
+
+  .lieu-visite p {
+    font-size: 17px;
+    line-height: 24px;
+    white-space: normal;
+  }
+
+  .lieu-telephone {
+    font-size: 24px;
+    line-height: 31px;
+  }
+
+  .lieu-texte-image .texte-riche {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .lieu-texte-image .texte-riche h2 {
+    font-size: min(11.8vw, 68px);
+    line-height: 1.04;
+  }
+
+  .lieu-texte-image .texte-riche p {
+    max-width: none;
   }
 
   .en-tete {
@@ -613,6 +1375,7 @@ main:focus {
 
 @media (prefers-reduced-motion: reduce) {
   .bouton,
+  .lieu-fleche,
   .en-tete nav a::after {
     transition: none;
   }

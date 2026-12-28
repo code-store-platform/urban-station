@@ -1,7 +1,7 @@
 import { lireLaPage } from '@/lib/strapi';
+import { appels, JETON, reseau, simulerStrapi } from './reseau';
 
 const CHEMIN = '/bureaux-a-paris/choisir-ses-bureaux';
-const JETON = 'jeton-de-test';
 const ALIAS = { data: [{ url_path: CHEMIN, contenttype: 'api::article.article' }] };
 const IMAGE = { url: '/uploads/a.webp', alternativeText: 'Un bureau', width: 800, height: 600, mime: 'image/webp' };
 const ARTICLE = {
@@ -19,15 +19,6 @@ const ARTICLE = {
   ],
 };
 
-const reseau = jest.spyOn(globalThis, 'fetch');
-
-/** Les réponses données dans l'ordre des appels ; un appel de trop échoue. */
-function simulerStrapi(...corps: unknown[]) {
-  for (const contenu of corps) reseau.mockResolvedValueOnce(Response.json(contenu));
-}
-
-const appels = () => reseau.mock.calls.map(([adresse, options]) => ({ url: new URL(String(adresse)), options }));
-
 async function erreurDe(promesse: Promise<unknown>): Promise<string> {
   const erreur = await promesse.then(() => null, (raison: unknown) => raison);
   if (!(erreur instanceof Error)) throw new Error('Une erreur était attendue');
@@ -35,18 +26,12 @@ async function erreurDe(promesse: Promise<unknown>): Promise<string> {
   return `${erreur.stack} ${String(erreur.cause)}`;
 }
 
-beforeEach(() => {
-  process.env.STRAPI_URL = 'http://strapi.test:1337';
-  process.env.STRAPI_JETON = JETON;
-  reseau.mockReset();
-  reseau.mockRejectedValue(new Error('Appel non prévu par le test'));
-});
-
 describe('une page trouvée', () => {
   it("lit l'alias, puis l'article à la même adresse", async () => {
     simulerStrapi(ALIAS, { data: [ARTICLE] });
     const image = { url: 'http://strapi.test:1337/uploads/a.webp', alt: 'Un bureau', largeur: 800, hauteur: 600 };
     expect(await lireLaPage(CHEMIN)).toEqual({
+      type: 'article',
       titre: 'Choisir ses bureaux',
       sousTitre: 'Quatre critères',
       datePublication: '2026-12-11',
@@ -85,6 +70,7 @@ describe('une page trouvée', () => {
       data: [{ titre: 'Seul', datePublication: 'hier', mediaPrincipal: { ...IMAGE, mime: 'video/mp4' }, rubriques: [null], contenu: [null, 3] }],
     });
     expect(await lireLaPage(CHEMIN)).toEqual({
+      type: 'article',
       titre: 'Seul',
       sousTitre: null,
       datePublication: null,
@@ -104,7 +90,7 @@ describe('une page introuvable', () => {
     expect(reseau).toHaveBeenCalledTimes(1);
   });
 
-  it.each(['api::lieu.lieu', 'constructor'])('répond null pour un type que le site ne connaît pas : %s', async (contenttype) => {
+  it.each(['api::espace.espace', 'constructor'])('répond null pour un type que le site ne connaît pas : %s', async (contenttype) => {
     simulerStrapi({ data: [{ contenttype }] });
     expect(await lireLaPage(CHEMIN)).toBeNull();
     expect(reseau).toHaveBeenCalledTimes(1);

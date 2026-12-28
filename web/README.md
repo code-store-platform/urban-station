@@ -1,6 +1,6 @@
 # Urban Station : site public
 
-Next.js 16, React 19, TypeScript. Le site lit ses contenus dans Strapi (`../cms`). C'est un squelette : l'en-tête, le pied de page et une seule sorte de page, l'article. Toute autre adresse répond 404, accueil compris.
+Next.js 16, React 19, TypeScript. Le site lit ses contenus dans Strapi (`../cms`). L'en-tête, le pied de page et deux sortes de page existent : l'article et le lieu. Toute autre adresse répond 404, accueil compris.
 
 ## Démarrer
 
@@ -12,7 +12,7 @@ cp .env.example .env.local   # puis y mettre le jeton
 npm run dev -- --port 3100
 ```
 
-Le site répond sur <http://localhost:3100>, à l'adresse d'un article : elle est dans sa fiche, dans l'administration de Strapi.
+Le site répond sur <http://localhost:3100>, à l'adresse d'un article ou d'un lieu : elle est dans sa fiche, dans l'administration de Strapi.
 
 ## Variables d'environnement
 
@@ -33,9 +33,13 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 | `proxy.ts` | Répond 404 à une adresse mal encodée, avant Next.js |
 | `lib/strapi.ts` | Le seul fichier qui appelle Strapi |
 | `lib/article.ts` | Champs demandés pour un article, et leur lecture un par un |
+| `lib/lieu.ts` | La même chose pour un lieu et ses sections |
+| `lib/contenu.ts` | Ce que les types de page partagent : images, blocs, référencement |
+| `lib/lien.ts` | Refuse les liens dangereux saisis dans Strapi |
 | `lib/gardes.ts` | Vérifications de forme partagées |
-| `components/liens.ts` | Liens de l'en-tête et du pied de page, d'après le plan du site |
+| `components/liens.ts` | Liens fixes du site, d'après le plan du site, et téléphone |
 | `components/Bloc.tsx` | Choisit le composant de chaque bloc : texte riche, image, citation |
+| `components/Lieu.tsx` | La page d'un lieu ; un composant par section (`Section*.tsx`) |
 
 ## Comment une page est lue
 
@@ -45,6 +49,7 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 À savoir :
 
 - Une adresse inconnue, un type que le site ne sait pas afficher ou un brouillon répondent 404. Une panne de Strapi répond 500.
+- Sur la page d'un lieu, les services et les accès ne sont pas des sections de Strapi : ils s'affichent avant la première section « Sélection de lieux » ou « Formulaire ». Une section que le site ne connaît pas n'affiche rien.
 - Rien n'est gardé en cache : une publication est visible aussitôt.
 - Les paramètres de l'adresse (`?...`) ne sont jamais transmis à Strapi, qui montrerait les brouillons avec `status=draft`.
 - Le texte riche est rendu à partir de sa structure, jamais comme du HTML.

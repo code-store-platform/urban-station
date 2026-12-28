@@ -6,21 +6,26 @@ import 'server-only';
 import { cache } from 'react';
 import { type Article, lireUnArticle, PARAMETRES_ARTICLE } from './article';
 import { estUnObjet, lireUnTexte } from './gardes';
+import { type Lieu, lireUnLieu, PARAMETRES_LIEU } from './lieu';
 
 const DELAI_MS = 5000;
 const LONGUEUR_MAX = 500;
 /** Un chemin simple : ni page d'accueil, ni caractère encodé, ni paramètre. */
 const CHEMIN = /^(\/[A-Za-z0-9_-]+)+$/;
 
+/** Le champ `type` dit laquelle c'est. */
+export type Page = Article | Lieu;
+
 type TypeDePage = {
   collection: string;
   parametres: [string, string][];
-  lire: (brut: unknown, adresseDeStrapi: string) => Article | null;
+  lire: (brut: unknown, adresseDeStrapi: string) => Page | null;
 };
 
 /** Les types de contenu que le site sait afficher. Tout autre type répond 404. */
 const TYPES_DE_PAGE = new Map<string, TypeDePage>([
   ['api::article.article', { collection: 'articles', parametres: PARAMETRES_ARTICLE, lire: lireUnArticle }],
+  ['api::lieu.lieu', { collection: 'lieux', parametres: PARAMETRES_LIEU, lire: lireUnLieu }],
 ]);
 
 function lireLaConfiguration() {
@@ -56,7 +61,7 @@ async function demander(chemin: string, parametres: [string, string][]): Promise
 }
 
 /** La page publiée à cette adresse, ou null. cache() : une seule lecture pour la page et ses métadonnées. */
-export const lireLaPage = cache(async (chemin: string): Promise<Article | null> => {
+export const lireLaPage = cache(async (chemin: string): Promise<Page | null> => {
   if (chemin.length > LONGUEUR_MAX || !CHEMIN.test(chemin)) return null;
 
   const [alias] = await demander('/api/webtools/url-alias', [
