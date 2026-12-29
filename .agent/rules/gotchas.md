@@ -12,7 +12,12 @@ than an hour. Paths are relative to `cms/` unless they say otherwise.
   not add one.
 - **Render does not deploy when the commit does not touch `cms/`** (2026-12-23), because of `rootDir` in
   `render.yaml`. The reverse holds too: a change to `cms/README.md` alone does deploy. That is why
-  the rule files live in `.agent/rules/` and not in `cms/`.
+  the rule files live in `.agent/rules/` and not in `cms/`. The site follows the same rule with `web/`
+  (2026-12-29): a commit that touches `web/` redeploys it.
+- **A health check that answers 4xx cancels the deploy on Render** (2026-12-29). `/` of the site answers 404, so the
+  site has `/sante`, which answers 204 without calling Strapi.
+- **Render asks for a `sync: false` value only when the Blueprint is first created** (2026-12-29). Added to an existing
+  Blueprint, it is ignored without a word: a person enters it by hand in the service, as for `STRAPI_JETON`.
 - **Everything durable is on one disk, `/var/data`** (2026-12-23): database, media and backups. Lose the disk and
   only Render's own daily copy is left, kept 7 days.
 - **Backups do not include the media** (2026-12-23). An image deleted after a backup does not come back with it.
