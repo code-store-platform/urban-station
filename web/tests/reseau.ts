@@ -16,6 +16,7 @@ beforeEach(() => {
   process.env.STRAPI_JETON = JETON;
   process.env.SITE_URL = SITE;
   delete process.env.INDEXATION;
+  delete process.env.CACHE_SECRET;
   reseau.mockReset();
   reseau.mockRejectedValue(new Error('Appel non prévu par le test'));
 });

@@ -6,8 +6,8 @@ its content from Strapi. Paths below are relative to `web/` unless they say othe
 ## Project context
 
 - **What it does today:** the shell (header, footer, colours, fonts), the article page and the lieu page. Every
-  other address, `/` included, answers 404, except `/sante` (204, for the health check of the host), `/robots.txt` and
-  `/sitemap.xml`. The links of
+  other address, `/` included, answers 404, except `/sante` (204, for the health check of the host), `/cache` (POST, for
+  the Strapi webhook that clears the cache), `/robots.txt` and `/sitemap.xml`. The links of
   the header and footer already point to the addresses of the sitemap (`specs/sources/arbo_data.py` at the repository
   root).
 - **Stack:** Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict), npm. Node 22.
@@ -35,7 +35,9 @@ npm test                     # Jest, without Strapi or the network
 npm run build                # needs neither Strapi nor a secret
 ```
 
-`.env.local` holds `STRAPI_URL`, `STRAPI_JETON` and `SITE_URL`. It is never read aloud, logged or committed.
+`.env.local` holds `STRAPI_URL`, `STRAPI_JETON` and `SITE_URL`. `CACHE_SECRET` goes there only with a webhook in the
+local Strapi that calls `http://localhost:3100/cache`: without one, a publication would stay hidden for an hour.
+`.env.local` is never read aloud, logged or committed.
 
 ## Structure
 
@@ -43,6 +45,7 @@ npm run build                # needs neither Strapi nor a secret
 app/                    layout, global styles, fonts, not-found and error pages
 app/[[...chemin]]/      the only page route: resolves any address
 app/sante/              the health check of Render: 204, without Strapi
+app/cache/              clears the data cache, called by the Strapi webhook with CACHE_SECRET
 app/robots.ts           /robots.txt, closed or open according to INDEXATION
 app/sitemap.ts          /sitemap.xml, every published page of TYPES_DE_PAGE
 proxy.ts                answers 404 to a path that cannot be decoded, before the route
@@ -51,6 +54,7 @@ app/texte-riche.css     rich text typed in Strapi, global class `texte-riche`
 components/             the shell, the article and its blocks, the lieu and its sections, each with its .module.css
 components/commun.module.css   the styles that several components share
 lib/strapi.ts           the only file that calls Strapi
+lib/cache.ts            the tag of the cached reads, and the only reader of CACHE_SECRET
 lib/article.ts          the fields asked for an article, and how they are read
 lib/lieu.ts             the same for a lieu, with its sections, services and access
 lib/sommaire.ts         table of contents of an article, anchors of its h2, reading time
@@ -71,6 +75,10 @@ tests/                  Jest tests (*.test.ts, *.test.tsx)
 - **The token never reaches the browser.** It goes in the `Authorization` header and nowhere else, and no variable
   is `NEXT_PUBLIC_`. An error never quotes the original message, which can contain the header.
 - **Page URLs belong to Webtools.** They are looked up, never rebuilt from a slug or a rubrique.
+- **How an address is resolved depends on the cache** (`trouverLeType`). With `CACHE_SECRET`, it is searched in the
+  cached list of published pages (`lireLesPagesPubliees`, the same requests as the sitemap): an address that is not
+  there answers 404 without a call. Never ask Strapi about one unknown address then: each would leave an entry on disk.
+  Without it, the Webtools alias is looked up live.
 - **Nothing from the browser query is forwarded to Strapi.** The path is made of the route segments, and anything
   but a plain path is refused before any call. The token can read drafts (see gotchas).
 - **A new kind of page is one entry in `TYPES_DE_PAGE`**: its collection, the fields it asks for, and the function
@@ -79,9 +87,13 @@ tests/                  Jest tests (*.test.ts, *.test.tsx)
   missing optional field gives `null`; a missing required one throws.
 - **Not found is `null`, a failure is an error.** An unknown address answers 404, Strapi down answers 500. Never turn
   a failure into a 404: search engines would drop the page.
-- **Every call has a timeout and `cache: 'no-store'`.** A publication shows at once. A cache is a decision to take
-  with the hosting. React's `cache()` is what avoids a double read between the page and its metadata: Next.js
-  does not merge calls that carry a signal.
+- **Every call has a timeout and goes through the cache options of `lib/strapi.ts`.** With `CACHE_SECRET`, a read is
+  kept in the Next.js data cache for one hour under one shared tag, and the Strapi webhook clears it with
+  `POST /cache`. Without it, `cache: 'no-store'`: a cache that nothing clears would hide a publication.
+- **`/cache` compares the secret in constant time, and never reads the body or logs the header.** `revalidateTag` takes
+  `{ expire: 0 }`: a profile such as `'max'` serves the old page once more.
+- **React's `cache()` stays on `lireLaPage`**: it is what avoids a double read between the page and its metadata when
+  nothing is cached. Next.js does not merge calls that carry a signal.
 
 ### Rendering
 

@@ -79,6 +79,10 @@ services:
       # Jeton en lecture seule, avec une date d'expiration : saisi à la main dans Render, jamais ici
       - key: STRAPI_JETON
         sync: false
+      # Allume le cache des lectures de Strapi, et protège l'adresse qui le vide : saisi à la main dans Render,
+      # et dans le webhook de Strapi (web/README.md, « Cache »). Sans lui, rien n'est gardé en cache
+      - key: CACHE_SECRET
+        sync: false
       # Adresse publique du site : à remplacer par le nom de domaine définitif.
       # INDEXATION est absente exprès : sans elle, les moteurs de recherche restent écartés (web/README.md, « Référencement »)
       - key: SITE_URL

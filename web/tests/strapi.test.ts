@@ -1,4 +1,4 @@
-import { lireLaPage } from '@/lib/strapi';
+import { lireLaPage, lireLesPagesPubliees } from '@/lib/strapi';
 import { appels, JETON, reseau, simulerStrapi } from './reseau';
 
 const CHEMIN = '/bureaux-a-paris/choisir-ses-bureaux';
@@ -213,6 +213,111 @@ describe('Strapi en échec', () => {
     expect(await erreurDe(lireLaPage(CHEMIN))).toContain('(SyntaxError)');
     simulerStrapi(ALIAS, { data: [{ ...ARTICLE, titre: '' }] });
     expect(await erreurDe(lireLaPage(CHEMIN))).toContain('Contenu inattendu');
+  });
+});
+
+const VIDE = { data: [] };
+const liste = (...chemins: string[]) => ({ data: chemins.map((url_path) => ({ updatedAt: null, url_alias: [{ url_path }] })) });
+
+describe('le cache', () => {
+  it('garde chaque lecture une heure, sous une étiquette commune, quand CACHE_SECRET est présent', async () => {
+    process.env.CACHE_SECRET = 'secret-de-test';
+    simulerStrapi(liste(CHEMIN), VIDE, { data: [ARTICLE] });
+    await lireLaPage(CHEMIN);
+    expect(appels()).toHaveLength(3);
+    for (const { options } of appels()) {
+      expect(options?.cache).toBe('force-cache');
+      expect(options?.next).toEqual({ revalidate: 3600, tags: ['strapi'] });
+      expect(options?.headers).toEqual({ Authorization: `Bearer ${JETON}` });
+      expect(options?.signal).toBeInstanceOf(AbortSignal);
+    }
+  });
+
+  it.each([
+    ['absent', undefined],
+    ['vide', ''],
+    ['fait d’espaces', '   '],
+  ])('ne garde rien quand CACHE_SECRET est %s : aucun webhook ne viderait le cache', async (_cas, secret) => {
+    if (secret !== undefined) process.env.CACHE_SECRET = secret;
+    simulerStrapi(ALIAS, { data: [ARTICLE] });
+    await lireLaPage(CHEMIN);
+    expect(appels()).toHaveLength(2);
+    for (const { options } of appels()) {
+      expect(options?.cache).toBe('no-store');
+      expect(options).not.toHaveProperty('next');
+    }
+  });
+});
+
+describe('avec le cache, une adresse est cherchée dans la liste des pages publiées', () => {
+  const LIEU = '/lieux/daumesnil';
+  const PLEINE = Array.from({ length: 100 }, (_, rang) => `/blog/a-${rang}`);
+  /** « /api/articles 2 » pour la deuxième page de la liste, « /api/articles /blog/a » pour la lecture d'un contenu. */
+  const demandes = () =>
+    appels().map(({ url }) => `${url.pathname} ${url.searchParams.get('pagination[page]') ?? url.searchParams.get('filters[url_alias][url_path][$eq]')}`);
+
+  beforeEach(() => {
+    process.env.CACHE_SECRET = 'secret-de-test';
+  });
+
+  it('répond null pour une adresse inconnue, sans rien demander à son sujet', async () => {
+    simulerStrapi(liste(CHEMIN), liste(LIEU));
+    expect(await lireLaPage('/nulle-part')).toBeNull();
+    expect(demandes()).toEqual(['/api/articles 1', '/api/lieux 1']);
+    expect(appels().map(({ url }) => url.href).join()).not.toContain('nulle-part');
+  });
+
+  it("lit un article, une fois la liste connue, dans la collection des articles", async () => {
+    simulerStrapi(liste(CHEMIN), liste(LIEU), { data: [ARTICLE] });
+    expect(await lireLaPage(CHEMIN)).toMatchObject({ type: 'article', titre: 'Choisir ses bureaux' });
+    expect(demandes()).toEqual(['/api/articles 1', '/api/lieux 1', `/api/articles ${CHEMIN}`]);
+  });
+
+  it('lit un lieu dans la collection des lieux', async () => {
+    simulerStrapi(liste(CHEMIN), liste(LIEU), { data: [{ nom: 'Daumesnil', adresse: { rue: '9 rue Brahms', codePostal: '75012', ville: 'Paris' } }] });
+    expect(await lireLaPage(LIEU)).toMatchObject({ type: 'lieu', nom: 'Daumesnil' });
+    expect(demandes()).toEqual(['/api/articles 1', '/api/lieux 1', `/api/lieux ${LIEU}`]);
+  });
+
+  it('trouve une page au-delà des 100 premières', async () => {
+    simulerStrapi(liste(...PLEINE), liste(CHEMIN), VIDE, { data: [ARTICLE] });
+    expect(await lireLaPage(CHEMIN)).toMatchObject({ type: 'article' });
+    expect(demandes()).toEqual(['/api/articles 1', '/api/articles 2', '/api/lieux 1', `/api/articles ${CHEMIN}`]);
+  });
+
+  it('demande la page suivante après 100 entrées exactement, pas après 99', async () => {
+    simulerStrapi(liste(...PLEINE), VIDE, liste(...PLEINE.slice(1)));
+    expect(await lireLaPage('/nulle-part')).toBeNull();
+    expect(demandes()).toEqual(['/api/articles 1', '/api/articles 2', '/api/lieux 1']);
+  });
+
+  it('fait les mêmes demandes que le plan du site, pour partager ses entrées de cache', async () => {
+    simulerStrapi(liste(CHEMIN), VIDE, liste(CHEMIN), VIDE);
+    await lireLesPagesPubliees();
+    await lireLaPage('/nulle-part');
+    const adresses = appels().map(({ url }) => url.href);
+    expect(adresses).toHaveLength(4);
+    expect(adresses.slice(2)).toEqual(adresses.slice(0, 2));
+  });
+
+  it("répond null quand le contenu d'une adresse de la liste n'est plus publié", async () => {
+    simulerStrapi(liste(CHEMIN), VIDE, VIDE);
+    expect(await lireLaPage(CHEMIN)).toBeNull();
+    expect(appels()).toHaveLength(3);
+  });
+
+  it.each(['/', '/bureaux?status=draft', `/${'a'.repeat(500)}`])('refuse un chemin invalide sans appeler Strapi : %s', async (chemin) => {
+    expect(await lireLaPage(chemin)).toBeNull();
+    expect(reseau).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['inconnue', '/nulle-part'],
+    ['déjà trouvée dans la première collection', CHEMIN],
+  ])('lève une erreur si la liste est incomplète, pour une adresse %s', async (_cas, chemin) => {
+    simulerStrapi(liste(CHEMIN));
+    reseau.mockResolvedValueOnce(new Response(null, { status: 503 }));
+    expect(await erreurDe(lireLaPage(chemin))).toContain('Strapi a répondu 503 à /api/lieux');
   });
 });
 
