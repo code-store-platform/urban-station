@@ -53,6 +53,19 @@ than an hour. Paths are relative to `cms/` unless they say otherwise.
 - **`publicationState` is gone**, replaced by `status`. The Entity Service still exists and is deprecated.
 - **A non-parametrised `Data.ContentType` exposes only the common fields.** Pass the UID to get the real ones.
 
+## Reading Strapi from the site
+
+- **The read-only token cannot call `/api/webtools/router`** (2026-12-23): 403, because its action is not a `find`.
+  The site looks the URL up in `/api/webtools/url-alias`, then reads the content by the same alias.
+- **The same read-only token returns drafts if `status=draft` is passed** (2026-12-23). "Read-only" does not mean
+  "published only", so nothing from the browser query is ever forwarded to Strapi.
+- **An alias can exist without a public page** (2026-12-23): the content behind it may be a draft. The second read
+  then comes back empty, and the site answers 404.
+- **The site runs on port 3100 locally** (2026-12-23): `npm run dev -- --port 3100`. Port 3000, the default of
+  Next.js, is often taken by another project.
+- **Strapi images show in `next dev` only, not in a local `next start`** (2026-12-23). Next.js refuses to resize an
+  image from a private address, and `web/next.config.ts` lifts that in development alone.
+
 ## Behaviour of our own code
 
 - **Most startup settings apply once** (2026-12-23). Views are tracked by version number, URL patterns and role

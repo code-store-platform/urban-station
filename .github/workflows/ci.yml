@@ -1,4 +1,4 @@
-name: Vérifications du CMS
+name: Vérifications
 
 # Sans filtre de chemin : Render ignore un commit qui n'a aucune vérification
 on:
@@ -38,3 +38,26 @@ jobs:
       # Échoue tant que Strapi n'est pas en 5.68 (mise à jour à part) ; deviendra bloquant ensuite
       - run: npm audit --omit=dev --audit-level=high
         continue-on-error: true
+
+  web:
+    name: "Site : types, lint, tests et compilation"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22 # comme en production
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      # Sans Strapi ni secret : les pages sont rendues à la demande
+      - run: npm run build

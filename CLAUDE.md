@@ -13,7 +13,7 @@ now**: write every file, commit and pull request as if anyone could read it.
 
 ```
 cms/            Strapi back office: all the content of the site. Exists.
-web/            Next.js site. Not started, the folder does not exist yet.
+web/            Next.js site. A skeleton: the shell and the article page.
 specs/          sitemap, Digifactory integration spec, Digifactory API PDF, generated diagrams, captures
 specs/sources/  the scripts that build the diagrams and the specification documents
 render.yaml     Render Blueprint: how the CMS is hosted
@@ -119,12 +119,11 @@ The application rules, the security rules and the list of traps apply to every c
 
 ## Next.js (`web/`)
 
-Reserved: to be filled when the work starts. Known so far:
+The public site exists as a skeleton: the shell (header, footer, colours, fonts) and one kind of page, the article,
+read from Strapi at its Webtools URL. Every other address answers 404. The four landing pages have no Webtools URL:
+where their addresses are defined is still to be settled, and so is `/`.
 
-- Built from scratch in `web/`, in one language.
-- Reads Strapi from the server side only, with a read-only API token.
-- Page URLs are owned by Webtools in the CMS. The site resolves them and does not rebuild them. The four landing
-  pages have no Webtools URL: where their addresses are defined is to be settled with the site.
+@.agent/rules/web.md
 
 ## Stripe
 
