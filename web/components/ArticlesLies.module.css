@@ -1,0 +1,137 @@
+.rang {
+  composes: grilleDArticle rang from './commun.module.css';
+}
+
+.liste {
+  list-style: none;
+}
+
+.liste li {
+  align-items: center;
+  display: grid;
+  gap: clamp(16px, 1.8vw, 34px);
+  grid-template-columns: 30% minmax(0, 1fr) min-content;
+  position: relative;
+}
+
+.liste li + li {
+  border-top: 1px solid color-mix(in srgb, var(--bleu) 18%, transparent);
+  margin-top: clamp(18px, 1.7vw, 32px);
+  padding-top: clamp(18px, 1.7vw, 32px);
+}
+
+.liste img {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--petit-rayon);
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Sans photo, le texte prend sa place */
+.liste li > div:first-child {
+  grid-column: 1 / 3;
+}
+
+.liste h3 {
+  font-size: clamp(17px, 1.4vw, 25px);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Un seul lien par article, dont le nom est le titre : sa zone couvre toute la carte */
+.liste a::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.liste a:focus-visible {
+  outline: none;
+}
+
+/* Bleu et non jade, trop peu contrasté sur le blanc */
+.liste a:focus-visible::after {
+  border-radius: 6px;
+  outline: 3px solid var(--bleu);
+  outline-offset: 6px;
+}
+
+.rubriques {
+  font: 600 clamp(12px, 0.92vw, 16px)/1.43 var(--titres);
+  letter-spacing: 0.01em;
+  margin-bottom: 0.55em;
+  text-transform: uppercase;
+}
+
+.sousTitre {
+  font: 400 clamp(15px, 1.15vw, 20px)/1.45 var(--texte);
+  margin-top: 0.7em;
+  text-wrap: pretty;
+}
+
+.fleche {
+  width: clamp(24px, 1.9vw, 34px);
+}
+
+/* Un seul article : la photo et le titre grandissent, la flèche passe sous le texte */
+.liste li:only-child {
+  grid-template-columns: 44% minmax(0, 1fr);
+}
+
+.liste li:only-child > div:first-child {
+  grid-column: 1 / -1;
+}
+
+.liste li:only-child img {
+  aspect-ratio: 4 / 3;
+}
+
+.liste li:only-child h3 {
+  font-size: clamp(20px, 1.7vw, 30px);
+}
+
+.liste li:only-child .fleche {
+  margin-top: 1.1em;
+}
+
+@media (hover: hover) {
+  .liste li:hover a {
+    text-decoration: underline;
+    text-decoration-color: var(--jade);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (max-width: 760px) {
+  .liste li {
+    align-items: start;
+    gap: 16px;
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  .liste img {
+    aspect-ratio: 1;
+    border-radius: 16px;
+  }
+
+  .liste li > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .liste li:not(:only-child) .fleche {
+    display: none;
+  }
+
+  .liste li:only-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .liste li:only-child img {
+    aspect-ratio: 350 / 227;
+    border-radius: var(--rayon);
+  }
+}

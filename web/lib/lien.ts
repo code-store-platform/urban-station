@@ -30,8 +30,19 @@ export function lireUnLienExterne(url: unknown): { lien: LienSaisi; domaine: str
   return { lien, domaine: new URL(lien.href).hostname.replace(/^www\./, '') };
 }
 
+const LONGUEUR_MAX = 500;
+/** Un chemin simple : ni page d'accueil, ni caractère encodé, ni paramètre. */
+const CHEMIN = /^(\/[A-Za-z0-9_-]+)+$/;
+export const estUnChemin = (chemin: string) => chemin.length <= LONGUEUR_MAX && CHEMIN.test(chemin);
+
 /** L'adresse d'une page appartient à Webtools : celle de son premier alias. */
 export const lireLAlias = (brut: unknown): LienSaisi | null => {
   const [alias] = lireUneListe(brut);
   return estUnObjet(alias) ? lireUnLien(alias.url_path) : null;
 };
+
+/** Le chemin d'une page du site, ou null si le site le refuserait et répondrait 404. */
+export function lireLeCheminDUnePage(alias: unknown): string | null {
+  const chemin = lireLAlias(alias)?.href;
+  return chemin !== undefined && estUnChemin(chemin) ? chemin : null;
+}

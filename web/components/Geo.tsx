@@ -1,7 +1,8 @@
 /** Ce qui accompagne le texte d'un article, saisi dans le composant « geo » de Strapi. Le lecteur ne voit jamais ce nom. */
-import type { Geo } from '@/lib/article';
+import type { ArticleLie, Geo } from '@/lib/article';
 import { A_RETENIR, QUESTIONS } from '@/lib/sommaire';
 import { composerUnTitre, espacesInsecables } from '@/lib/typographie';
+import { ArticlesLies } from './ArticlesLies';
 import commun from './commun.module.css';
 import styles from './Geo.module.css';
 
@@ -16,9 +17,9 @@ export function EnBref({ resume }: Pick<Geo, 'resume'>) {
   );
 }
 
-/** Après le texte : un rang par partie. */
-export function FinDArticle({ geo: { pointsCles, faq, sources } }: { geo: Geo }) {
-  if (pointsCles.length + faq.length + sources.length === 0) return null;
+/** Après le texte : un rang par partie, puis les articles liés. */
+export function FinDArticle({ geo: { pointsCles, faq, sources }, articlesLies }: { geo: Geo; articlesLies: ArticleLie[] }) {
+  if (pointsCles.length + faq.length + sources.length + articlesLies.length === 0) return null;
   return (
     <div className={styles.fin}>
       {pointsCles.length > 0 && (
@@ -57,6 +58,7 @@ export function FinDArticle({ geo: { pointsCles, faq, sources } }: { geo: Geo })
           </ol>
         </section>
       )}
+      <ArticlesLies articles={articlesLies} />
     </div>
   );
 }

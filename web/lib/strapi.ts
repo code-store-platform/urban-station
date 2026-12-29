@@ -9,16 +9,12 @@ import { type Article, lireUnArticle, PARAMETRES_ARTICLE } from './article';
 import { ETIQUETTE_STRAPI, lireLeSecretDuCache } from './cache';
 import { champs } from './contenu';
 import { estUnObjet, lireChaque, lireUnTexte } from './gardes';
-import { lireLAlias } from './lien';
+import { estUnChemin, lireLeCheminDUnePage } from './lien';
 import { type Lieu, lireUnLieu, PARAMETRES_LIEU } from './lieu';
 
 const DELAI_MS = 5000;
 /** Le filet si le webhook qui vide le cache n'arrive pas. */
 const DUREE_DU_CACHE_S = 3600;
-const LONGUEUR_MAX = 500;
-/** Un chemin simple : ni page d'accueil, ni caractère encodé, ni paramètre. */
-const CHEMIN = /^(\/[A-Za-z0-9_-]+)+$/;
-const estUnChemin = (chemin: string) => chemin.length <= LONGUEUR_MAX && CHEMIN.test(chemin);
 /** Le plus que Strapi accepte par page (`rest.maxLimit`). */
 const TAILLE_DE_PAGE = 100;
 
@@ -110,9 +106,9 @@ export const lireLaPage = cache(async (chemin: string): Promise<Page | null> => 
 export type PagePubliee = { chemin: string; modifieLe: string | null; type: TypeDePage };
 
 function lireUnePagePubliee(brut: Record<string, unknown>, type: TypeDePage): PagePubliee | null {
-  const chemin = lireLAlias(brut.url_alias)?.href;
+  const chemin = lireLeCheminDUnePage(brut.url_alias);
   // Une adresse que lireLaPage refuse répondrait 404 : elle n'a pas sa place dans le plan
-  return chemin !== undefined && estUnChemin(chemin) ? { chemin, modifieLe: lireUnTexte(brut.updatedAt), type } : null;
+  return chemin === null ? null : { chemin, modifieLe: lireUnTexte(brut.updatedAt), type };
 }
 
 /** Toutes les pages publiées des types que le site affiche. Une panne est une erreur, jamais une liste incomplète. */

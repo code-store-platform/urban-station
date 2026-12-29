@@ -59,6 +59,7 @@ describe('une page trouvée', () => {
         { type: 'image', cle: '2', image, legende: null },
         { type: 'citation', cle: '3', texte: 'Bien.', auteur: 'Ada', fonction: null },
       ],
+      articlesLies: [],
     });
     const [alias, article] = appels();
     expect(alias?.url.pathname).toBe('/api/webtools/url-alias');
@@ -81,6 +82,19 @@ describe('une page trouvée', () => {
       ['populate[geo][populate][sources][fields][1]', 'url'],
     ]);
     expect(parametres.map(([, valeur]) => valeur)).not.toContain('*');
+  });
+
+  it('demande un par un les champs des articles liés', async () => {
+    simulerStrapi(ALIAS, { data: [ARTICLE] });
+    await lireLaPage(CHEMIN);
+    const parametres = [...(appels()[1]?.url.searchParams ?? [])];
+    expect(parametres.filter(([nom]) => nom.startsWith('populate[articlesLies]'))).toEqual([
+      ['populate[articlesLies][fields][0]', 'titre'],
+      ['populate[articlesLies][fields][1]', 'sousTitre'],
+      ...['url', 'alternativeText', 'width', 'height', 'mime'].map((champ, rang) => [`populate[articlesLies][populate][mediaPrincipal][fields][${rang}]`, champ]),
+      ['populate[articlesLies][populate][rubriques][fields][0]', 'nom'],
+      ['populate[articlesLies][populate][url_alias][fields][0]', 'url_path'],
+    ]);
   });
 
   it('demande un par un les champs de l’appel à l’action, de la vidéo et de la galerie', async () => {
@@ -127,6 +141,7 @@ describe('une page trouvée', () => {
       dateMiseAJour: null,
       geo: { resume: null, pointsCles: [], faq: [], sources: [] },
       blocs: [],
+      articlesLies: [],
     });
   });
 });

@@ -48,14 +48,16 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 | `lib/contenu.ts` | Ce que les types de page partagent : images, blocs, référencement |
 | `lib/sommaire.ts` | Sommaire d'un article, ancres de ses h2, temps de lecture |
 | `lib/site.ts` | Nom et adresse du site, ouverture à l'indexation |
-| `lib/lien.ts` | Refuse les liens dangereux saisis dans Strapi, lit l'alias d'une page |
+| `lib/lien.ts` | Refuse les liens dangereux saisis dans Strapi, lit l'alias d'une page, dit quel chemin le site accepte |
 | `lib/video.ts` | Reconnaît une vidéo YouTube ou Vimeo, construit l'adresse de son lecteur et de sa page |
 | `lib/gardes.ts` | Vérifications de forme partagées |
 | `components/liens.ts` | Liens fixes du site, d'après le plan du site, et téléphone |
 | `components/Bloc.tsx` | Choisit le composant de chaque bloc : texte riche, image, citation, appel à l'action, vidéo, galerie |
 | `components/LecteurVideo.tsx` | Le cadre d'une vidéo YouTube ou Vimeo : le lecteur ne se charge qu'au clic. Avec `app/error.tsx`, le seul composant exécuté dans le navigateur |
 | `components/Article.tsx` | La page d'un article : titre et couverture en pleine largeur, puis le texte à côté du sommaire et du contact, et la bande de contact |
-| `components/Geo.tsx` | Le résumé au-dessus du texte d'un article ; après lui, les points à retenir, les questions et les sources |
+| `components/Geo.tsx` | Le résumé au-dessus du texte d'un article ; après lui, les points à retenir, les questions, les sources et les articles liés |
+| `components/ArticlesLies.tsx` | Le rang « À lire aussi », en fin d'article |
+| `components/Fleche.tsx` | La flèche d'un lien, partagée par « À lire aussi » et la sélection de lieux |
 | `components/SommaireDArticle.tsx` | Le sommaire, à côté du texte ou replié au-dessus |
 | `components/BandeDeContact.tsx` | La bande qui conclut un article ou un lieu : titre, texte, bouton, téléphone |
 | `components/BoutonDeLien.tsx`, `components/Telephone.tsx` | Un lien fixe en bouton, le lien du téléphone : communs à l'article et au lieu |
@@ -73,6 +75,7 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 - Sur la page d'un lieu, les services et les accès ne sont pas des sections de Strapi : ils s'affichent avant la première section « Sélection de lieux » ou « Formulaire ». Une section que le site ne connaît pas n'affiche rien.
 - Le sommaire d'un article vient des titres de niveau 2 de son texte : rien n'est à saisir dans Strapi. « À retenir » et « Questions fréquentes » s'y ajoutent quand le composant `geo` de l'article les remplit. Sans aucune entrée, il disparaît. À 960 pixels de large ou moins, il est replié au-dessus du texte et le bloc de contact à côté du texte est masqué : la bande « On en parle ? », en fin d'article à toutes les largeurs, prend le relais. Ses textes sont dans `components/Article.tsx`, pas dans Strapi.
 - Une partie vide du composant `geo` n'est pas affichée. « Mis à jour le » n'apparaît que si `dateMiseAJour` suit `datePublication`.
+- « À lire aussi », après les sources, montre les articles du champ `articlesLies`, dans l'ordre de Strapi : un seul avec une grande photo et son sous-titre, plusieurs en liste. Un article lié sans titre ou sans adresse valable n'est pas affiché ; sans aucun, le rang disparaît. Il n'entre pas dans le sommaire. Le libellé « À lire aussi » est de nous, dans `components/ArticlesLies.tsx`, pas dans Strapi : il est à valider par le client.
 - L'ancre d'un titre vient de son texte : changer le titre change l'adresse de la partie.
 - Dans le texte d'un article, les titres de partie, les images et les citations ont la largeur du texte. Une image n'est jamais recadrée ni affichée plus large que son original : plus étroite que le texte, ou verticale, elle est centrée sur un fond gris. La couverture, elle, remplit toujours la grille.
 - Une vidéo : le fichier de la médiathèque passe avant l'adresse. Rien ne vient de YouTube ni de Vimeo avant le clic. Toute autre adresse en http ou https, une vidéo Vimeo à clé comprise, devient un lien ; une adresse sans « https:// » n'affiche rien.
