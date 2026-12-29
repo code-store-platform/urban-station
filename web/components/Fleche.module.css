@@ -1,0 +1,19 @@
+.fleche {
+  display: block;
+  /* Décalée au survol, elle passerait devant le lien qui recouvre la carte et en ferait une zone morte */
+  pointer-events: none;
+  transition: transform 0.25s ease-out;
+}
+
+/* Le survol est celui de toute la carte : son lien, ou l'élément de liste que le lien recouvre */
+@media (hover: hover) {
+  :is(a, li):hover .fleche {
+    transform: translateX(10%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fleche {
+    transition: none;
+  }
+}

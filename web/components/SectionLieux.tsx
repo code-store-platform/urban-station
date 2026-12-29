@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { SectionDeType } from '@/lib/lieu';
 import { composerUnTitre } from '@/lib/typographie';
 import { villeCourte } from './adresse';
+import { Fleche } from './Fleche';
 import { Photo } from './Photo';
 import commun from './commun.module.css';
 import styles from './SectionLieux.module.css';
@@ -18,9 +19,7 @@ export function SectionLieux({ section: { titre, fond, lieux } }: { section: Sec
             <h2>{composerUnTitre(nom)}</h2>
             {rubriques.length > 0 && <p>{rubriques.join(', ')}</p>}
           </div>
-          <svg className={styles.fleche} viewBox="0 0 71 71" fill="none" stroke="currentColor" strokeWidth="6.5" aria-hidden="true">
-            <path d="M3.55 35.5h63.9M41.89 61.06 67.45 35.5 41.89 9.94" />
-          </svg>
+          <Fleche className={styles.fleche} />
         </Link>
       ))}
     </section>

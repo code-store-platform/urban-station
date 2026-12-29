@@ -34,13 +34,7 @@
 }
 
 .rang {
-  composes: grilleDArticle from './commun.module.css';
-  border-top: 1px solid color-mix(in srgb, var(--bleu) 18%, transparent);
-  padding-block: clamp(32px, 3.6vw, 68px);
-}
-
-.rang:last-child {
-  padding-bottom: 0;
+  composes: grilleDArticle rang from './commun.module.css';
 }
 
 .points {
@@ -96,12 +90,6 @@
   text-underline-offset: 0.2em;
 }
 
-.rang > h2 {
-  font-size: clamp(25px, 2.5vw, 46px);
-  line-height: 1.12;
-  scroll-margin-top: 24px;
-}
-
 @media (hover: hover) {
   .sources a:hover {
     text-decoration-color: var(--bleu);
@@ -111,14 +99,5 @@
 @media (max-width: 960px) {
   .bref {
     margin-bottom: 24px;
-  }
-
-  .rang {
-    display: block;
-    padding-block: 32px;
-  }
-
-  .rang > h2 {
-    margin-bottom: 18px;
   }
 }

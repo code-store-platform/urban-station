@@ -60,7 +60,7 @@ lib/lieu.ts             the same for a lieu, with its sections, services and acc
 lib/sommaire.ts         table of contents of an article, anchors of its h2, reading time
 lib/contenu.ts          what page types share: images, blocks, SEO fields
 lib/site.ts             address of the site (SITE_URL), and the only reader of INDEXATION
-lib/lien.ts             the only check of a link typed in Strapi, and the Webtools alias of a content
+lib/lien.ts             the only check of a link typed in Strapi, the Webtools alias of a content, and the paths the site accepts
 lib/video.ts            recognises a YouTube or Vimeo video, and builds the addresses of its player and page
 lib/gardes.ts           shared type guards
 tests/                  Jest tests (*.test.ts, *.test.tsx)

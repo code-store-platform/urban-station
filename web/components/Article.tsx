@@ -18,7 +18,7 @@ const DATE_LONGUE = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZo
 const Jour = ({ date }: { date: string }) => <time dateTime={date}>{DATE_LONGUE.format(new Date(date))}</time>;
 
 export function Article({ article }: { article: ContenuDArticle }) {
-  const { titre, sousTitre, datePublication, dateMiseAJour, rubriques, mediaPrincipal, geo, blocs } = article;
+  const { titre, sousTitre, datePublication, dateMiseAJour, rubriques, mediaPrincipal, geo, blocs, articlesLies } = article;
   const parties = [...(geo.pointsCles.length > 0 ? [A_RETENIR] : []), ...(geo.faq.length > 0 ? [QUESTIONS] : [])];
   const sommaire = lireLeSommaire(blocs, parties);
   const minutes = tempsDeLecture(blocs);
@@ -80,7 +80,7 @@ export function Article({ article }: { article: ContenuDArticle }) {
             </div>
           </div>
         </div>
-        <FinDArticle geo={geo} />
+        <FinDArticle geo={geo} articlesLies={articlesLies} />
       </article>
       <BandeDeContact
         titre="On en parle ?"

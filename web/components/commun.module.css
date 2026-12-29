@@ -103,6 +103,24 @@
   letter-spacing: -0.02em;
 }
 
+/* Un rang de la fin d'un article, à poser avec grilleDArticle : titre à gauche, contenu à droite */
+:where(.rang) {
+  --espace: clamp(32px, 3.6vw, 68px);
+  border-top: 1px solid color-mix(in srgb, var(--bleu) 18%, transparent);
+  padding-block: var(--espace);
+}
+
+:where(.rang:last-child) {
+  padding-bottom: 0;
+}
+
+/* Après petitTitre : le titre d'un rang garde sa taille */
+:where(.rang > h2) {
+  font-size: clamp(25px, 2.5vw, 46px);
+  line-height: 1.12;
+  scroll-margin-top: 24px;
+}
+
 :where(.legende) {
   font: 400 14px/1.45 var(--texte);
   margin-top: 12px;
@@ -121,6 +139,15 @@
 @media (hover: hover) {
   .fond-sombre :global(.bouton):hover {
     background: white;
+  }
+}
+
+/* Le titre passe au-dessus du contenu */
+@media (max-width: 960px) {
+  :where(.rang) {
+    --espace: 32px;
+    gap: 18px;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

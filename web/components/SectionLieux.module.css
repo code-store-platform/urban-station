@@ -34,14 +34,7 @@
 }
 
 .fleche {
-  transition: transform 0.25s ease-out;
   width: clamp(40px, 4.93vw, 88px);
-}
-
-@media (hover: hover) {
-  .lieux a:hover .fleche {
-    transform: translateX(10%);
-  }
 }
 
 @media (max-width: 760px) {
@@ -70,11 +63,5 @@
   .lieux p {
     font-size: 15px;
     line-height: 22px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fleche {
-    transition: none;
   }
 }

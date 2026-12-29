@@ -246,3 +246,112 @@ describe('le résumé, les points clés, les questions et les sources', () => {
     expect(rendre({ ...ARTICLE, datePublication, geo: { ...GEO, dateMiseAJour } })).not.toContain('Mis à jour le');
   });
 });
+
+describe('les articles liés', () => {
+  const lie = (nom: string, reste = {}) => ({
+    titre: `${nom} : que choisir ?`,
+    sousTitre: `Le chapô de ${nom}.`,
+    mediaPrincipal: IMAGE,
+    rubriques: [{ nom: 'Bureaux' }, { nom: 'Événements' }],
+    url_alias: [{ url_path: `/blog/${nom}` }],
+    ...reste,
+  });
+  const LU = { url: `${STRAPI}/uploads/a.webp`, alt: 'Une salle', largeur: 1920, hauteur: 1280 };
+  const lire = (articlesLies: unknown) => lireUnArticle({ ...MINIMUM, articlesLies }, STRAPI)?.articlesLies;
+  const avec = (...articlesLies: unknown[]) => rendre({ ...ARTICLE, articlesLies });
+  /** Le rang, de son titre à la fin de l'article. */
+  const rang = (html: string) => html.slice(html.indexOf('>À lire aussi</h2>') + 1, html.indexOf('</article>'));
+
+  it('sont lus champ par champ, dans l’ordre de Strapi', () => {
+    expect(lire([lie('b'), lie('a')])).toEqual([
+      { titre: 'b : que choisir ?', sousTitre: 'Le chapô de b.', chemin: '/blog/b', rubriques: ['Bureaux', 'Événements'], mediaPrincipal: LU },
+      { titre: 'a : que choisir ?', sousTitre: 'Le chapô de a.', chemin: '/blog/a', rubriques: ['Bureaux', 'Événements'], mediaPrincipal: LU },
+    ]);
+  });
+
+  it.each([
+    ['absente', undefined],
+    ['nulle', null],
+    ['vide', []],
+    ['mal formée', 'texte'],
+  ])('sont une liste vide quand la relation est %s', (_cas, valeur) => {
+    expect(lire(valeur)).toEqual([]);
+  });
+
+  it.each([
+    ['sans alias', { url_alias: [] }],
+    ['dont l’alias manque', { url_alias: undefined }],
+    ['dont l’alias est vide', { url_alias: [{ url_path: null }] }],
+    ['sans titre', { titre: ' ' }],
+    ['au chemin dangereux', { url_alias: [{ url_path: 'javascript:alert(1)' }] }],
+    ['au chemin d’un autre site', { url_alias: [{ url_path: 'https://ailleurs.test/a' }] }],
+    ['au chemin à deux barres', { url_alias: [{ url_path: '//ailleurs.test/a' }] }],
+    ['au chemin avec des paramètres', { url_alias: [{ url_path: '/blog/a?status=draft' }] }],
+    ['au chemin trop long', { url_alias: [{ url_path: `/${'a'.repeat(500)}` }] }],
+  ])('perdent une entrée %s, et gardent les autres', (_cas, reste) => {
+    expect(lire([lie('avant'), lie('x', reste), null, 3, lie('apres')])?.map(({ chemin }) => chemin)).toEqual(['/blog/avant', '/blog/apres']);
+  });
+
+  it.each([
+    ['d’un autre site', 'https://ailleurs.test/uploads/a.webp'],
+    ['hors de la médiathèque', '/prive/a.webp'],
+  ])('gardent une entrée sans sa photo %s', (_cas, url) => {
+    const photo = { url, alternativeText: null, width: 1500, height: 1000, mime: 'image/webp' };
+    expect(lire([lie('a', { mediaPrincipal: photo })])?.[0]?.mediaPrincipal).toBeNull();
+  });
+
+  it('gardent une entrée sans photo, sans rubrique ni chapô', () => {
+    expect(lire([lie('a', { mediaPrincipal: null, rubriques: null, sousTitre: null })])).toEqual([
+      { titre: 'a : que choisir ?', sousTitre: null, chemin: '/blog/a', rubriques: [], mediaPrincipal: null },
+    ]);
+  });
+
+  it('un seul : une grande photo décorative, le chapô, et un seul lien, sur le titre', () => {
+    const html = rang(avec(lie('a')));
+    expect(html).toContain('<h3><a href="/blog/a">a\u00a0: que choisir\u00a0?</a></h3>');
+    expect(html.match(/<a /g)).toHaveLength(1);
+    expect(html).toContain('Le chapô de a.');
+    expect(html).toContain('>Bureaux, Événements</p>');
+    expect(html.match(/<img [^>]*alt=""/g)).toHaveLength(1);
+    expect(valeurs(html, / sizes="([^"]*)"/g)).toEqual(['(max-width: 760px) 86vw, (max-width: 960px) 44vw, (max-width: 1742px) 28vw, 434px']);
+  });
+
+  it('plusieurs : une liste dans l’ordre, avec une petite photo, sans chapô', () => {
+    const html = rang(avec(lie('b'), lie('a'), lie('c')));
+    expect(html.match(/<ul[ >]/g)).toHaveLength(1);
+    expect(html.match(/<li[ >]/g)).toHaveLength(3);
+    expect(valeurs(html, /<h3><a href="([^"]*)"/g)).toEqual(['/blog/b', '/blog/a', '/blog/c']);
+    expect(html).not.toContain('Le chapô');
+    expect(html.match(/<img [^>]*alt=""/g)).toHaveLength(3);
+    expect(new Set(valeurs(html, / sizes="([^"]*)"/g))).toEqual(new Set(['(max-width: 760px) 156px, (max-width: 960px) 27vw, (max-width: 1742px) 17vw, 262px']));
+  });
+
+  it('sans photo, rubrique ni chapô, ne laissent aucun élément vide', () => {
+    const nu = { mediaPrincipal: null, rubriques: [], sousTitre: null };
+    for (const page of [avec(lie('a', nu)), avec(lie('a', nu), lie('b', nu))]) {
+      const html = rang(page);
+      expect(html).toMatch(/<li[^>]*><div[^>]*><h3>/);
+      expect(html).not.toMatch(/<img|<p[ >]|<(div|p|h3|span)[^>]*><\/\1>/);
+    }
+  });
+
+  it('n’ajoutent rien à la page quand il n’y en a pas, ou aucun d’affichable', () => {
+    for (const liste of [[], [lie('a', { url_alias: [] })]]) expect(avec(...liste)).toBe(rendre(ARTICLE));
+    expect(rendre(ARTICLE)).not.toContain('À lire aussi');
+  });
+
+  it('s’affichent sans points clés, ni questions, ni sources, avant la bande de contact', () => {
+    const html = avec(lie('a'));
+    const reperes = ['class="corps"', 'class="fin"', '<h2 class="grandTitre">À lire aussi</h2>', '</article>', 'On en parle'];
+    const rangs = reperes.map((repere) => html.indexOf(repere));
+    expect(rangs).not.toContain(-1);
+    expect(rangs).toEqual([...rangs].sort((a, b) => a - b));
+  });
+
+  it('suivent les sources, avec le même niveau de titre, et n’entrent pas dans le sommaire', () => {
+    const geo = { pointsCles: [{ texte: 'Un point.' }], sources: [{ titre: 'Une étude', url: null }] };
+    const html = rendre({ ...ARTICLE, geo, articlesLies: [lie('a')] });
+    expect(valeurs(html.slice(html.indexOf('class="fin"')), /<h2[^>]*>([^<]*)/g).slice(0, 3)).toEqual(['À retenir', 'Sources', 'À lire aussi']);
+    expect(cibles(html)).toEqual(cibles(rendre({ ...ARTICLE, geo })));
+  });
+});

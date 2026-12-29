@@ -1,7 +1,7 @@
 /** Un article tel que le site l'affiche, lu champ par champ dans la réponse de Strapi. */
 import { type Bloc, CHAMPS_IMAGE, champs, type Image, lireLeReferencement, lireUnBloc, lireUneImage, PARAMETRES_COMMUNS, type Referencement } from './contenu';
 import { estUnObjet, lireChaque, lireLesNoms, lireUnTexte } from './gardes';
-import { type LienSaisi, lireUnLienExterne } from './lien';
+import { type LienSaisi, lireLeCheminDUnePage, lireUnLienExterne } from './lien';
 
 export type Source = { titre: string; lien: LienSaisi | null; domaine: string | null };
 
@@ -12,6 +12,8 @@ export type Geo = {
   faq: { question: string; reponse: string }[];
   sources: Source[];
 };
+
+export type ArticleLie = Pick<Article, 'titre' | 'sousTitre' | 'rubriques' | 'mediaPrincipal'> & { chemin: string };
 
 export type Article = Referencement & {
   type: 'article';
@@ -24,6 +26,7 @@ export type Article = Referencement & {
   mediaPrincipal: Image | null;
   geo: Geo;
   blocs: Bloc[];
+  articlesLies: ArticleLie[];
 };
 
 /** Champs demandés à Strapi : seulement ceux que lit lireUnArticle. */
@@ -35,6 +38,10 @@ export const PARAMETRES_ARTICLE: [string, string][] = [
   ...champs('populate[geo][populate][pointsCles][fields]', ['texte']),
   ...champs('populate[geo][populate][faq][fields]', ['question', 'reponse']),
   ...champs('populate[geo][populate][sources][fields]', ['titre', 'url']),
+  ...champs('populate[articlesLies][fields]', ['titre', 'sousTitre']),
+  ...champs('populate[articlesLies][populate][mediaPrincipal][fields]', CHAMPS_IMAGE),
+  ...champs('populate[articlesLies][populate][rubriques][fields]', ['nom']),
+  ...champs('populate[articlesLies][populate][url_alias][fields]', ['url_path']),
   ...PARAMETRES_COMMUNS,
 ];
 
@@ -70,6 +77,20 @@ const lireLeGeo = (geo: Record<string, unknown>): Geo => ({
   sources: sansDoublons(lireChaque(geo.sources, lireUneSource), ({ titre }) => titre),
 });
 
+/** Null sans titre ou sans adresse : un article lié illisible disparaît, la page reste. */
+function lireUnArticleLie(brut: Record<string, unknown>, adresseDeStrapi: string): ArticleLie | null {
+  const titre = lireUnTexte(brut.titre);
+  const chemin = lireLeCheminDUnePage(brut.url_alias);
+  if (titre === null || chemin === null) return null;
+  return {
+    titre,
+    sousTitre: lireUnTexte(brut.sousTitre),
+    chemin,
+    rubriques: lireLesNoms(brut.rubriques),
+    mediaPrincipal: lireUneImage(brut.mediaPrincipal, adresseDeStrapi),
+  };
+}
+
 /** Null si la réponse n'est pas un article : le titre est le seul champ indispensable. */
 export function lireUnArticle(brut: unknown, adresseDeStrapi: string): Article | null {
   if (!estUnObjet(brut)) return null;
@@ -90,5 +111,6 @@ export function lireUnArticle(brut: unknown, adresseDeStrapi: string): Article |
     ...lireLeReferencement(brut.seo, adresseDeStrapi),
     geo: lireLeGeo(geo),
     blocs: lireChaque(brut.contenu, (bloc, rang) => lireUnBloc(bloc, rang, adresseDeStrapi)),
+    articlesLies: lireChaque(brut.articlesLies, (article) => lireUnArticleLie(article, adresseDeStrapi)),
   };
 }
