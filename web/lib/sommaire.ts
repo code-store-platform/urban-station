@@ -14,6 +14,10 @@ const LONGUEUR_D_ANCRE = 80;
 // Identifiant de <main> dans app/layout.tsx
 const ANCRES_RESERVEES = ['contenu'];
 
+/** Les parties qui suivent le texte d'un article, et que son sommaire annonce. */
+export const A_RETENIR: Entree = { ancre: 'a-retenir', titre: 'À retenir' };
+export const QUESTIONS: Entree = { ancre: 'questions-frequentes', titre: 'Questions fréquentes' };
+
 /** Le h1 de la page est le titre du contenu : un intertitre commence au niveau 2. */
 export const lireLeNiveau = ({ level }: Record<string, unknown>) =>
   typeof level === 'number' ? Math.min(Math.max(Math.trunc(level), 2), 6) : 2;
@@ -57,10 +61,13 @@ function couper(ancre: string, longueur: number) {
   return ancre.slice(0, trait > 0 ? trait : longueur);
 }
 
-/** Les h2 des blocs de texte, dans l'ordre. Un titre vide, ou fait de caractères invisibles, n'y est pas. */
-export function lireLeSommaire(blocs: Bloc[]): Sommaire {
+/**
+ * Les h2 des blocs de texte, dans l'ordre, puis les parties qui suivent le texte : leur ancre est fixe, un h2 ne la prend pas.
+ * Un titre vide, ou fait de caractères invisibles, n'y est pas.
+ */
+export function lireLeSommaire(blocs: Bloc[], parties: Entree[] = []): Sommaire {
   const sommaire = new Map<unknown, Entree>();
-  const prises = new Set(ANCRES_RESERVEES);
+  const prises = new Set([...ANCRES_RESERVEES, ...parties.map(({ ancre }) => ancre)]);
   for (const noeud of lireLesTextes(blocs)) {
     if (noeud.type !== 'heading' || lireLeNiveau(noeud) !== 2) continue;
     const titre = lireLeTexte(noeud).trim();
@@ -74,6 +81,7 @@ export function lireLeSommaire(blocs: Bloc[]): Sommaire {
     prises.add(ancre);
     sommaire.set(noeud, { ancre, titre });
   }
+  for (const partie of parties) sommaire.set(partie, partie);
   return sommaire;
 }
 

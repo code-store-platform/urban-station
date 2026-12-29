@@ -129,3 +129,120 @@ describe('la bande de contact', () => {
     expect(html.match(/On en parle/g)).toHaveLength(1);
   });
 });
+
+describe('le résumé, les points clés, les questions et les sources', () => {
+  const GEO = {
+    resume: 'Trois lieux : lequel choisir ?',
+    pointsCles: [{ texte: 'Bastille est le plus grand.' }, { texte: 'Daumesnil est le plus calme.' }],
+    faq: [
+      { question: 'Où se réunir ?', reponse: 'À Bastille.' },
+      { question: 'Pour quel prix ?', reponse: 'Sur devis.' },
+    ],
+    sources: [
+      { titre: 'Une étude', url: 'https://www.etude.test/rapport?page=2' },
+      { titre: 'Une page piégée', url: 'javascript:alert(1)' },
+      { titre: 'Une page sans adresse', url: null },
+      { titre: 'Un courriel', url: 'mailto:contact@etude.test' },
+      { titre: 'Une page du site', url: '/ailleurs' },
+      { titre: ' ', url: 'https://sans-titre.test' },
+    ],
+    dateMiseAJour: '2026-11-03',
+  };
+  const TITRES = ['En bref', 'À retenir', 'Questions fréquentes', 'Sources'];
+  const avec = (geo: unknown) => rendre({ ...ARTICLE, geo });
+  const titres = (html: string) => valeurs(html, /<h2[^>]*>([^<]*)<\/h2>/g).filter((nom) => nom !== undefined && TITRES.includes(nom));
+  const sansBalises = (html: string) => html.replace(/<[^>]*>/g, ' ');
+  const html = avec(GEO);
+
+  it('encadrent le texte, dans l’article', () => {
+    const reperes = ['>En bref</h2>', '<summary>', 'class="article-corps"', '>À retenir</h2>', '>Questions fréquentes</h2>', '>Sources</h2>', '</article>'];
+    const rangs = reperes.map((repere) => html.indexOf(repere));
+    expect(rangs).not.toContain(-1);
+    expect(rangs).toEqual([...rangs].sort((a, b) => a - b));
+  });
+
+  it('s’affichent en entier, questions en h3', () => {
+    expect(html).toContain('<p>Trois lieux\u00a0: lequel choisir\u00a0?</p>');
+    expect(html).toContain('<li>Bastille est le plus grand.</li><li>Daumesnil est le plus calme.</li>');
+    expect(html).toContain('<h3>Où se réunir\u00a0?</h3><p>À Bastille.</p>');
+    expect(html).toContain('<h3>Pour quel prix\u00a0?</h3><p>Sur devis.</p>');
+    // Le seul élément replié reste le sommaire
+    expect(html.match(/<details/g)).toHaveLength(1);
+  });
+
+  it('ne montrent jamais le mot « GEO »', () => {
+    expect(sansBalises(html)).not.toMatch(/\bgeo\b/i);
+  });
+
+  it('citent une source par un lien simple et son seul domaine', () => {
+    expect(html).toMatch(/<a href="https:\/\/www\.etude\.test\/rapport\?page=2"[^>]*>Une étude<\/a>/);
+    expect(sansBalises(html)).toMatch(/Une étude\s+etude\.test\s/);
+    for (const absent of ['nofollow', 'target=']) expect(html).not.toContain(absent);
+  });
+
+  it('citent sans lien une source dont l’adresse est refusée, absente ou n’est pas celle d’un autre site, et écartent une source sans titre', () => {
+    expect(html).toContain('<li>Une page piégée</li><li>Une page sans adresse</li><li>Un courriel</li><li>Une page du site</li>');
+    for (const absent of ['javascript:', 'mailto:', '/ailleurs', 'sans-titre.test']) expect(html).not.toContain(absent);
+  });
+
+  it('n’affichent qu’une fois une saisie répétée', () => {
+    const point = { texte: 'Bastille est le plus grand.' };
+    const question = { question: 'Où se réunir ?', reponse: 'À Bastille.' };
+    const source = { titre: 'Une étude', url: 'https://www.etude.test/rapport' };
+    const double = avec({ pointsCles: [point, point], faq: [question, question], sources: [source, source] });
+    for (const repere of [point.texte, '<h3>Où', 'href="https://www.etude.test/rapport"']) expect(double.split(repere)).toHaveLength(2);
+  });
+
+  it('ajoutent deux entrées au sommaire, après celles du texte', () => {
+    const attendues = [...cibles(rendre(ARTICLE)).slice(0, 5), 'a-retenir', 'questions-frequentes'];
+    expect(cibles(html)).toEqual([...attendues, ...attendues]);
+    expect(html).toContain('<h2 id="a-retenir">À retenir</h2>');
+    expect(html).toContain('<h2 id="questions-frequentes">Questions fréquentes</h2>');
+  });
+
+  it('gardent leur ancre quand le texte a un titre identique', () => {
+    const page = rendre({ ...ARTICLE, contenu: [blocDeTexte(titre(2, 'À retenir'), titre(2, 'Questions fréquentes'))], geo: GEO });
+    expect(identifiants(page)).toEqual(['a-retenir-2', 'questions-frequentes-2', 'a-retenir', 'questions-frequentes']);
+    expect(cibles(page)).toEqual([...identifiants(page), ...identifiants(page)]);
+  });
+
+  it.each([
+    ['resume', ' ', 'En bref'],
+    ['pointsCles', [], 'À retenir'],
+    ['pointsCles', [{ texte: '' }, null], 'À retenir'],
+    ['faq', [], 'Questions fréquentes'],
+    ['faq', [{ question: 'Sans réponse ?', reponse: null }, { question: '', reponse: 'Sans question.' }], 'Questions fréquentes'],
+    ['sources', [], 'Sources'],
+    ['sources', [{ titre: null, url: 'https://etude.test' }], 'Sources'],
+  ])('une partie vide disparaît avec son titre et son entrée : %s = %j', (champ, valeur, absent) => {
+    const page = avec({ ...GEO, [champ]: valeur });
+    expect(titres(page)).toEqual(TITRES.filter((nom) => nom !== absent));
+    expect(sansBalises(page)).not.toContain(absent);
+  });
+
+  it.each([
+    ['absent', undefined],
+    ['nul', null],
+    ['mal formé', 'texte'],
+    ['vide', { resume: null, pointsCles: [], faq: [], sources: [], dateMiseAJour: null }],
+  ])('n’ajoutent rien à la page quand le composant est %s', (_cas, geo) => {
+    const page = avec(geo);
+    expect(page).toBe(rendre(ARTICLE));
+    expect(titres(page)).toEqual([]);
+    expect(page).not.toContain('geo-');
+  });
+
+  it('datent la mise à jour, entre la publication et le temps de lecture', () => {
+    expect(sansBalises(html).replace(/\s+/g, ' ')).toContain('Publié le 3 juin 2025 Mis à jour le 3 novembre 2026 1 min de lecture');
+    expect(html).toContain('<time dateTime="2026-11-03">3 novembre 2026</time>');
+  });
+
+  it.each([
+    ['égale à la publication', '2025-06-03', '2025-06-03'],
+    ['antérieure à la publication', '2025-06-03', '2025-06-02'],
+    ['invalide', '2025-06-03', 'hier'],
+    ['sans date de publication', null, '2026-11-03'],
+  ])('ne datent pas une mise à jour %s', (_cas, datePublication, dateMiseAJour) => {
+    expect(rendre({ ...ARTICLE, datePublication, geo: { ...GEO, dateMiseAJour } })).not.toContain('Mis à jour le');
+  });
+});
