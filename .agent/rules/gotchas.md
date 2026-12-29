@@ -61,9 +61,17 @@ than an hour. Paths are relative to `cms/` unless they say otherwise.
 ## Reading Strapi from the site
 
 - **The read-only token cannot call `/api/webtools/router`** (2026-12-23): 403, because its action is not a `find`.
-  The site looks the URL up in `/api/webtools/url-alias`, then reads the content by the same alias.
+  Without the cache, the site looks the URL up in `/api/webtools/url-alias`, then reads the content by the same alias.
 - **The same read-only token returns drafts if `status=draft` is passed** (2026-12-23). "Read-only" does not mean
   "published only", so nothing from the browser query is ever forwarded to Strapi.
+- **A cleared data cache comes back after a restart on the same disk** (2026-12-29). `revalidateTag` is remembered in
+  memory only, while the reads are files in `web/.next/cache/fetch-cache`: a `next start` run again serves what was
+  cleared and not read since. Render wipes the disk on each restart, so this bites locally. Delete that folder
+  between two trials. For the same reason, a second instance or a persistent disk needs a shared cache handler first.
+- **A read older than one hour is still served once** (2026-12-29): Next.js refreshes it in the background, and the next
+  visit gets the new one. To age an entry in a trial, change `lastModified` inside its file: its mtime is not read.
+- **The background refresh of a stale read has no timeout** (2026-12-29): Next.js drops our `AbortSignal` there. Only
+  a read the visitor waits for keeps the 5 second limit.
 - **An alias can exist without a public page** (2026-12-23): the content behind it may be a draft. The second read
   then comes back empty, and the site answers 404.
 - **The site runs on port 3100 locally** (2026-12-23): `npm run dev -- --port 3100`. Port 3000, the default of

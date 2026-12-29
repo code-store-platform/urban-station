@@ -1,6 +1,6 @@
 # Urban Station : site public
 
-Next.js 16, React 19, TypeScript. Le site lit ses contenus dans Strapi (`../cms`). L'en-tête, le pied de page et deux sortes de page existent : l'article et le lieu. Toute autre adresse répond 404, accueil compris, sauf `/sante`, réservée à l'hébergeur, `/robots.txt` et `/sitemap.xml`.
+Next.js 16, React 19, TypeScript. Le site lit ses contenus dans Strapi (`../cms`). L'en-tête, le pied de page et deux sortes de page existent : l'article et le lieu. Toute autre adresse répond 404, accueil compris, sauf `/sante`, réservée à l'hébergeur, `/cache`, réservée au webhook de Strapi, `/robots.txt` et `/sitemap.xml`.
 
 ## Démarrer
 
@@ -22,6 +22,7 @@ Le site répond sur <http://localhost:3100>, à l'adresse d'un article ou d'un l
 | `STRAPI_JETON` | Jeton d'API **en lecture seule** (Paramètres > Jetons API), propre à chaque environnement |
 | `SITE_URL` | Adresse publique du site, sans chemin. Sans elle, les pages s'affichent sans titre ni balises pour les moteurs, et le plan du site répond 500 ; l'erreur est dans le journal |
 | `INDEXATION` | `oui`, exactement, ouvre le site aux moteurs de recherche. Absente ou autre valeur : fermé |
+| `CACHE_SECRET` | Allume le cache des lectures de Strapi, et protège l'adresse qui le vide. Absente ou vide : rien n'est gardé. Voir « Cache » |
 
 Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe public de Next.js, qui l'enverrait au navigateur. La compilation n'en a pas besoin.
 
@@ -36,10 +37,12 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 | `components/commun.module.css` | Les styles que plusieurs composants partagent |
 | `app/[[...chemin]]/page.tsx` | Toutes les adresses : cherche la page, l'affiche ou répond 404 |
 | `app/sante/route.ts` | Répond 204 à la vérification de Render, sans appeler Strapi |
+| `app/cache/route.ts` | Vide le cache, à la demande du webhook de Strapi |
 | `app/robots.ts`, `app/sitemap.ts` | `/robots.txt` et `/sitemap.xml`, calculés à chaque demande |
 | `app/not-found.tsx`, `app/error.tsx` | Page introuvable, page en erreur |
 | `proxy.ts` | Répond 404 à une adresse mal encodée, avant Next.js |
 | `lib/strapi.ts` | Le seul fichier qui appelle Strapi |
+| `lib/cache.ts` | Ce que `lib/strapi.ts` et `/cache` partagent : l'étiquette du cache et son secret |
 | `lib/article.ts` | Champs demandés pour un article, et leur lecture un par un |
 | `lib/lieu.ts` | La même chose pour un lieu et ses sections |
 | `lib/contenu.ts` | Ce que les types de page partagent : images, blocs, référencement |
@@ -61,7 +64,7 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 
 ## Comment une page est lue
 
-1. L'adresse est cherchée dans les alias de Webtools, qui donnent le type du contenu.
+1. L'adresse est cherchée dans les alias de Webtools, qui donnent le type du contenu. Avec le cache, elle est cherchée dans la liste des pages publiées, avec leur alias : voir « Cache ».
 2. Le contenu de ce type est lu à la même adresse, s'il est publié.
 
 À savoir :
@@ -77,10 +80,38 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 - Un appel à l'action sans lien valable garde sa carte, sans bouton ; sans titre ni texte, seul le bouton reste.
 - La partie en cours est mise en valeur en CSS seulement. Un navigateur qui ne connaît pas `:target-current` affiche le sommaire sans elle.
 - `npm run build` affiche un avertissement, « 'target-current' is not recognized as a valid pseudo-class » : l'analyseur CSS de Next.js 16.5 ne connaît pas encore cette pseudo-classe. La règle est livrée telle quelle, il n'y a rien à corriger.
-- Rien n'est gardé en cache : une publication est visible aussitôt.
+- Les lectures sont gardées en cache là où `CACHE_SECRET` est présent, et le webhook de Strapi le vide : voir « Cache ». Ailleurs, une publication est visible aussitôt.
 - Les paramètres de l'adresse (`?...`) ne sont jamais transmis à Strapi, qui montrerait les brouillons avec `status=draft`.
 - Le texte riche est rendu à partir de sa structure, jamais comme du HTML.
 - Avec un Strapi local, les images ne s'affichent qu'avec `npm run dev` : Next.js refuse les adresses locales, et `next.config.ts` ne l'autorise qu'en développement.
+
+## Cache
+
+Avec `CACHE_SECRET`, le site garde les réponses de Strapi, plan du site compris. Les pages sont toujours composées à chaque visite. À chaque changement, un webhook de Strapi appelle `POST /cache`, qui vide tout : la visite suivante relit Strapi. Sans `CACHE_SECRET`, rien n'est gardé et `POST /cache` répond 404 : c'est le réglage d'un poste local, qui n'a pas de webhook.
+
+Avec le cache, le site ne demande pas à Strapi ce qu'il y a à une adresse : il la cherche dans la liste des pages publiées, la même que celle du plan du site, gardée elle aussi. Une adresse absente de la liste répond 404, sans autre appel à Strapi et sans rien laisser sur le disque : un balayage d'adresses ne charge ni Strapi, ni le disque. Une adresse de la liste mène à la lecture de son contenu.
+
+À savoir :
+
+- Si le webhook manque ou échoue, une réponse a une durée de vie d'une heure. La première visite après cette heure reçoit encore l'ancienne page et déclenche la relecture ; la suivante est à jour. Une nouvelle page répond 404 pendant ce temps : elle n'est pas encore dans la liste.
+- Une erreur HTTP de Strapi ou un délai dépassé n'est jamais gardé. S'il ne répond plus, une page en cache reste servie, même après une heure ; une page publiée qui n'y est pas répond 500, une adresse absente de la liste 404. Si le cache vient d'être vidé, tout répond 500.
+- Pour la même raison, un jeton expiré ne se voit pas tout de suite : les pages déjà en cache restent servies, seules les autres pages publiées répondent 500.
+- Une réponse 200 au contenu inattendu est gardée comme les autres : la page répond 500 jusqu'au prochain vidage, et toutes les pages si c'est la liste.
+- Dans de rares cas, une lecture commencée juste avant une publication est gardée après le vidage : le changement attend alors jusqu'à une heure, ou un nouvel enregistrement.
+- La relecture en arrière-plan d'une réponse de plus d'une heure n'a pas notre délai de 5 secondes : Next.js ne lui passe pas le signal.
+- Le cache est sur le disque du service, que Render efface à chaque déploiement et à chaque redémarrage : il repart vide.
+
+Pour l'allumer en ligne, dans cet ordre :
+
+1. Choisir un secret long et aléatoire (`openssl rand -hex 32`), propre à cet environnement.
+2. Dans l'administration de Strapi, Paramètres > Webhooks (Settings > Webhooks), créer un webhook :
+   - URL : `<adresse du site>/cache` ;
+   - en-tête : `Authorization`, valeur `Bearer <secret>` ;
+   - événements : création, modification, suppression, publication et dépublication des entrées ; création, modification et suppression des médias.
+3. Dans Render, service `urban-station-site` > **Environment** : ajouter `CACHE_SECRET` avec le même secret, puis enregistrer et redéployer. Render ne le demande pas de lui-même, comme pour `STRAPI_JETON`.
+4. Publier une modification et recharger sa page : elle est visible aussitôt. Sinon, le bouton « Déclencheur de test » du webhook montre la réponse du site : 401 si les deux secrets diffèrent, 404 si `CACHE_SECRET` manque au site.
+
+Le webhook est un réglage de la base de Strapi, pas du code : aucun diff ne le montre. Le secret y est écrit en clair : il est dans les sauvegardes, et lisible par qui peut gérer les webhooks. Il est à refaire sur une base neuve, et à corriger si l'adresse du site ou le secret change.
 
 ## Référencement
 

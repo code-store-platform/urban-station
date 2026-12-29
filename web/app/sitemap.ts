@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { lireLAdresseDuSite } from '@/lib/site';
 import { lireLesPagesPubliees } from '@/lib/strapi';
 
-// Lu à chaque demande : la compilation n'a pas Strapi, et une publication compte aussitôt
+// Calculé à chaque demande : la compilation n'a pas Strapi, et le cache des lectures suffit
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
