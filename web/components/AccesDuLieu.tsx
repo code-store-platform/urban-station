@@ -3,15 +3,17 @@ import type { Lieu, Ligne, Transport } from '@/lib/lieu';
 import { adresseComplete } from './adresse';
 import { NOUVEL_ONGLET } from './liens';
 import { Photo } from './Photo';
+import commun from './commun.module.css';
+import styles from './AccesDuLieu.module.css';
 
 const TRANSPORTS: Record<Transport, string> = { metro: 'Métro', rer: 'RER', tramway: 'Tramway', bus: 'Bus' };
 
 /** L'icône officielle de la ligne, ou à défaut son numéro cerclé de sa couleur. */
 function PastilleDeLigne({ ligne: { nom, numero, couleur, icone } }: { ligne: Ligne }) {
   const alt = `Ligne ${numero ?? nom}`;
-  if (icone) return <Photo className="lieu-ligne" image={{ ...icone, alt }} />;
+  if (icone) return <Photo className={styles.ligne} image={{ ...icone, alt }} />;
   return (
-    <span className="lieu-ligne" role="img" aria-label={alt} style={{ borderColor: couleur ?? undefined }}>
+    <span className={styles.ligne} role="img" aria-label={alt} style={{ borderColor: couleur ?? undefined }}>
       {numero ?? nom}
     </span>
   );
@@ -37,8 +39,8 @@ export function AccesDuLieu({ lieu }: { lieu: Lieu }) {
     { titre: 'Parking', valeurs: parkings.map(({ nom, adresse: rue }) => (rue ? `${nom}, ${rue}` : nom)) },
   ].filter(({ valeurs }) => valeurs.length > 0);
   return (
-    <section className="lieu-acces">
-      <div>
+    <section className={styles.acces}>
+      <div className={commun.colonne}>
         <h2>
           Comment
           <br />
@@ -56,7 +58,7 @@ export function AccesDuLieu({ lieu }: { lieu: Lieu }) {
           {/* Les listes ne changent pas, et un titre ou un nom peut revenir : le rang sert de clé */}
           {rangees.map(({ titre, valeurs }, rang) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: voir ci-dessus
-            <div className="lieu-rangee" key={rang}>
+            <div className={styles.rangee} key={rang}>
               <dt>{titre}</dt>
               {valeurs.map((valeur, position) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: voir ci-dessus

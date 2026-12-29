@@ -29,7 +29,11 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 
 | Fichier | Contenu |
 |---|---|
-| `app/layout.tsx`, `app/globals.css` | Structure commune, polices, couleurs, styles |
+| `app/layout.tsx` | Structure commune, polices |
+| `app/globals.css` | Couleurs, tailles, remise à zéro, bouton : ce qui vaut pour tout le site |
+| `app/texte-riche.css` | Le texte riche saisi dans Strapi, que l'article et le lieu ajustent |
+| `components/*.module.css`, `app/message.module.css` | Les styles de chaque composant, à côté de lui |
+| `components/commun.module.css` | Les styles que plusieurs composants partagent |
 | `app/[[...chemin]]/page.tsx` | Toutes les adresses : cherche la page, l'affiche ou répond 404 |
 | `app/sante/route.ts` | Répond 204 à la vérification de Render, sans appeler Strapi |
 | `app/robots.ts`, `app/sitemap.ts` | `/robots.txt` et `/sitemap.xml`, calculés à chaque demande |

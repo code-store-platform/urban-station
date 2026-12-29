@@ -181,7 +181,7 @@ describe('la lecture', () => {
 describe('le rendu', () => {
   it('place les services et les accès avant les sections qui concluent la page', () => {
     const html = rendre(LIEU);
-    const reperes = ['<h1>Daumesnil', 'Des bureaux', 'La journée', 'Bien.', 'Les services', 'venir ?', 'Philidor', 'On visite'];
+    const reperes = ['<h1 class="titreEtSymbole">Daumesnil', 'Des bureaux', 'La journée', 'Bien.', 'Les services', 'venir ?', 'Philidor', 'On visite'];
     const rangs = reperes.map((repere) => html.indexOf(repere));
     expect(rangs).not.toContain(-1);
     expect(rangs).toEqual([...rangs].sort((a, b) => a - b));
@@ -194,7 +194,7 @@ describe('le rendu', () => {
   it("n'affiche aucune partie vide pour un lieu réduit au minimum", () => {
     const html = rendre();
     expect(html).toContain('9 rue Brahms, 75012 Paris');
-    for (const absent of ['lieu-galerie', 'Les services', 'itinéraire', '<dl>', '<dt>', 'bande-contact']) expect(html).not.toContain(absent);
+    for (const absent of ['class="galerie"', 'Les services', 'itinéraire', '<dl>', '<dt>', 'class="bande"']) expect(html).not.toContain(absent);
   });
 
   it("n'affiche rien pour des listes vides, ni pour une sélection dont aucun lieu n'a de page", () => {
@@ -204,9 +204,9 @@ describe('le rendu', () => {
   });
 
   it('invite à une visite dans la bande de contact, seulement si la section est saisie', () => {
-    const bande = /<section class="bande-contact"><h2>On visite\u00a0\?<svg class="symbole".*?<\/svg><\/h2><div><p>Notre équipe vous attend\.<\/p><a class="bouton" href="\/contact-us">Demander une visite<\/a><a class="telephone" href="tel:0187202020">01 87 20 20 20<\/a><\/div><\/section>/;
+    const bande = /<section class="bande"><h2 class="titreEtSymbole">On visite\u00a0\?<svg class="symbole symbole".*?<\/svg><\/h2><div><p>Notre équipe vous attend\.<\/p><a class="bouton" href="\/contact-us">Demander une visite<\/a><a class="telephone telephone" href="tel:0187202020">01 87 20 20 20<\/a><\/div><\/section>/;
     expect(rendre(LIEU)).toMatch(bande);
-    expect(rendre()).not.toContain('bande-contact');
+    expect(rendre()).not.toContain('class="bande"');
   });
 
   it('écrit en simple texte une rubrique sans lien', () => {

@@ -81,7 +81,7 @@ it('affiche la date et le temps de lecture', () => {
 
 it('n’affiche aucune partie vide pour un article réduit à son titre', () => {
   const html = rendre(MINIMUM);
-  for (const absent of ['min de lecture', 'Publié le', '<time', '<img', '<ul', '<p class="article-']) expect(html).not.toContain(absent);
+  for (const absent of ['min de lecture', 'Publié le', '<time', '<img', '<ul', '<p class="sousTitre"', '<p class="date"']) expect(html).not.toContain(absent);
 });
 
 it('demande des images à la largeur où elles s’affichent', () => {
@@ -109,7 +109,7 @@ describe('la bande de contact', () => {
   const bande = html.slice(html.lastIndexOf('<section'));
 
   it('termine l’article, même réduit à son titre', () => {
-    for (const page of [html, rendre(MINIMUM)]) expect(page).toMatch(/<\/article><section class="bande-contact">(?:(?!<section).)*<\/section>$/s);
+    for (const page of [html, rendre(MINIMUM)]) expect(page).toMatch(/<\/article><section class="bande">(?:(?!<section).)*<\/section>$/s);
   });
 
   it('mène à la page de contact et au téléphone', () => {
@@ -119,7 +119,7 @@ describe('la bande de contact', () => {
   });
 
   it('a un titre de niveau 2, sans nouveau h1 ni identifiant en double', () => {
-    expect(bande).toContain('<h2>On en parle\u00a0?');
+    expect(bande).toContain('<h2 class="titreEtSymbole">On en parle\u00a0?');
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
     expect(new Set(identifiants(html)).size).toBe(identifiants(html).length);
     expect(bande).not.toContain(' id="');
@@ -155,7 +155,7 @@ describe('le résumé, les points clés, les questions et les sources', () => {
   const html = avec(GEO);
 
   it('encadrent le texte, dans l’article', () => {
-    const reperes = ['>En bref</h2>', '<summary>', 'class="article-corps"', '>À retenir</h2>', '>Questions fréquentes</h2>', '>Sources</h2>', '</article>'];
+    const reperes = ['>En bref</h2>', '<summary>', 'class="corps"', '>À retenir</h2>', '>Questions fréquentes</h2>', '>Sources</h2>', '</article>'];
     const rangs = reperes.map((repere) => html.indexOf(repere));
     expect(rangs).not.toContain(-1);
     expect(rangs).toEqual([...rangs].sort((a, b) => a - b));
@@ -196,8 +196,8 @@ describe('le résumé, les points clés, les questions et les sources', () => {
   it('ajoutent deux entrées au sommaire, après celles du texte', () => {
     const attendues = [...cibles(rendre(ARTICLE)).slice(0, 5), 'a-retenir', 'questions-frequentes'];
     expect(cibles(html)).toEqual([...attendues, ...attendues]);
-    expect(html).toContain('<h2 id="a-retenir">À retenir</h2>');
-    expect(html).toContain('<h2 id="questions-frequentes">Questions fréquentes</h2>');
+    expect(html).toContain('<h2 id="a-retenir" class="grandTitre">À retenir</h2>');
+    expect(html).toContain('<h2 id="questions-frequentes" class="grandTitre">Questions fréquentes</h2>');
   });
 
   it('gardent leur ancre quand le texte a un titre identique', () => {
@@ -229,7 +229,7 @@ describe('le résumé, les points clés, les questions et les sources', () => {
     const page = avec(geo);
     expect(page).toBe(rendre(ARTICLE));
     expect(titres(page)).toEqual([]);
-    expect(page).not.toContain('geo-');
+    expect(page).not.toMatch(/class="(bref|fin|rang)/);
   });
 
   it('datent la mise à jour, entre la publication et le temps de lecture', () => {

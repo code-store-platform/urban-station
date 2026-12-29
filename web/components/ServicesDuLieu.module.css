@@ -1,0 +1,56 @@
+.services {
+  composes: deuxColonnes services from './commun.module.css';
+  padding-top: 0;
+}
+
+.services h2 {
+  font-size: min(4.79vw, 94px);
+  line-height: 1.04;
+}
+
+.services ul {
+  display: grid;
+  font-size: clamp(14px, 1.28472vw, 21px);
+  gap: 16px 5.9%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  letter-spacing: -0.017em;
+  line-height: 1.35135;
+  width: 48.28358%;
+}
+
+.services li {
+  align-items: center;
+  display: flex;
+  gap: clamp(7px, 0.97222vw, 16px);
+  min-height: 44px;
+}
+
+.services img {
+  flex: none;
+  height: 44px;
+  object-fit: contain;
+  width: 44px;
+}
+
+@media (max-width: 760px) {
+  .services h2 {
+    font-size: min(11.8vw, 68px);
+    line-height: 1.04;
+  }
+
+  .services ul {
+    font-size: clamp(13px, 3.61538vw, 16px);
+    line-height: 1.41844;
+    width: 100%;
+  }
+
+  .services li {
+    gap: 6px;
+    min-height: 36px;
+  }
+
+  .services img {
+    height: 32px;
+    width: 32px;
+  }
+}

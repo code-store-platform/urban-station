@@ -1,10 +1,11 @@
 import type { Lieu } from '@/lib/lieu';
 import { Photo } from './Photo';
+import styles from './ServicesDuLieu.module.css';
 
 export function ServicesDuLieu({ services }: Pick<Lieu, 'services'>) {
   if (services.length === 0) return null;
   return (
-    <section className="lieu-services">
+    <section className={styles.services}>
       <h2>
         Les services
         <br />

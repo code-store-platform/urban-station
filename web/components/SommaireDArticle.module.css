@@ -1,0 +1,70 @@
+.sommaire {
+  margin-bottom: clamp(24px, 2.4vw, 44px);
+  scroll-target-group: auto;
+}
+
+.sommaire p {
+  margin-bottom: 0.8em;
+}
+
+:is(.sommaire, .replie) ol {
+  list-style: none;
+}
+
+:is(.sommaire, .replie) a {
+  display: block;
+  font: 400 clamp(15px, 1.15vw, 21px)/1.4 var(--texte);
+  overflow-wrap: anywhere;
+}
+
+.sommaire a {
+  border-left: 3px solid var(--gris);
+  padding: 0.55em 0 0.55em 1.1em;
+}
+
+/* La colonne, qui défile, couperait un contour extérieur */
+.sommaire :focus-visible {
+  outline-offset: -3px;
+}
+
+/* La partie en cours de lecture ; sans cette fonction du navigateur, le sommaire reste neutre */
+.sommaire :target-current {
+  border-color: var(--jade);
+  font-weight: 600;
+}
+
+.replie {
+  background: var(--gris);
+  border-radius: var(--petit-rayon);
+  display: none;
+  margin-bottom: 28px;
+}
+
+.replie summary {
+  border-radius: var(--petit-rayon);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 16px 20px;
+}
+
+.replie ol {
+  padding: 0 20px 12px;
+}
+
+.replie a {
+  border-top: 1px solid color-mix(in srgb, var(--bleu) 15%, transparent);
+  padding-block: 12px;
+}
+
+@media (hover: hover) {
+  /* :where() laisse sa bordure à la partie en cours */
+  .sommaire a:where(:hover) {
+    border-color: var(--bleu);
+  }
+}
+
+@media (max-width: 960px) {
+  .replie {
+    display: block;
+  }
+}

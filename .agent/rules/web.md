@@ -11,8 +11,8 @@ its content from Strapi. Paths below are relative to `web/` unless they say othe
   the header and footer already point to the addresses of the sitemap (`specs/sources/arbo_data.py` at the repository
   root).
 - **Stack:** Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict), npm. Node 22.
-- **No UI kit, no CSS framework, no data-fetching or validation library.** Styles are in `app/globals.css`, with the
-  tokens of the prototype.
+- **No UI kit, no CSS framework, no data-fetching or validation library.** Each component has its CSS Module next
+  to it; `app/globals.css` holds the tokens of the prototype, the reset and the button.
 - **Hosting:** Render, as the second service of the Blueprint (`render.yaml` at the repository root), at
   https://urban-station-site.onrender.com . Its health check is `/sante`, which never calls Strapi: a CMS outage must
   not take the site down.
@@ -46,7 +46,10 @@ app/sante/              the health check of Render: 204, without Strapi
 app/robots.ts           /robots.txt, closed or open according to INDEXATION
 app/sitemap.ts          /sitemap.xml, every published page of TYPES_DE_PAGE
 proxy.ts                answers 404 to a path that cannot be decoded, before the route
-components/             the shell, the article and its blocks, the lieu and its sections
+app/globals.css         tokens, reset, base typography, and the global class `bouton`
+app/texte-riche.css     rich text typed in Strapi, global class `texte-riche`
+components/             the shell, the article and its blocks, the lieu and its sections, each with its .module.css
+components/commun.module.css   the styles that several components share
 lib/strapi.ts           the only file that calls Strapi
 lib/article.ts          the fields asked for an article, and how they are read
 lib/lieu.ts             the same for a lieu, with its sections, services and access
@@ -93,11 +96,26 @@ tests/                  Jest tests (*.test.ts, *.test.tsx)
 - **`INDEXATION=oui` opens the site to search engines, at launch and not before.** `estIndexable` (`lib/site.ts`) drives
   both the robots meta of a page and `robots.txt`. The `noindex` of `app/layout.tsx` stays: it covers the 404 page.
 
+### Styles
+
+- **A component's styles are in its own `X.module.css`**, media queries included. What several components share is one
+  class of `components/commun.module.css`, taken with `composes` or set on the element, never a list of selectors.
+- **Global class names are hooks: `bouton`, `texte-riche`, `bloc-image`, `bloc-citation`, `symbole`, `telephone`.** A
+  parent adjusts what it contains under its own class, with `:global(.bouton)`, never through the tag or the structure
+  of the child. The only other one is `evitement`, the skip link of the layout.
+- **The result never depends on the order of the CSS files.** Next.js does not guarantee it: after a client navigation,
+  `commun.module.css` can come after the component modules. So the shared rules have no weight, with `:where(...)`,
+  except those on `.bouton`, and two rules of the same weight in two files never set the same property of the same
+  element to different values: the one that must win gets a longer selector (`.enTete .contact`).
+- **`.bouton:hover` is in `globals.css`.** A module that changes the colours of a button also gives those of its hover.
+
 ### Comments, tests, dependencies
 
 - **Names, comments and texts are in French**, short, and a comment says why.
 - **Every change ships with its test**: success, failure and bounds. `fetch` is stubbed, and a call that the test did
   not expect fails.
+- **CSS Modules are stubbed in Jest** (`tests/css.js`: the name asked for is the class). `tests/classes.test.ts` checks
+  that each name asked for exists in its file.
 - **A new dependency is a decision, not a convenience.** Versions are pinned exactly.
 - **TypeScript stays below 7** until `ts-jest` supports it: version 7 has no JavaScript API.
 

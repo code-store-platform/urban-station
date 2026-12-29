@@ -1,0 +1,73 @@
+.texteImage {
+  composes: deuxColonnes boutonsReduits from './commun.module.css';
+}
+
+.texteImage > div {
+  width: 43.65672%;
+}
+
+.texteImage > img {
+  aspect-ratio: 676 / 528;
+  border-radius: var(--rayon);
+  object-fit: cover;
+  width: 50.44776%;
+}
+
+.texteImage :global(.texte-riche) {
+  font-size: clamp(16px, 1.33208vw, 23px);
+  line-height: 1.42857;
+}
+
+.texteImage :global(.texte-riche) h2 {
+  font-size: min(4.94778vw, 94px);
+  line-height: 1.013;
+}
+
+.texteImage :global(.texte-riche) h2 + * {
+  margin-top: clamp(22px, 2.15674vw, 41px);
+}
+
+.texteImage :global(.texte-riche) p {
+  max-width: 90.77%;
+}
+
+@media (min-width: 761px) and (max-width: 1120px) {
+  .texteImage :global(.texte-riche) h2 {
+    font-size: 4.79vw;
+    line-height: 1.04;
+  }
+
+  .texteImage :global(.texte-riche) p {
+    max-width: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .texteImage > *,
+  .texteImage > img {
+    width: 100%;
+  }
+
+  .texteImage > div {
+    gap: 23px;
+    width: 100%;
+  }
+
+  .texteImage > img {
+    aspect-ratio: 350 / 295;
+  }
+
+  .texteImage :global(.texte-riche) {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .texteImage :global(.texte-riche) h2 {
+    font-size: min(11.8vw, 68px);
+    line-height: 1.04;
+  }
+
+  .texteImage :global(.texte-riche) p {
+    max-width: none;
+  }
+}

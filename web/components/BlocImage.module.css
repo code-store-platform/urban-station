@@ -1,0 +1,4 @@
+.image img {
+  border-radius: clamp(24px, 2.778vw, 40px);
+  width: 100%;
+}

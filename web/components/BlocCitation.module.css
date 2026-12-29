@@ -1,0 +1,10 @@
+.citation {
+  border-left: 4px solid var(--rose);
+  padding-left: 24px;
+}
+
+.citation blockquote {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 600;
+  white-space: pre-line;
+}

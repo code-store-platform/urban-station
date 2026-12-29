@@ -1,0 +1,72 @@
+/* Un retour à la ligne saisi dans Strapi est un « \n » dans le texte */
+.texte-riche {
+  font: 400 clamp(17px, 1.332vw, 19px)/1.45 var(--texte);
+  white-space: pre-line;
+  /* Une adresse collée telle quelle dans le texte dépasse sinon de l'écran sur téléphone */
+  overflow-wrap: break-word;
+}
+
+.texte-riche > * + * {
+  margin-top: 1.1em;
+}
+
+/* Un titre tient à son texte plus qu'au paragraphe précédent */
+.texte-riche > :is(h2, h3, h4, h5, h6) + * {
+  margin-top: 12px;
+}
+
+.texte-riche p {
+  text-wrap: pretty;
+}
+
+.texte-riche p:empty {
+  display: none;
+}
+
+.texte-riche :is(h2, h3, h4, h5, h6) {
+  font-family: var(--titres);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.2333;
+  overflow-wrap: anywhere;
+}
+
+.texte-riche h2 {
+  font-size: clamp(26px, 2.6vw, 40px);
+  font-weight: 900;
+  letter-spacing: -0.033em;
+  line-height: 1.08;
+}
+
+.texte-riche h3 {
+  font-size: clamp(19px, 1.6vw, 23px);
+}
+
+/* Au moins la marge entre deux blocs : le même espace après un texte et après une image */
+.texte-riche > :is(h2, h3, h4, h5, h6) {
+  margin-top: max(32px, 1.5em);
+}
+
+.texte-riche :is(ul, ol) {
+  padding-left: 1.4em;
+}
+
+.texte-riche li + li {
+  margin-top: 0.45em;
+}
+
+.texte-riche li::marker {
+  color: var(--jade);
+}
+
+.texte-riche a {
+  text-decoration: underline;
+  text-decoration-color: var(--jade);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.texte-riche blockquote {
+  border-left: 4px solid var(--rose);
+  padding-left: 24px;
+}

@@ -2,11 +2,13 @@ import type { SectionDeType } from '@/lib/lieu';
 import { BoutonSaisi } from './BoutonSaisi';
 import { Photo } from './Photo';
 import { TexteRiche } from './TexteRiche';
+import commun from './commun.module.css';
+import styles from './SectionTexteImage.module.css';
 
 export function SectionTexteImage({ section: { noeuds, image, bouton } }: { section: SectionDeType<'texte-image'> }) {
   return (
-    <section className="lieu-texte-image">
-      <div>
+    <section className={styles.texteImage}>
+      <div className={commun.colonne}>
         <TexteRiche noeuds={noeuds} />
         <BoutonSaisi bouton={bouton} />
       </div>

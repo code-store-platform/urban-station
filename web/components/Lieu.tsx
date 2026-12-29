@@ -14,6 +14,8 @@ import { SectionLieux } from './SectionLieux';
 import { SectionTexteImage } from './SectionTexteImage';
 import { ServicesDuLieu } from './ServicesDuLieu';
 import { Symbole } from './Symbole';
+import commun from './commun.module.css';
+import styles from './Lieu.module.css';
 
 /** Les types inconnus sont déjà écartés à la lecture (lib/lieu.ts). */
 function SectionDuLieu({ section }: { section: Section }) {
@@ -28,7 +30,7 @@ function SectionDuLieu({ section }: { section: Section }) {
       return <BandeDeContact titre={section.titre} texte={section.texte} lien={VISITE} />;
     default:
       return (
-        <div className="lieu-bloc">
+        <div className={styles.bloc}>
           <Bloc bloc={section} />
         </div>
       );
@@ -43,12 +45,12 @@ export function Lieu({ lieu }: { lieu: ContenuDeLieu }) {
   const conclusion = sections.findIndex(({ type }) => type === 'selection-lieux' || type === 'formulaire');
   const rang = conclusion === -1 ? sections.length : conclusion;
   return (
-    <article className="lieu">
-      <header className="lieu-tete">
-        <nav className="lieu-fil" aria-label="Fil d’Ariane">
+    <article className={styles.lieu}>
+      <header className={styles.tete}>
+        <nav className={styles.fil} aria-label="Fil d’Ariane">
           <ol>
             <li>
-              <Link className="lieu-fil-accueil" href="/">
+              <Link className={styles.accueil} href="/">
                 <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" strokeWidth="1.36" aria-hidden="true">
                   <path d="M14 7.5H1M7.5 1 1 7.5 7.5 14" />
                 </svg>
@@ -61,13 +63,13 @@ export function Lieu({ lieu }: { lieu: ContenuDeLieu }) {
             {rubrique && <li>{rubrique.lien ? <Link {...rubrique.lien}>{rubrique.nom}</Link> : rubrique.nom}</li>}
           </ol>
         </nav>
-        <div className="lieu-titre">
-          <h1>
+        <div className={styles.titre}>
+          <h1 className={commun.titreEtSymbole}>
             {/* Un nom composé (« Nation-Philidor ») peut se couper à son trait d'union */}
             {espacesInsecables(nom)}
             <Symbole nom="tulipe" />
           </h1>
-          <div className="lieu-adresse">
+          <div className={styles.adresse}>
             {itineraire ? (
               <a href={itineraire.href} {...NOUVEL_ONGLET}>
                 {adresseCourte(adresse)}
@@ -82,7 +84,7 @@ export function Lieu({ lieu }: { lieu: ContenuDeLieu }) {
       {galerie.length > 0 && (
         // Sans JavaScript, la bande défile au doigt, à la molette ou aux flèches du clavier : elle doit recevoir le focus
         // biome-ignore lint/a11y/noNoninteractiveTabindex: une zone qui défile doit être accessible au clavier
-        <section className="lieu-galerie" aria-label={`Photos : ${nom}`} tabIndex={0}>
+        <section className={styles.galerie} aria-label={`Photos : ${nom}`} tabIndex={0}>
           {galerie.map((image, position) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: la liste ne change pas, et une photo peut y être deux fois
             <Photo key={position} image={image} sizes="100vw" preload={position === 0} />

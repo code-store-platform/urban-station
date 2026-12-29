@@ -1,0 +1,75 @@
+.bande {
+  composes: typographie from './commun.module.css';
+  background: var(--bleu);
+  color: white;
+  letter-spacing: -0.012em;
+  padding: 8.33333vw var(--marge);
+}
+
+.bande h2 {
+  --symbole: min(9.58333vw, 178px);
+  font-size: 7.778vw;
+  gap: 2.5vw;
+  line-height: 1.00813;
+  margin-bottom: 3.05556vw;
+}
+
+.bande :global(.symbole) {
+  color: var(--rose);
+  margin-block: max(-4px, -0.27778vw);
+}
+
+.bande > div {
+  align-items: center;
+  display: flex;
+  gap: clamp(20px, 3.26389vw, 56px);
+}
+
+.bande p {
+  font-size: clamp(16px, 1.52778vw, 26px);
+  line-height: 1.40909;
+  margin-right: auto;
+  white-space: pre-line;
+}
+
+.bande :global(.bouton) {
+  background: var(--rose);
+  color: var(--bleu);
+}
+
+@media (hover: hover) {
+  .bande :global(.bouton):hover {
+    background: white;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1120px) {
+  .bande p {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 760px) {
+  .bande {
+    padding-block: 68px;
+  }
+
+  .bande h2 {
+    --symbole: min(13.84615vw, 80px);
+    font-size: 11.2vw;
+    line-height: 1.06522;
+    margin-bottom: 27px;
+  }
+
+  .bande > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 23px;
+  }
+
+  .bande p {
+    font-size: 17px;
+    line-height: 24px;
+    white-space: normal;
+  }
+}
