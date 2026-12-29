@@ -1,9 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ListeDeLiens } from './ListeDeLiens';
-import { A_PROPOS, INFORMATIONS_LEGALES, NOS_LIEUX, OFFRES } from './liens';
-
-const NOUVEL_ONGLET = { target: '_blank', rel: 'noopener noreferrer' };
+import { A_PROPOS, INFORMATIONS_LEGALES, NOS_LIEUX, NOUVEL_ONGLET, OFFRES } from './liens';
 
 export function PiedDePage() {
   return (

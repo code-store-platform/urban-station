@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import type { Article as ContenuDArticle } from '@/lib/article';
 import { composerUnTitre, espacesInsecables } from '@/lib/typographie';
 import { Bloc } from './Bloc';
+import { Photo } from './Photo';
 
 // Strapi donne un jour sans heure : en UTC, il ne change pas avec le fuseau du serveur
 const DATE_LONGUE = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' });
@@ -26,17 +26,7 @@ export function Article({ article }: { article: ContenuDArticle }) {
           </p>
         )}
       </header>
-      {mediaPrincipal && (
-        <Image
-          className="article-media"
-          src={mediaPrincipal.url}
-          alt={mediaPrincipal.alt}
-          width={mediaPrincipal.largeur}
-          height={mediaPrincipal.hauteur}
-          sizes="(max-width: 760px) 100vw, 640px"
-          preload
-        />
-      )}
+      {mediaPrincipal && <Photo className="article-media" image={mediaPrincipal} sizes="(max-width: 760px) 100vw, 640px" preload />}
       <div className="article-corps">
         {blocs.map((bloc) => (
           <Bloc key={bloc.cle} bloc={bloc} />

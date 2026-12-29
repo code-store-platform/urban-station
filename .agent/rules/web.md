@@ -5,9 +5,9 @@ its content from Strapi. Paths below are relative to `web/` unless they say othe
 
 ## Project context
 
-- **What it does today:** the shell (header, footer, colours, fonts) and the article page. Every other address,
-  `/` included, answers 404. The links of the header and footer already point to the addresses of the sitemap
-  (`specs/sources/arbo_data.py` at the repository root).
+- **What it does today:** the shell (header, footer, colours, fonts), the article page and the lieu page. Every
+  other address, `/` included, answers 404. The links of the header and footer already point to the addresses of the
+  sitemap (`specs/sources/arbo_data.py` at the repository root).
 - **Stack:** Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict), npm. Node 22.
 - **No UI kit, no CSS framework, no data-fetching or validation library.** Styles are in `app/globals.css`, with the
   tokens of the prototype.
@@ -38,9 +38,12 @@ npm run build                # needs neither Strapi nor a secret
 app/                    layout, global styles, fonts, not-found and error pages
 app/[[...chemin]]/      the only route: resolves any address
 proxy.ts                answers 404 to a path that cannot be decoded, before the route
-components/             the shell, the article and its blocks
+components/             the shell, the article and its blocks, the lieu and its sections
 lib/strapi.ts           the only file that calls Strapi
 lib/article.ts          the fields asked for an article, and how they are read
+lib/lieu.ts             the same for a lieu, with its sections, services and access
+lib/contenu.ts          what page types share: images, blocks, SEO fields
+lib/lien.ts             the only check of a link typed in Strapi
 lib/gardes.ts           shared type guards
 tests/                  Jest tests (*.test.ts, *.test.tsx)
 ```
@@ -69,9 +72,11 @@ tests/                  Jest tests (*.test.ts, *.test.tsx)
 ### Rendering
 
 - **Rich text is rendered from structured data, never as HTML.** No `dangerouslySetInnerHTML`. A link with a
-  scheme that is not allowed is rendered as plain text.
+  scheme that is not allowed is rendered as plain text, or not at all for a button. Every link typed in Strapi goes
+  through `lireUnLien` (`lib/lien.ts`).
 - **An unknown block or node renders nothing and does not break the page.** A new block is a case in `lireUnBloc`
-  (`lib/article.ts`) and in `components/Bloc.tsx`.
+  (`lib/contenu.ts`) and in `components/Bloc.tsx`; a new section of a lieu is a case in `lireUneSection`
+  (`lib/lieu.ts`) and in `components/Lieu.tsx`.
 - **Components are server components.** `'use client'` needs a reason; today only `app/error.tsx` has one.
 - **Strapi images go through `next/image`**, from `/uploads/` of `STRAPI_URL` only. `dangerouslyAllowLocalIP` stays
   limited to development: elsewhere it opens the internal network.

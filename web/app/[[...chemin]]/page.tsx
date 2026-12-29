@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Article } from '@/components/Article';
+import { Lieu } from '@/components/Lieu';
 import { lireLaPage } from '@/lib/strapi';
 
 type Proprietes = { params: Promise<{ chemin?: string[] }> };
@@ -9,17 +10,17 @@ type Proprietes = { params: Promise<{ chemin?: string[] }> };
 const chercher = async ({ params }: Proprietes) => lireLaPage(`/${((await params).chemin ?? []).join('/')}`);
 
 export async function generateMetadata(proprietes: Proprietes): Promise<Metadata> {
-  const article = await chercher(proprietes);
-  if (!article) return { title: 'Page introuvable' };
+  const page = await chercher(proprietes);
+  if (!page) return { title: 'Page introuvable' };
   return {
-    title: article.metaTitre ?? article.titre,
-    // Sans description propre, celle du site ne décrirait pas l'article
-    description: article.metaDescription,
+    title: page.metaTitre ?? (page.type === 'lieu' ? page.nom : page.titre),
+    // Sans description propre, celle du site ne décrirait pas la page
+    description: page.metaDescription,
   };
 }
 
 export default async function Page(proprietes: Proprietes) {
-  const article = await chercher(proprietes);
-  if (!article) notFound();
-  return <Article article={article} />;
+  const page = await chercher(proprietes);
+  if (!page) notFound();
+  return page.type === 'lieu' ? <Lieu lieu={page} /> : <Article article={page} />;
 }

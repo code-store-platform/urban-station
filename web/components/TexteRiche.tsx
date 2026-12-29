@@ -1,6 +1,7 @@
 /** Rend le JSON de l'éditeur « blocks » de Strapi en éléments React, jamais en HTML brut. */
 import { createElement, Fragment, type ReactNode } from 'react';
 import { estUnObjet, lireUneListe } from '@/lib/gardes';
+import { lireUnLien } from '@/lib/lien';
 import { composerUnTitre } from '@/lib/typographie';
 
 const STYLES = [
@@ -10,22 +11,6 @@ const STYLES = [
   ['underline', 'u'],
   ['strikethrough', 's'],
 ] as const;
-
-const PROTOCOLES = ['http:', 'https:', 'mailto:', 'tel:'];
-const SITE = 'https://site.invalid';
-
-/** Les attributs d'un lien, ou null si son adresse n'est pas sûre (javascript:, //autre-site...). */
-function lireLeLien(url: unknown): { href: string; rel?: string } | null {
-  if (typeof url !== 'string') return null;
-  if (url.startsWith('/')) {
-    // Résolue comme le ferait un navigateur : « //site » ou « /\site » mènent ailleurs
-    return URL.canParse(url, SITE) && new URL(url, SITE).origin === SITE ? { href: url } : null;
-  }
-  if (!URL.canParse(url)) return null;
-  const { protocol } = new URL(url);
-  if (!PROTOCOLES.includes(protocol)) return null;
-  return protocol.startsWith('http') ? { href: url, rel: 'noopener noreferrer' } : { href: url };
-}
 
 // Les enfants sont passés en arguments : le contenu est fixe, React n'a pas besoin de clés
 const element = (balise: string | typeof Fragment, enfants: ReactNode[], attributs: object | null = null) =>
@@ -64,7 +49,7 @@ function rendreUnNoeud(noeud: unknown, dansUnTitre = false): ReactNode {
     case 'paragraph':
       return element('p', rendreLesEnfants(noeud));
     case 'heading': {
-      // Le h1 de la page est le titre de l'article
+      // Le h1 de la page est le titre du contenu
       const niveau = typeof noeud.level === 'number' ? Math.min(Math.max(Math.trunc(noeud.level), 2), 6) : 2;
       return element(`h${niveau}`, rendreLesEnfants(noeud, true));
     }
@@ -73,7 +58,7 @@ function rendreUnNoeud(noeud: unknown, dansUnTitre = false): ReactNode {
     case 'quote':
       return element('blockquote', rendreLesEnfants(noeud));
     case 'link': {
-      const lien = lireLeLien(noeud.url);
+      const lien = lireUnLien(noeud.url);
       return element(lien ? 'a' : Fragment, rendreLesEnfants(noeud, dansUnTitre), lien);
     }
     default:
