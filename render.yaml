@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=https://render.com/schema/render.yaml.json
 #
-# Blueprint Render : le back-office Strapi (dossier cms/).
-# Mise en ligne pas à pas : cms/README.md, « Mise en ligne sur Render ».
+# Blueprint Render, deux services : le back-office Strapi (dossier cms/) et le site public (dossier web/).
+# Mise en ligne pas à pas : cms/README.md, « Mise en ligne sur Render », et web/README.md, « Hébergement ».
 #
-# La base SQLite, les médias et les sauvegardes sont sur un seul disque, /var/data.
+# Strapi : la base SQLite, les médias et les sauvegardes sont sur un seul disque, /var/data.
 # Render n'attache un disque qu'à un service : la sauvegarde de nuit tourne donc dans
 # Strapi (src/sauvegardes.ts), et non dans un worker à part. Un disque demande une offre
 # payante et entraîne une courte coupure à chaque déploiement.
@@ -39,9 +39,9 @@ services:
         value: /var/data/public
       # Site public : à remplacer par le nom de domaine définitif
       - key: SITE_URL
-        value: https://urban-station.onrender.com
+        value: https://urban-station-site.onrender.com
       - key: CORS_ORIGINES
-        value: https://urban-station.onrender.com
+        value: https://urban-station-site.onrender.com
       # Secrets créés par Render au premier déploiement, puis conservés
       - key: APP_KEYS
         generateValue: true
@@ -55,3 +55,27 @@ services:
         generateValue: true
       - key: ENCRYPTION_KEY
         generateValue: true
+
+  - type: web
+    name: urban-station-site
+    runtime: node
+    region: frankfurt # ne peut plus changer après la création
+    plan: 0.5c-512mb
+    rootDir: web # un changement hors de ce dossier ne redéploie pas
+    autoDeployTrigger: checksPass
+    # --include=dev : la compilation a besoin de TypeScript et de ses types
+    buildCommand: npm ci --include=dev && npm run build
+    # next start lit PORT, donné par Render, et écoute sur 0.0.0.0 par défaut.
+    # exec : Next.js reçoit lui-même le signal d'arrêt de Render.
+    startCommand: exec node_modules/.bin/next start
+    # Pas « / », qui répond 404 : Render annulerait le déploiement
+    healthCheckPath: /sante
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Adresse publique, exprès : Next.js refuse de redimensionner les images d'une adresse privée
+      - key: STRAPI_URL
+        value: https://urban-station-cms.onrender.com
+      # Jeton en lecture seule, avec une date d'expiration : saisi à la main dans Render, jamais ici
+      - key: STRAPI_JETON
+        sync: false

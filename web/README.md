@@ -1,6 +1,6 @@
 # Urban Station : site public
 
-Next.js 16, React 19, TypeScript. Le site lit ses contenus dans Strapi (`../cms`). L'en-tête, le pied de page et deux sortes de page existent : l'article et le lieu. Toute autre adresse répond 404, accueil compris.
+Next.js 16, React 19, TypeScript. Le site lit ses contenus dans Strapi (`../cms`). L'en-tête, le pied de page et deux sortes de page existent : l'article et le lieu. Toute autre adresse répond 404, accueil compris, sauf `/sante`, réservée à l'hébergeur.
 
 ## Démarrer
 
@@ -29,6 +29,7 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 |---|---|
 | `app/layout.tsx`, `app/globals.css` | Structure commune, polices, couleurs, styles |
 | `app/[[...chemin]]/page.tsx` | Toutes les adresses : cherche la page, l'affiche ou répond 404 |
+| `app/sante/route.ts` | Répond 204 à la vérification de Render, sans appeler Strapi |
 | `app/not-found.tsx`, `app/error.tsx` | Page introuvable, page en erreur |
 | `proxy.ts` | Répond 404 à une adresse mal encodée, avant Next.js |
 | `lib/strapi.ts` | Le seul fichier qui appelle Strapi |
@@ -54,6 +55,21 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 - Les paramètres de l'adresse (`?...`) ne sont jamais transmis à Strapi, qui montrerait les brouillons avec `status=draft`.
 - Le texte riche est rendu à partir de sa structure, jamais comme du HTML.
 - Avec un Strapi local, les images ne s'affichent qu'avec `npm run dev` : Next.js refuse les adresses locales, et `next.config.ts` ne l'autorise qu'en développement.
+
+## Hébergement
+
+Le site est sur Render, à côté de Strapi : service `urban-station-site` de `../render.yaml`, à l'adresse <https://urban-station-site.onrender.com>. Chaque commit sur `main` qui touche `web/` le redéploie, si les vérifications de GitHub passent.
+
+`STRAPI_URL` est dans `render.yaml` : c'est l'adresse publique de Strapi, car Next.js refuse les images d'une adresse privée. `STRAPI_JETON` n'y est pas. Render ne le demande pas quand le service s'ajoute à un Blueprint existant, il se saisit donc à la main :
+
+1. Dans l'administration de Strapi en ligne : créer un jeton en lecture seule, avec une date d'expiration (étape 5 de « Mise en ligne sur Render », dans [`../cms/README.md`](../cms/README.md#mise-en-ligne-sur-render)).
+2. Dans Render, service `urban-station-site` > **Environment** : ajouter `STRAPI_JETON`, puis enregistrer et redéployer.
+3. Ouvrir la page d'un article ou d'un lieu publié. Sans jeton valable, les pages répondent 500.
+4. Renouveler le jeton avant son expiration, de la même façon.
+
+Render vérifie `/sante`, qui répond 204 même si Strapi est arrêté ou si le jeton manque : une vérification réussie ne dit rien des pages.
+
+Les moteurs de recherche restent écartés (`robots: noindex`, dans `app/layout.tsx`) jusqu'au lancement.
 
 ## Tests
 

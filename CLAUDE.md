@@ -16,7 +16,7 @@ cms/            Strapi back office: all the content of the site. Exists.
 web/            Next.js site. A skeleton: the shell, the article page and the lieu page.
 specs/          sitemap, Digifactory integration spec, Digifactory API PDF, generated diagrams, captures
 specs/sources/  the scripts that build the diagrams and the specification documents
-render.yaml     Render Blueprint: how the CMS is hosted
+render.yaml     Render Blueprint: how the CMS and the site are hosted
 start.sh        starts the CMS locally, with the Node.js in .tools/node when it is there
 ```
 
@@ -64,11 +64,11 @@ Decided:
 - The payment provider will be Stripe. The details come in January 2027.
 - The site has one language, French.
 - The browser never calls Digifactory: a server does, with the API key (spec, section 1).
+- The site is hosted on Render, next to the CMS, as a second service of the same Blueprint (2026-12-29).
 
 Not decided:
 
 - where a copy of the live data comes from, for the migration checks;
-- where `web/` is hosted;
 - where the transactional code lives (the calls to Digifactory);
 - the design files;
 - the transactional e-mail provider.
@@ -120,8 +120,9 @@ The application rules, the security rules and the list of traps apply to every c
 ## Next.js (`web/`)
 
 The public site exists as a skeleton: the shell (header, footer, colours, fonts) and two kinds of page, the article
-and the lieu, read from Strapi at their Webtools URL. Every other address answers 404. The four landing pages have no
-Webtools URL: where their addresses are defined is still to be settled, and so is `/`.
+and the lieu, read from Strapi at their Webtools URL. Every other address answers 404, except `/sante`, the health
+check of Render (204). The four landing pages have no Webtools URL: where their addresses are defined is still to be
+settled, and so is `/`.
 
 @.agent/rules/web.md
 

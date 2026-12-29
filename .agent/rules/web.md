@@ -6,13 +6,17 @@ its content from Strapi. Paths below are relative to `web/` unless they say othe
 ## Project context
 
 - **What it does today:** the shell (header, footer, colours, fonts), the article page and the lieu page. Every
-  other address, `/` included, answers 404. The links of the header and footer already point to the addresses of the
-  sitemap (`specs/sources/arbo_data.py` at the repository root).
+  other address, `/` included, answers 404, except `/sante` (204, for the health check of the host). The links of
+  the header and footer already point to the addresses of the sitemap (`specs/sources/arbo_data.py` at the repository
+  root).
 - **Stack:** Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict), npm. Node 22.
 - **No UI kit, no CSS framework, no data-fetching or validation library.** Styles are in `app/globals.css`, with the
   tokens of the prototype.
-- **Not decided:** where the site is hosted, the addresses of the four landing pages, where the transactional code
-  lives. Do not build on them; ask.
+- **Hosting:** Render, as the second service of the Blueprint (`render.yaml` at the repository root), at
+  https://urban-station-site.onrender.com . Its health check is `/sante`, which never calls Strapi: a CMS outage must
+  not take the site down.
+- **Not decided:** the addresses of the four landing pages, where the transactional code lives. Do not build on them;
+  ask.
 - **Docs:** https://nextjs.org/docs . The index for agents is https://nextjs.org/docs/llms.txt , and any page is
   available as Markdown by appending `.md` to its URL. Check the docs before relying on memory: Next.js 16 changed
   the route params, the caching defaults and the image rules.
@@ -36,7 +40,8 @@ npm run build                # needs neither Strapi nor a secret
 
 ```
 app/                    layout, global styles, fonts, not-found and error pages
-app/[[...chemin]]/      the only route: resolves any address
+app/[[...chemin]]/      the only page route: resolves any address
+app/sante/              the health check of Render: 204, without Strapi
 proxy.ts                answers 404 to a path that cannot be decoded, before the route
 components/             the shell, the article and its blocks, the lieu and its sections
 lib/strapi.ts           the only file that calls Strapi
@@ -109,7 +114,7 @@ Run them from `web/`, after `npm ci`, and report the result of each one, includi
    curl -s -o /dev/null -w '%{http_code}\n' http://localhost:3100/<path of a published article>
    ```
 
-   Pass: 200 for the article, 404 for an unknown address and for an address of several thousand characters, no error
-   in the server output. Stop the server afterwards.
+   Pass: 200 for the article, 204 for `/sante`, 404 for an unknown address and for an address of several thousand
+   characters, no error in the server output. Stop the server afterwards.
 
 What is visible is also opened in a browser, wide and at 375 pixels. If it was not, say so.
