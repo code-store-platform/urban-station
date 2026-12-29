@@ -33,7 +33,7 @@ export function lireUnArticle(brut: unknown, adresseDeStrapi: string): Article |
     datePublication: date !== null && !Number.isNaN(Date.parse(date)) ? date : null,
     rubriques: lireLesNoms(brut.rubriques),
     mediaPrincipal: lireUneImage(brut.mediaPrincipal, adresseDeStrapi),
-    ...lireLeReferencement(brut.seo),
+    ...lireLeReferencement(brut.seo, adresseDeStrapi),
     blocs: lireChaque(brut.contenu, (bloc, rang) => lireUnBloc(bloc, rang, adresseDeStrapi)),
   };
 }

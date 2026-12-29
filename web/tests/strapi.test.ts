@@ -39,6 +39,7 @@ describe('une page trouvée', () => {
       rubriques: ['Bureaux'],
       metaTitre: 'Titre SEO',
       metaDescription: 'Description SEO',
+      imagePartage: null,
       blocs: [
         { type: 'texte-riche', cle: '0', noeuds: [{ type: 'paragraph', children: [] }] },
         { type: 'image', cle: '2', image, legende: null },
@@ -78,6 +79,7 @@ describe('une page trouvée', () => {
       rubriques: [],
       metaTitre: null,
       metaDescription: null,
+      imagePartage: null,
       blocs: [],
     });
   });

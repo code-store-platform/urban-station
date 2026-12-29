@@ -6,6 +6,7 @@ import { adresseCourte } from './adresse';
 import { BandeDeContact } from './BandeDeContact';
 import { Bloc } from './Bloc';
 import { BoutonDeLien } from './BoutonDeLien';
+import { DonneesStructurees } from './DonneesStructurees';
 import { NOS_LIEUX, NOUVEL_ONGLET, VISITE } from './liens';
 import { Photo } from './Photo';
 import { SectionCartes } from './SectionCartes';
@@ -37,7 +38,7 @@ function SectionDuLieu({ section }: { section: Section }) {
 const rendre = (section: Section) => <SectionDuLieu key={section.cle} section={section} />;
 
 export function Lieu({ lieu }: { lieu: ContenuDeLieu }) {
-  const { nom, adresse, itineraire, galerie, rubrique, sections, services } = lieu;
+  const { nom, adresse, itineraire, galerie, rubrique, sections, services, donneesStructurees } = lieu;
   // Services et accès ne sont pas des sections du CMS : ils passent avant les sections qui concluent la page
   const conclusion = sections.findIndex(({ type }) => type === 'selection-lieux' || type === 'formulaire');
   const rang = conclusion === -1 ? sections.length : conclusion;
@@ -92,6 +93,7 @@ export function Lieu({ lieu }: { lieu: ContenuDeLieu }) {
       <ServicesDuLieu services={services} />
       <AccesDuLieu lieu={lieu} />
       {sections.slice(rang).map(rendre)}
+      {donneesStructurees && <DonneesStructurees donnees={donneesStructurees} />}
     </article>
   );
 }

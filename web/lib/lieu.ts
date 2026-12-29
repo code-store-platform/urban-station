@@ -1,7 +1,7 @@
 /** Un lieu tel que le site l'affiche, lu champ par champ dans la réponse de Strapi. */
 import { type Bloc, CHAMPS_IMAGE, champs, type Image, lireLeReferencement, lireUnBloc, lireUneImage, PARAMETRES_COMMUNS, type Referencement } from './contenu';
 import { estUnObjet, lireChaque, lireLesNoms, lireUneListe, lireUnTexte } from './gardes';
-import { type LienSaisi, lireUnLien } from './lien';
+import { type LienSaisi, lireLAlias, lireUnLien } from './lien';
 
 const FONDS = ['clair', 'gris', 'sombre', 'accent'] as const;
 const TRANSPORTS = ['metro', 'rer', 'tramway', 'bus'] as const;
@@ -26,6 +26,8 @@ export type Section =
 /** Une section d'un type donné, pour le composant qui la rend. */
 export type SectionDeType<T extends Section['type']> = Extract<Section, { type: T }>;
 
+export type DonneesStructurees = Record<string, unknown> | unknown[];
+
 export type Lieu = Referencement & {
   type: 'lieu';
   nom: string;
@@ -39,6 +41,7 @@ export type Lieu = Referencement & {
   arretsBus: { nom: string; lignes: string | null }[];
   parkings: { nom: string; adresse: string | null }[];
   stationsVelib: string[];
+  donneesStructurees: DonneesStructurees | null;
 };
 
 const CHAMPS_ADRESSE = ['rue', 'codePostal', 'ville'];
@@ -60,6 +63,7 @@ export const PARAMETRES_LIEU: [string, string][] = [
   ...champs('populate[arretsBus][fields]', ['nom', 'lignes']),
   ...champs('populate[parkings][fields]', ['nom', 'adresse']),
   ...champs('populate[stationsVelib][fields]', ['nom']),
+  ...champs('populate[donneesStructurees][fields]', ['jsonLd']),
   ...PARAMETRES_COMMUNS,
   ...champs(`${section('texte-image')}[fields]`, ['texte', 'libelleBouton', 'lien']),
   ...champs(`${section('texte-image')}[populate][image][fields]`, CHAMPS_IMAGE),
@@ -77,11 +81,11 @@ export const PARAMETRES_LIEU: [string, string][] = [
 
 const lireLeFond = (brut: unknown): Fond => FONDS.find((fond) => fond === brut) ?? 'clair';
 
-/** L'adresse d'une page appartient à Webtools : celle de son premier alias. */
-const lireLAlias = (brut: unknown) => {
-  const [alias] = lireUneListe(brut);
-  return estUnObjet(alias) ? lireUnLien(alias.url_path) : null;
-};
+/** Le JSON-LD de Strapi, inséré tel quel dans la page. Un champ JSON accepte aussi un texte ou un nombre : ce n'en est pas. */
+function lireLesDonneesStructurees(brut: unknown): DonneesStructurees | null {
+  const jsonLd = estUnObjet(brut) ? brut.jsonLd : null;
+  return estUnObjet(jsonLd) || Array.isArray(jsonLd) ? jsonLd : null;
+}
 
 function lireUneAdresse(brut: unknown): Adresse | null {
   if (!estUnObjet(brut)) return null;
@@ -184,7 +188,8 @@ export function lireUnLieu(brut: unknown, adresseDeStrapi: string): Lieu | null 
     itineraire: estUnObjet(brut.adresse) ? lireUnLien(brut.adresse.lienGoogleMaps) : null,
     galerie: lireChaque(brut.galerie, (image) => lireUneImage(image, adresseDeStrapi)),
     rubrique: rubrique ?? null,
-    ...lireLeReferencement(brut.seo),
+    ...lireLeReferencement(brut.seo, adresseDeStrapi),
+    donneesStructurees: lireLesDonneesStructurees(brut.donneesStructurees),
     sections: lireChaque(brut.contenu, (element, rang) => lireUneSection(element, rang, adresseDeStrapi)),
     services: lireChaque(brut.services, (service) => {
       const nomDeService = lireUnTexte(service.nom);

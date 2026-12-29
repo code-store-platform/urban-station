@@ -1,6 +1,6 @@
 # Urban Station : site public
 
-Next.js 16, React 19, TypeScript. Le site lit ses contenus dans Strapi (`../cms`). L'en-tête, le pied de page et deux sortes de page existent : l'article et le lieu. Toute autre adresse répond 404, accueil compris, sauf `/sante`, réservée à l'hébergeur.
+Next.js 16, React 19, TypeScript. Le site lit ses contenus dans Strapi (`../cms`). L'en-tête, le pied de page et deux sortes de page existent : l'article et le lieu. Toute autre adresse répond 404, accueil compris, sauf `/sante`, réservée à l'hébergeur, `/robots.txt` et `/sitemap.xml`.
 
 ## Démarrer
 
@@ -20,6 +20,8 @@ Le site répond sur <http://localhost:3100>, à l'adresse d'un article ou d'un l
 |---|---|
 | `STRAPI_URL` | Adresse de Strapi, sans chemin. Les images ne sont acceptées que depuis son dossier `/uploads/` |
 | `STRAPI_JETON` | Jeton d'API **en lecture seule** (Paramètres > Jetons API), propre à chaque environnement |
+| `SITE_URL` | Adresse publique du site, sans chemin. Sans elle, les pages s'affichent sans titre ni balises pour les moteurs, et le plan du site répond 500 ; l'erreur est dans le journal |
+| `INDEXATION` | `oui`, exactement, ouvre le site aux moteurs de recherche. Absente ou autre valeur : fermé |
 
 Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe public de Next.js, qui l'enverrait au navigateur. La compilation n'en a pas besoin.
 
@@ -30,6 +32,7 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 | `app/layout.tsx`, `app/globals.css` | Structure commune, polices, couleurs, styles |
 | `app/[[...chemin]]/page.tsx` | Toutes les adresses : cherche la page, l'affiche ou répond 404 |
 | `app/sante/route.ts` | Répond 204 à la vérification de Render, sans appeler Strapi |
+| `app/robots.ts`, `app/sitemap.ts` | `/robots.txt` et `/sitemap.xml`, calculés à chaque demande |
 | `app/not-found.tsx`, `app/error.tsx` | Page introuvable, page en erreur |
 | `proxy.ts` | Répond 404 à une adresse mal encodée, avant Next.js |
 | `lib/strapi.ts` | Le seul fichier qui appelle Strapi |
@@ -37,7 +40,8 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 | `lib/lieu.ts` | La même chose pour un lieu et ses sections |
 | `lib/contenu.ts` | Ce que les types de page partagent : images, blocs, référencement |
 | `lib/sommaire.ts` | Sommaire d'un article, ancres de ses h2, temps de lecture |
-| `lib/lien.ts` | Refuse les liens dangereux saisis dans Strapi |
+| `lib/site.ts` | Nom et adresse du site, ouverture à l'indexation |
+| `lib/lien.ts` | Refuse les liens dangereux saisis dans Strapi, lit l'alias d'une page |
 | `lib/gardes.ts` | Vérifications de forme partagées |
 | `components/liens.ts` | Liens fixes du site, d'après le plan du site, et téléphone |
 | `components/Bloc.tsx` | Choisit le composant de chaque bloc : texte riche, image, citation |
@@ -45,6 +49,7 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 | `components/SommaireDArticle.tsx` | Le sommaire, à côté du texte ou replié au-dessus |
 | `components/BandeDeContact.tsx` | La bande qui conclut un article ou un lieu : titre, texte, bouton, téléphone |
 | `components/BoutonDeLien.tsx`, `components/Telephone.tsx` | Un lien fixe en bouton, le lien du téléphone : communs à l'article et au lieu |
+| `components/DonneesStructurees.tsx` | Le JSON-LD préparé par Strapi, dans la page d'un lieu |
 | `components/Lieu.tsx` | La page d'un lieu ; un composant par section (`Section*.tsx`, et `BandeDeContact.tsx` pour « Formulaire ») |
 
 ## Comment une page est lue
@@ -66,6 +71,19 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 - Le texte riche est rendu à partir de sa structure, jamais comme du HTML.
 - Avec un Strapi local, les images ne s'affichent qu'avec `npm run dev` : Next.js refuse les adresses locales, et `next.config.ts` ne l'autorise qu'en développement.
 
+## Référencement
+
+Chaque page donne son titre (suivi de « | Urban Station »), sa description, son adresse canonique, sans les paramètres, et ses balises de partage Open Graph et Twitter. Les textes et l'image de partage viennent du bloc SEO de Strapi. La page d'un lieu porte aussi les données structurées (JSON-LD) que Strapi a calculées.
+
+`/sitemap.xml` liste tous les articles et lieux publiés. Si Strapi ne répond pas, il répond 500 : un plan vide ferait croire que les pages ont disparu.
+
+Tant que `INDEXATION` ne vaut pas `oui`, chaque page porte `noindex, nofollow` et `/robots.txt` interdit tout. Au lancement, dans Render, service `urban-station-site` > **Environment** :
+
+1. mettre le nom de domaine définitif dans `SITE_URL` (dans `../render.yaml`, sinon le Blueprint remettrait l'ancien, et aussi pour Strapi, qui l'écrit dans les données structurées) ;
+2. ajouter `INDEXATION` = `oui`, puis enregistrer et redéployer ;
+3. réenregistrer chaque lieu dans Strapi : ses données structurées sont gardées en base, avec l'ancienne adresse, et ne sont recalculées qu'à l'enregistrement ;
+4. vérifier `/robots.txt`, `/sitemap.xml` et la balise `robots` d'une page. Une page introuvable reste en `noindex`.
+
 ## Hébergement
 
 Le site est sur Render, à côté de Strapi : service `urban-station-site` de `../render.yaml`, à l'adresse <https://urban-station-site.onrender.com>. Chaque commit sur `main` qui touche `web/` le redéploie, si les vérifications de GitHub passent.
@@ -79,7 +97,7 @@ Le site est sur Render, à côté de Strapi : service `urban-station-site` de `.
 
 Render vérifie `/sante`, qui répond 204 même si Strapi est arrêté ou si le jeton manque : une vérification réussie ne dit rien des pages.
 
-Les moteurs de recherche restent écartés (`robots: noindex`, dans `app/layout.tsx`) jusqu'au lancement.
+Les moteurs de recherche restent écartés jusqu'au lancement : voir « Référencement ».
 
 ## Tests
 

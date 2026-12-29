@@ -79,3 +79,7 @@ services:
       # Jeton en lecture seule, avec une date d'expiration : saisi à la main dans Render, jamais ici
       - key: STRAPI_JETON
         sync: false
+      # Adresse publique du site : à remplacer par le nom de domaine définitif.
+      # INDEXATION est absente exprès : sans elle, les moteurs de recherche restent écartés (web/README.md, « Référencement »)
+      - key: SITE_URL
+        value: https://urban-station-site.onrender.com
