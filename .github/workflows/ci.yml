@@ -35,7 +35,8 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      # Échoue tant que Strapi n'est pas en 5.68 (mise à jour à part) ; deviendra bloquant ensuite
+      # Échoue à cause de dépendances de Strapi lui-même (axios, zod, react-router, domutils), que la version 5.68,
+      # la dernière au 2026-12-29, ne corrige pas. Deviendra bloquant quand une version de Strapi les corrigera
       - run: npm audit --omit=dev --audit-level=high
         continue-on-error: true
 

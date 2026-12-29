@@ -41,7 +41,7 @@ npm audit --omit=dev --audit-level=high
 - **The linter passes with warnings from the existing code**, `any` first. New code adds none, and a rule is not
   lowered in `biome.json` to make a change pass.
 - **CI runs the same commands** on each pull request and each push to `main`: `.github/workflows/ci.yml` at the
-  repository root. Its `npm audit` step does not block until Strapi 5.68 is in.
+  repository root. Its `npm audit` step does not block: see check 6 below.
 - **The scripts of `scripts/` need Strapi stopped**, except `blog:extraire`.
 - **Local start:** `./start.sh` at the repository root, or `npm run develop` in `cms/`. When the developer's own
   tooling manages the server, an agent does not start a long-running one in its own shell: it asks for a start.
@@ -190,7 +190,8 @@ Run them from `cms/`, after `npm ci`, and report the result of each one, includi
    checks it, then deletes it, without any call to an outside service. Pass: the last line says `0 échec(s)`,
    exit code 0. Never run it against anything but a local database.
 6. **Dependencies:** `npm audit --omit=dev --audit-level=high`. Pass: exit code 0. Lower severities may be listed.
-   It fails on 2026-12-23, until the move to Strapi 5.68.
+   It fails on 2026-12-29 because of dependencies of Strapi itself (axios, zod, react-router, domutils). Strapi
+   5.68, the latest version, does not fix them: we stay on 5.67 and try again at the next Strapi release.
 7. **Permission probe**, for a change to a route or a right that no test covers, with Strapi running locally. Call
    the route as a role that may and as one that may not, and report both status codes:
 
