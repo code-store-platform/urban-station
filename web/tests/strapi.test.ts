@@ -83,6 +83,20 @@ describe('une page trouvée', () => {
     expect(parametres.map(([, valeur]) => valeur)).not.toContain('*');
   });
 
+  it('demande un par un les champs de l’appel à l’action, de la vidéo et de la galerie', async () => {
+    simulerStrapi(ALIAS, { data: [ARTICLE] });
+    await lireLaPage(CHEMIN);
+    const parametres = [...(appels()[1]?.url.searchParams ?? [])];
+    const duBloc = (nom: string) => parametres.filter(([cle]) => cle.startsWith(`populate[contenu][on][blocs.${nom}]`)).map(([cle, valeur]) => [cle.replace(/^.*?\[on\]\[[^\]]+\]/, ''), valeur]);
+    expect(duBloc('appel-a-l-action')).toEqual([['[fields][0]', 'titre'], ['[fields][1]', 'texte'], ['[fields][2]', 'libelleBouton'], ['[fields][3]', 'lien']]);
+    expect(duBloc('video')).toEqual([['[fields][0]', 'url'], ['[fields][1]', 'legende'], ['[populate][fichier][fields][0]', 'url'], ['[populate][fichier][fields][1]', 'mime']]);
+    expect(duBloc('galerie')).toEqual([
+      ['[fields][0]', 'legende'],
+      ...['url', 'alternativeText', 'width', 'height', 'mime'].map((champ, rang) => [`[populate][medias][fields][${rang}]`, champ]),
+    ]);
+    expect(parametres.map(([, valeur]) => valeur)).not.toContain('*');
+  });
+
   it("envoie le jeton dans l'en-tête Authorization, à Strapi seulement, sans demander de brouillon", async () => {
     simulerStrapi(ALIAS, { data: [ARTICLE] });
     await lireLaPage(CHEMIN);

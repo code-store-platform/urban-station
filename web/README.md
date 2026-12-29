@@ -46,9 +46,11 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 | `lib/sommaire.ts` | Sommaire d'un article, ancres de ses h2, temps de lecture |
 | `lib/site.ts` | Nom et adresse du site, ouverture à l'indexation |
 | `lib/lien.ts` | Refuse les liens dangereux saisis dans Strapi, lit l'alias d'une page |
+| `lib/video.ts` | Reconnaît une vidéo YouTube ou Vimeo, construit l'adresse de son lecteur et de sa page |
 | `lib/gardes.ts` | Vérifications de forme partagées |
 | `components/liens.ts` | Liens fixes du site, d'après le plan du site, et téléphone |
-| `components/Bloc.tsx` | Choisit le composant de chaque bloc : texte riche, image, citation |
+| `components/Bloc.tsx` | Choisit le composant de chaque bloc : texte riche, image, citation, appel à l'action, vidéo, galerie |
+| `components/LecteurVideo.tsx` | Le cadre d'une vidéo YouTube ou Vimeo : le lecteur ne se charge qu'au clic. Avec `app/error.tsx`, le seul composant exécuté dans le navigateur |
 | `components/Article.tsx` | La page d'un article : titre et couverture en pleine largeur, puis le texte à côté du sommaire et du contact, et la bande de contact |
 | `components/Geo.tsx` | Le résumé au-dessus du texte d'un article ; après lui, les points à retenir, les questions et les sources |
 | `components/SommaireDArticle.tsx` | Le sommaire, à côté du texte ou replié au-dessus |
@@ -70,6 +72,9 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 - Une partie vide du composant `geo` n'est pas affichée. « Mis à jour le » n'apparaît que si `dateMiseAJour` suit `datePublication`.
 - L'ancre d'un titre vient de son texte : changer le titre change l'adresse de la partie.
 - Dans le texte d'un article, les titres de partie, les images et les citations ont la largeur du texte. Une image n'est jamais recadrée ni affichée plus large que son original : plus étroite que le texte, ou verticale, elle est centrée sur un fond gris. La couverture, elle, remplit toujours la grille.
+- Une vidéo : le fichier de la médiathèque passe avant l'adresse. Rien ne vient de YouTube ni de Vimeo avant le clic. Toute autre adresse en http ou https, une vidéo Vimeo à clé comprise, devient un lien ; une adresse sans « https:// » n'affiche rien.
+- Une galerie n'affiche que ses images, pas ses vidéos : une seule comme un bloc Image, deux côte à côte, plus dans une bande qui défile.
+- Un appel à l'action sans lien valable garde sa carte, sans bouton ; sans titre ni texte, seul le bouton reste.
 - La partie en cours est mise en valeur en CSS seulement. Un navigateur qui ne connaît pas `:target-current` affiche le sommaire sans elle.
 - `npm run build` affiche un avertissement, « 'target-current' is not recognized as a valid pseudo-class » : l'analyseur CSS de Next.js 16.5 ne connaît pas encore cette pseudo-classe. La règle est livrée telle quelle, il n'y a rien à corriger.
 - Rien n'est gardé en cache : une publication est visible aussitôt.

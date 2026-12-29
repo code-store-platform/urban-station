@@ -108,6 +108,16 @@
   margin-top: 12px;
 }
 
+/* Fichier, lecteur ou attente d'une vidéo : même place, donc rien ne bouge au clic */
+:where(.cadreVideo) {
+  aspect-ratio: 16 / 9;
+  background: var(--bleu);
+  border: 0;
+  border-radius: var(--rayon);
+  display: block;
+  width: 100%;
+}
+
 @media (hover: hover) {
   .fond-sombre :global(.bouton):hover {
     background: white;

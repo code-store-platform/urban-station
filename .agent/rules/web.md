@@ -57,6 +57,7 @@ lib/sommaire.ts         table of contents of an article, anchors of its h2, read
 lib/contenu.ts          what page types share: images, blocks, SEO fields
 lib/site.ts             address of the site (SITE_URL), and the only reader of INDEXATION
 lib/lien.ts             the only check of a link typed in Strapi, and the Webtools alias of a content
+lib/video.ts            recognises a YouTube or Vimeo video, and builds the addresses of its player and page
 lib/gardes.ts           shared type guards
 tests/                  Jest tests (*.test.ts, *.test.tsx)
 ```
@@ -90,7 +91,10 @@ tests/                  Jest tests (*.test.ts, *.test.tsx)
 - **An unknown block or node renders nothing and does not break the page.** A new block is a case in `lireUnBloc`
   (`lib/contenu.ts`) and in `components/Bloc.tsx`; a new section of a lieu is a case in `lireUneSection`
   (`lib/lieu.ts`) and in `components/Lieu.tsx`.
-- **Components are server components.** `'use client'` needs a reason; today only `app/error.tsx` has one.
+- **Components are server components.** `'use client'` needs a reason; today only `app/error.tsx` and
+  `components/LecteurVideo.tsx` have one.
+- **Nothing loads from YouTube or Vimeo before the visitor's click**: no iframe, image, script or preconnect. The
+  address of the player is built from the id read by `lib/video.ts`, never from the text typed in Strapi.
 - **Strapi images go through `next/image`**, from `/uploads/` of `STRAPI_URL` only. `dangerouslyAllowLocalIP` stays
   limited to development: elsewhere it opens the internal network.
 - **`INDEXATION=oui` opens the site to search engines, at launch and not before.** `estIndexable` (`lib/site.ts`) drives
@@ -100,8 +104,8 @@ tests/                  Jest tests (*.test.ts, *.test.tsx)
 
 - **A component's styles are in its own `X.module.css`**, media queries included. What several components share is one
   class of `components/commun.module.css`, taken with `composes` or set on the element, never a list of selectors.
-- **Global class names are hooks: `bouton`, `texte-riche`, `bloc-image`, `bloc-citation`, `symbole`, `telephone`.** A
-  parent adjusts what it contains under its own class, with `:global(.bouton)`, never through the tag or the structure
+- **Global class names are hooks: `bouton`, `texte-riche`, `bloc-image`, `bloc-citation`, `bloc-appel`,
+  `bloc-video`, `bloc-galerie`, `symbole`, `telephone`.** A parent adjusts what it contains under its own class, with `:global(.bouton)`, never through the tag or the structure
   of the child. The only other one is `evitement`, the skip link of the layout.
 - **The result never depends on the order of the CSS files.** Next.js does not guarantee it: after a client navigation,
   `commun.module.css` can come after the component modules. So the shared rules have no weight, with `:where(...)`,

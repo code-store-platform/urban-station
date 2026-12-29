@@ -1,0 +1,50 @@
+/* Rose : le gris est pris par « En bref » et la carte de contact, le bleu par la bande finale */
+.carte {
+  align-items: flex-start;
+  background: var(--rose);
+  border-radius: var(--petit-rayon);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+  overflow-wrap: anywhere;
+  padding: clamp(22px, 2.4vw, 44px);
+}
+
+.titre {
+  font: 900 clamp(21px, 1.9vw, 34px)/1.15 var(--titres);
+  letter-spacing: -0.033em;
+  text-wrap: balance;
+}
+
+/* La taille du texte autour : celle de l'article, ou celle du texte d'un lieu */
+.texte {
+  font: 400 var(--corps, clamp(17px, 1.332vw, 19px))/1.5 var(--texte);
+  text-wrap: pretty;
+  white-space: pre-line;
+}
+
+/* Un libellé long passe à la ligne au lieu de sortir de l'écran. Deux classes de plus : la page d'un lieu fixe la hauteur de ses boutons */
+:is(.carte, .seul):global(.bloc-appel) :global(.bouton) {
+  height: auto;
+  max-width: 100%;
+  min-height: clamp(48px, 3.8889vw, 66px);
+  padding-block: 12px;
+  text-align: center;
+  white-space: normal;
+}
+
+:is(.titre, .texte) + :global(.bouton) {
+  margin-top: 0.5em;
+}
+
+/* Sur le rose, le contour jade ne se voit pas (contraste 1,4) */
+.carte :focus-visible {
+  outline-color: var(--bleu);
+}
+
+@media (hover: hover) {
+  /* Le survol commun est rose : le bouton disparaîtrait sur la carte */
+  .carte :global(.bouton):hover {
+    background: white;
+  }
+}

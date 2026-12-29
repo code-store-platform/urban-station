@@ -1,0 +1,78 @@
+/* Le cadre grandit si l'avis ne tient pas (écran de 320 px, texte agrandi) */
+.attente {
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: space-between;
+  padding: clamp(14px, 2.2vw, 40px) clamp(18px, 2.4vw, 44px);
+  position: relative;
+}
+
+.hebergeur {
+  font: 700 clamp(14px, 1.15vw, 20px)/1.5 var(--titres);
+}
+
+.attente button {
+  align-items: center;
+  align-self: center;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  font: 700 clamp(17px, 1.7vw, 30px)/1.2 var(--titres);
+  gap: 0.7em;
+  letter-spacing: -0.02em;
+}
+
+/* Tout le cadre se clique */
+.attente button::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.attente button:focus-visible {
+  outline: none;
+}
+
+.attente button:focus-visible::after {
+  border: 3px solid var(--jade);
+  border-radius: calc(var(--rayon) - 8px);
+  inset: 8px;
+}
+
+.attente button span {
+  aspect-ratio: 1;
+  background: var(--rose);
+  border-radius: 50%;
+  display: grid;
+  flex: none;
+  place-items: center;
+  transition: background 0.22s;
+  width: clamp(48px, 5.6vw, 96px);
+}
+
+.attente svg {
+  fill: var(--bleu);
+  margin-left: 8%;
+  width: 38%;
+}
+
+.avis {
+  font: 400 clamp(13px, 1.05vw, 18px)/1.4 var(--texte);
+  text-wrap: pretty;
+}
+
+@media (hover: hover) {
+  .attente:hover button span {
+    background: white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attente button span {
+    transition: none;
+  }
+}

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { Bouton } from '@/lib/lieu';
+import type { Bouton } from '@/lib/contenu';
 
 /** Un bouton saisi dans Strapi : libellé et lien sont facultatifs, son lien est déjà contrôlé (lib/lien.ts). */
 export function BoutonSaisi({ bouton }: { bouton: Bouton | null }) {
