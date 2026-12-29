@@ -1,0 +1,133 @@
+/* Ce que plusieurs composants partagent. Chacun le reprend avec composes, ou pose la classe sur l'élément.
+   Next.js peut charger ce fichier après ceux des composants : avec :where(), qui ne pèse rien, leurs règles
+   passent toujours devant. Seules les règles sur .bouton gardent leur poids, pour passer devant globals.css. */
+
+/* Lieu et article */
+:where(.rythme) {
+  --section: clamp(94px, 10.416667vw, 198px);
+  --rayon: clamp(26px, 2.778vw, 58px);
+  --petit-rayon: clamp(18px, 1.667vw, 36px);
+}
+
+:where(.typographie :is(h1, h2)) {
+  font-weight: 900;
+  letter-spacing: -0.033em;
+  overflow-wrap: anywhere;
+}
+
+:where(.typographie h3) {
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.2333;
+}
+
+:where(.typographie :is(p, dd, li)) {
+  font-family: var(--texte);
+}
+
+.typographie :global(.bouton) {
+  flex: none;
+}
+
+.boutonsReduits :global(.bouton) {
+  font-size: clamp(14px, 1.015vw, 18px);
+  height: clamp(48px, 3.55222vw, 62px);
+  padding-inline: clamp(20px, 1.586vw, 28px);
+}
+
+:where(.fond-gris) {
+  background: var(--gris);
+}
+
+:where(.fond-sombre) {
+  background: var(--bleu);
+  color: white;
+}
+
+:where(.fond-accent) {
+  background: var(--rose);
+}
+
+.fond-sombre :global(.bouton) {
+  background: var(--rose);
+  color: var(--bleu);
+}
+
+:where(.titreEtSymbole) {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+:where(.deuxColonnes) {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--section) var(--marge);
+}
+
+:where(.colonne) {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 2.15674vw, 41px);
+}
+
+/* Après une section de couleur, l'espace du haut revient. Next.js garde le nom d'origine dans celui qu'il fabrique */
+[class*="fond-"]:not(.fond-clair) + .services {
+  padding-top: var(--section);
+}
+
+.services + .acces {
+  padding-top: 0;
+}
+
+:where(.grandTitre) {
+  font-weight: 900;
+  letter-spacing: -0.033em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Le texte s'aligne sur le bord droit de la couverture : l'espace libre passe entre le sommaire et lui */
+:where(.grilleDArticle) {
+  display: grid;
+  gap: 5%;
+  grid-template-columns: 31% minmax(0, var(--mesure));
+  justify-content: space-between;
+}
+
+:where(.petitTitre) {
+  font-size: clamp(16px, 1.32vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+:where(.legende) {
+  font: 400 14px/1.45 var(--texte);
+  margin-top: 12px;
+}
+
+@media (hover: hover) {
+  .fond-sombre :global(.bouton):hover {
+    background: white;
+  }
+}
+
+@media (max-width: 760px) {
+  :where(.rythme) {
+    --section: clamp(76px, 22.5641vw, 112px);
+    --rayon: 24px;
+  }
+
+  .typographie :global(.bouton) {
+    height: 49px;
+    padding-inline: 21px;
+  }
+
+  :where(.deuxColonnes) {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 44px;
+  }
+}

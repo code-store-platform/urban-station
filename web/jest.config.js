@@ -4,6 +4,8 @@ module.exports = {
   testMatch: ['<rootDir>/tests/**/*.test.{ts,tsx}'],
   modulePathIgnorePatterns: ['<rootDir>/.next/'],
   moduleNameMapper: {
+    // Avant « @/ » : la première règle qui convient l'emporte
+    '\\.css$': '<rootDir>/tests/css.js',
     '^@/(.*)$': '<rootDir>/$1',
     // Hors de Next.js, ce paquet lève une erreur dès son import
     '^server-only$': '<rootDir>/node_modules/server-only/empty.js',

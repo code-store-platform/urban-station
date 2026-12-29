@@ -1,0 +1,182 @@
+.pied {
+  background: var(--bleu);
+  color: white;
+  font: 400 clamp(14px, 1.11111vw, 20px)/1.5625 var(--texte);
+  letter-spacing: -0.008em;
+  padding: 0 var(--marge) 2.71vw;
+}
+
+.pied strong {
+  font: 700 clamp(16px, 1.38889vw, 26px)/1.3 var(--titres);
+  letter-spacing: -0.018em;
+}
+
+.haut,
+.bas {
+  align-items: flex-start;
+  border-top: 1px solid #ffffff73;
+  display: flex;
+  gap: 2vw;
+  justify-content: space-between;
+  padding-block: 4.72vw;
+}
+
+.marque {
+  width: 22%;
+}
+
+.filiale {
+  letter-spacing: -0.012em;
+  line-height: 1.4375;
+  max-width: 18.06vw;
+}
+
+.marque img {
+  margin-bottom: 1.46vw;
+  width: 12.56vw;
+}
+
+.menus {
+  column-gap: 3.54vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 42%;
+}
+
+.menus nav,
+.nouvelles {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.97222vw;
+}
+
+.nouvelles {
+  gap: 1.18vw;
+  width: 27%;
+}
+
+.nouvelles :global(.bouton) {
+  background: white;
+  color: var(--bleu);
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+}
+
+.bas {
+  align-items: center;
+  font-size: clamp(12px, 0.97222vw, 17px);
+  padding-bottom: 0;
+}
+
+.bas nav {
+  display: flex;
+  gap: 2.08333vw;
+}
+
+@media (hover: hover) {
+  /* Sans cela, le fond blanc ci-dessus l'emporterait sur celui du survol, dans globals.css */
+  .nouvelles :global(.bouton):hover {
+    background: var(--rose);
+  }
+
+  .pied a:not(:global(.bouton)):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1120px) {
+  .filiale {
+    max-width: 100%;
+  }
+
+  .menus {
+    column-gap: 2vw;
+    width: 43%;
+  }
+
+  .nouvelles {
+    width: 29%;
+  }
+
+  .nouvelles :global(.bouton) {
+    font-size: 13px;
+    padding-inline: 14px;
+  }
+
+  .bas {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .bas nav {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .pied {
+    font-size: 14px;
+    line-height: 22px;
+    padding-bottom: 31px;
+  }
+
+  .pied strong {
+    font-size: 17px;
+  }
+
+  .haut,
+  .bas {
+    flex-direction: column;
+    gap: 42px;
+    padding-block: 42px;
+  }
+
+  .marque,
+  .menus,
+  .nouvelles {
+    width: 100%;
+  }
+
+  .marque img {
+    margin-bottom: 16px;
+    width: 130px;
+  }
+
+  .filiale {
+    max-width: 265px;
+  }
+
+  .menus {
+    column-gap: 16px;
+  }
+
+  .menus nav {
+    gap: 13px;
+  }
+
+  .nouvelles {
+    gap: 18px;
+  }
+
+  .nouvelles :global(.bouton) {
+    height: 49px;
+    padding-inline: 21px;
+  }
+
+  .bas {
+    align-items: flex-start;
+    font-size: 13px;
+    gap: 15px;
+    padding-bottom: 0;
+  }
+
+  .bas nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

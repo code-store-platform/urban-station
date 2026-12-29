@@ -2,12 +2,14 @@
 import type { Geo } from '@/lib/article';
 import { A_RETENIR, QUESTIONS } from '@/lib/sommaire';
 import { composerUnTitre, espacesInsecables } from '@/lib/typographie';
+import commun from './commun.module.css';
+import styles from './Geo.module.css';
 
 /** Au-dessus du texte. */
 export function EnBref({ resume }: Pick<Geo, 'resume'>) {
   if (resume === null) return null;
   return (
-    <section className="geo-bref">
+    <section className={styles.bref}>
       <h2>En bref</h2>
       <p>{espacesInsecables(resume)}</p>
     </section>
@@ -18,11 +20,11 @@ export function EnBref({ resume }: Pick<Geo, 'resume'>) {
 export function FinDArticle({ geo: { pointsCles, faq, sources } }: { geo: Geo }) {
   if (pointsCles.length + faq.length + sources.length === 0) return null;
   return (
-    <div className="geo-fin">
+    <div className={styles.fin}>
       {pointsCles.length > 0 && (
-        <section className="geo-rang">
-          <h2 id={A_RETENIR.ancre}>{A_RETENIR.titre}</h2>
-          <ul className="geo-points">
+        <section className={styles.rang}>
+          <h2 id={A_RETENIR.ancre} className={commun.grandTitre}>{A_RETENIR.titre}</h2>
+          <ul className={styles.points}>
             {pointsCles.map((texte) => (
               <li key={texte}>{espacesInsecables(texte)}</li>
             ))}
@@ -30,9 +32,9 @@ export function FinDArticle({ geo: { pointsCles, faq, sources } }: { geo: Geo })
         </section>
       )}
       {faq.length > 0 && (
-        <section className="geo-rang">
-          <h2 id={QUESTIONS.ancre}>{QUESTIONS.titre}</h2>
-          <div className="geo-questions">
+        <section className={styles.rang}>
+          <h2 id={QUESTIONS.ancre} className={commun.grandTitre}>{QUESTIONS.titre}</h2>
+          <div className={styles.questions}>
             {faq.map(({ question, reponse }) => (
               <div key={question}>
                 <h3>{composerUnTitre(question)}</h3>
@@ -43,8 +45,8 @@ export function FinDArticle({ geo: { pointsCles, faq, sources } }: { geo: Geo })
         </section>
       )}
       {sources.length > 0 && (
-        <section className="geo-rang geo-sources">
-          <h2>Sources</h2>
+        <section className={`${styles.rang} ${styles.sources}`}>
+          <h2 className={`${commun.grandTitre} ${commun.petitTitre}`}>Sources</h2>
           <ol>
             {sources.map(({ titre, lien, domaine }) => (
               <li key={titre}>

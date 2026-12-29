@@ -1,5 +1,7 @@
 import type { Sommaire } from '@/lib/sommaire';
 import { composerUnTitre } from '@/lib/typographie';
+import commun from './commun.module.css';
+import styles from './SommaireDArticle.module.css';
 
 const TITRE = 'Dans cet article';
 
@@ -16,15 +18,15 @@ export function SommaireDArticle({ sommaire, replie = false }: { sommaire: Somma
     </ol>
   );
   return replie ? (
-    <nav className="sommaire-replie" aria-label={TITRE}>
+    <nav className={styles.replie} aria-label={TITRE}>
       <details>
         <summary>{TITRE}</summary>
         {liens}
       </details>
     </nav>
   ) : (
-    <nav className="sommaire" aria-label={TITRE}>
-      <p>{TITRE}</p>
+    <nav className={styles.sommaire} aria-label={TITRE}>
+      <p className={commun.petitTitre}>{TITRE}</p>
       {liens}
     </nav>
   );

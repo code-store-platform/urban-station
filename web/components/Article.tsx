@@ -9,6 +9,8 @@ import { CONTACT } from './liens';
 import { Photo } from './Photo';
 import { SommaireDArticle } from './SommaireDArticle';
 import { Telephone } from './Telephone';
+import commun from './commun.module.css';
+import styles from './Article.module.css';
 
 // Strapi donne un jour sans heure : en UTC, il ne change pas avec le fuseau du serveur
 const DATE_LONGUE = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' });
@@ -23,23 +25,23 @@ export function Article({ article }: { article: ContenuDArticle }) {
   const dateOuDuree = datePublication !== null || minutes !== null;
   return (
     <>
-      <article className="article">
-        <header className="article-tete">
+      <article className={styles.article}>
+        <header className={styles.tete}>
           <div>
             {rubriques.length > 0 && (
-              <ul className="article-rubriques" aria-label="Rubriques">
+              <ul className={styles.rubriques} aria-label="Rubriques">
                 {rubriques.map((nom) => (
                   <li key={nom}>{nom}</li>
                 ))}
               </ul>
             )}
-            <h1>{composerUnTitre(titre)}</h1>
+            <h1 className={commun.grandTitre}>{composerUnTitre(titre)}</h1>
           </div>
           {(sousTitre || dateOuDuree) && (
             <div>
-              {sousTitre && <p className="article-sous-titre">{espacesInsecables(sousTitre)}</p>}
+              {sousTitre && <p className={styles.sousTitre}>{espacesInsecables(sousTitre)}</p>}
               {dateOuDuree && (
-                <p className="article-date">
+                <p className={styles.date}>
                   {datePublication && (
                     <span>
                       Publié le <Jour date={datePublication} />
@@ -57,12 +59,12 @@ export function Article({ article }: { article: ContenuDArticle }) {
           )}
         </header>
         {mediaPrincipal && (
-          <Photo className="article-media" image={mediaPrincipal} sizes="(max-width: 760px) 86vw, (max-width: 1120px) 88vw, 85vw" preload />
+          <Photo className={styles.media} image={mediaPrincipal} sizes="(max-width: 760px) 86vw, (max-width: 1120px) 88vw, 85vw" preload />
         )}
-        <div className="article-grille">
-          <div className="article-cote">
+        <div className={styles.grille}>
+          <div className={styles.cote}>
             <SommaireDArticle sommaire={sommaire} />
-            <div className="article-contact">
+            <div className={styles.contact}>
               <p>{espacesInsecables('Une visite, un devis ?')}</p>
               <BoutonDeLien lien={CONTACT} />
               <Telephone />
@@ -71,7 +73,7 @@ export function Article({ article }: { article: ContenuDArticle }) {
           <div>
             <EnBref resume={geo.resume} />
             <SommaireDArticle sommaire={sommaire} replie />
-            <div className="article-corps">
+            <div className={styles.corps}>
               {blocs.map((bloc) => (
                 <Bloc key={bloc.cle} bloc={bloc} sommaire={sommaire} sizes="(max-width: 760px) 86vw, (max-width: 820px) 88vw, (max-width: 1288px) 646px, (max-width: 1742px) 50.2vw, 874px" />
               ))}

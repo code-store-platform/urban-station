@@ -5,9 +5,8 @@ import { Lieu } from '@/components/Lieu';
 import { lireUnLieu } from '@/lib/lieu';
 import { appels, SITE, simulerStrapi } from './reseau';
 
-// Next.js remplace ces deux imports à la compilation
+// Next.js remplace cet import à la compilation
 jest.mock('next/font/local', () => () => ({ variable: '' }));
-jest.mock('@/app/globals.css', () => ({}));
 
 const STRAPI = 'http://strapi.test:1337';
 const IMAGE = { url: '/uploads/partage.jpg', alternativeText: 'La façade', width: 1200, height: 630, mime: 'image/jpeg' };

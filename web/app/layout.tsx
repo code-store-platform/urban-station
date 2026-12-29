@@ -1,10 +1,11 @@
+import './globals.css';
+import './texte-riche.css';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { EnTete } from '@/components/EnTete';
 import { PiedDePage } from '@/components/PiedDePage';
 import { NOM_DU_SITE } from '@/lib/site';
-import './globals.css';
 
 const montserrat = localFont({ src: './polices/Montserrat.ttf', weight: '100 900', variable: '--police-titres' });
 const inter = localFont({ src: './polices/Inter.ttf', weight: '100 900', variable: '--police-texte' });

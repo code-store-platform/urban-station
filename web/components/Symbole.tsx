@@ -1,3 +1,5 @@
+import styles from './Symbole.module.css';
+
 /** Symboles de la marque, repris du prototype. Décoratifs : la couleur est celle du texte. */
 const TRACES = {
   tulipe: {
@@ -15,7 +17,7 @@ const TRACES = {
 export function Symbole({ nom }: { nom: keyof typeof TRACES }) {
   const { cadre, trace } = TRACES[nom];
   return (
-    <svg className="symbole" viewBox={cadre} fill="currentColor" aria-hidden="true">
+    <svg className={`symbole ${styles.symbole}`} viewBox={cadre} fill="currentColor" aria-hidden="true">
       <path d={trace} />
     </svg>
   );

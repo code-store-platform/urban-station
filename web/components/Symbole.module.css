@@ -1,0 +1,5 @@
+.symbole {
+  aspect-ratio: 1;
+  flex: none;
+  width: var(--symbole);
+}

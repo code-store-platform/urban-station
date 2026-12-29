@@ -2,18 +2,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ListeDeLiens } from './ListeDeLiens';
 import { A_PROPOS, INFORMATIONS_LEGALES, NOS_LIEUX, NOUVEL_ONGLET, OFFRES } from './liens';
+import styles from './PiedDePage.module.css';
 
 export function PiedDePage() {
   return (
-    <footer className="pied">
-      <div className="pied-haut">
-        <div className="pied-marque">
+    <footer className={styles.pied}>
+      <div className={styles.haut}>
+        <div className={styles.marque}>
           <Link href="/">
             <Image src="/logo-clair.svg" alt="Urban Station, accueil" width={137} height={62} />
           </Link>
-          <p className="pied-filiale">Une marque de RATP Real Estate, filiale du groupe RATP.</p>
+          <p className={styles.filiale}>Une marque de RATP Real Estate, filiale du groupe RATP.</p>
         </div>
-        <div className="pied-menus">
+        <div className={styles.menus}>
           <nav aria-label="Nos offres">
             <strong>Nos offres</strong>
             <ListeDeLiens liens={[NOS_LIEUX, ...OFFRES]} />
@@ -26,7 +27,7 @@ export function PiedDePage() {
             </a>
           </nav>
         </div>
-        <div className="pied-nouvelles">
+        <div className={styles.nouvelles}>
           <strong>Les nouvelles de nos lieux</strong>
           <a className="bouton" href="https://urbanstation.fr/#newsletter-customer-email" {...NOUVEL_ONGLET}>
             S’abonner à la newsletter
@@ -36,7 +37,7 @@ export function PiedDePage() {
           </a>
         </div>
       </div>
-      <div className="pied-bas">
+      <div className={styles.bas}>
         <span>© Urban Station {new Date().getFullYear()}</span>
         <nav aria-label="Informations légales">
           <ListeDeLiens liens={INFORMATIONS_LEGALES} />
