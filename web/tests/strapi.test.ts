@@ -11,6 +11,13 @@ const ARTICLE = {
   mediaPrincipal: IMAGE,
   rubriques: [{ nom: 'Bureaux' }],
   seo: { metaTitre: 'Titre SEO', metaDescription: 'Description SEO' },
+  geo: {
+    resume: 'En deux mots.',
+    pointsCles: [{ texte: 'Un point.' }],
+    faq: [{ question: 'Où ?', reponse: 'Ici.' }],
+    sources: [{ titre: 'Une étude', url: 'https://www.etude.test/a' }],
+    dateMiseAJour: '2026-12-12',
+  },
   contenu: [
     { __component: 'blocs.texte-riche', texte: [{ type: 'paragraph', children: [] }] },
     { __component: 'blocs.inconnu' },
@@ -40,6 +47,13 @@ describe('une page trouvée', () => {
       metaTitre: 'Titre SEO',
       metaDescription: 'Description SEO',
       imagePartage: null,
+      dateMiseAJour: '2026-12-12',
+      geo: {
+        resume: 'En deux mots.',
+        pointsCles: ['Un point.'],
+        faq: [{ question: 'Où ?', reponse: 'Ici.' }],
+        sources: [{ titre: 'Une étude', lien: { href: 'https://www.etude.test/a', rel: 'noopener noreferrer' }, domaine: 'etude.test' }],
+      },
       blocs: [
         { type: 'texte-riche', cle: '0', noeuds: [{ type: 'paragraph', children: [] }] },
         { type: 'image', cle: '2', image, legende: null },
@@ -51,6 +65,22 @@ describe('une page trouvée', () => {
     expect(alias?.url.searchParams.get('filters[url_path][$eq]')).toBe(CHEMIN);
     expect(article?.url.pathname).toBe('/api/articles');
     expect(article?.url.searchParams.get('filters[url_alias][url_path][$eq]')).toBe(CHEMIN);
+  });
+
+  it('demande un par un les champs du composant geo, sans jamais tout demander', async () => {
+    simulerStrapi(ALIAS, { data: [ARTICLE] });
+    await lireLaPage(CHEMIN);
+    const parametres = [...(appels()[1]?.url.searchParams ?? [])];
+    expect(parametres.filter(([nom]) => nom.startsWith('populate[geo]'))).toEqual([
+      ['populate[geo][fields][0]', 'resume'],
+      ['populate[geo][fields][1]', 'dateMiseAJour'],
+      ['populate[geo][populate][pointsCles][fields][0]', 'texte'],
+      ['populate[geo][populate][faq][fields][0]', 'question'],
+      ['populate[geo][populate][faq][fields][1]', 'reponse'],
+      ['populate[geo][populate][sources][fields][0]', 'titre'],
+      ['populate[geo][populate][sources][fields][1]', 'url'],
+    ]);
+    expect(parametres.map(([, valeur]) => valeur)).not.toContain('*');
   });
 
   it("envoie le jeton dans l'en-tête Authorization, à Strapi seulement, sans demander de brouillon", async () => {
@@ -80,6 +110,8 @@ describe('une page trouvée', () => {
       metaTitre: null,
       metaDescription: null,
       imagePartage: null,
+      dateMiseAJour: null,
+      geo: { resume: null, pointsCles: [], faq: [], sources: [] },
       blocs: [],
     });
   });

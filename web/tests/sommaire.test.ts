@@ -60,6 +60,16 @@ describe('le sommaire', () => {
     expect(ancres('Contenu')).toEqual(['contenu-2']);
   });
 
+  it('se termine par les parties qui suivent le texte, dont l’ancre est réservée', () => {
+    const partie = { ancre: 'a-retenir', titre: 'À retenir' };
+    expect([...lireLeSommaire([blocDeTexte(h2('À retenir'), h2('???'))], [partie]).values()]).toEqual([
+      { ancre: 'a-retenir-2', titre: 'À retenir' },
+      { ancre: 'section-2', titre: '???' },
+      partie,
+    ]);
+    expect(ancres('À retenir')).toEqual(['a-retenir']);
+  });
+
   it('écarte un titre vide, et donne une ancre de secours à un titre sans lettre', () => {
     expect(lire(blocDeTexte(h2('Un'), h2(''), h2('  '), titre(2), h2('Deux'), h2('???')))).toEqual([
       { ancre: 'un', titre: 'Un' },

@@ -46,6 +46,7 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 | `components/liens.ts` | Liens fixes du site, d'après le plan du site, et téléphone |
 | `components/Bloc.tsx` | Choisit le composant de chaque bloc : texte riche, image, citation |
 | `components/Article.tsx` | La page d'un article : titre et couverture en pleine largeur, puis le texte à côté du sommaire et du contact, et la bande de contact |
+| `components/Geo.tsx` | Le résumé au-dessus du texte d'un article ; après lui, les points à retenir, les questions et les sources |
 | `components/SommaireDArticle.tsx` | Le sommaire, à côté du texte ou replié au-dessus |
 | `components/BandeDeContact.tsx` | La bande qui conclut un article ou un lieu : titre, texte, bouton, téléphone |
 | `components/BoutonDeLien.tsx`, `components/Telephone.tsx` | Un lien fixe en bouton, le lien du téléphone : communs à l'article et au lieu |
@@ -61,7 +62,8 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 
 - Une adresse inconnue, un type que le site ne sait pas afficher ou un brouillon répondent 404. Une panne de Strapi répond 500.
 - Sur la page d'un lieu, les services et les accès ne sont pas des sections de Strapi : ils s'affichent avant la première section « Sélection de lieux » ou « Formulaire ». Une section que le site ne connaît pas n'affiche rien.
-- Le sommaire d'un article vient des titres de niveau 2 de son texte : rien n'est à saisir dans Strapi. Sans titre de ce niveau, il disparaît. À 960 pixels de large ou moins, il est replié au-dessus du texte et le bloc de contact à côté du texte est masqué : la bande « On en parle ? », en fin d'article à toutes les largeurs, prend le relais. Ses textes sont dans `components/Article.tsx`, pas dans Strapi.
+- Le sommaire d'un article vient des titres de niveau 2 de son texte : rien n'est à saisir dans Strapi. « À retenir » et « Questions fréquentes » s'y ajoutent quand le composant `geo` de l'article les remplit. Sans aucune entrée, il disparaît. À 960 pixels de large ou moins, il est replié au-dessus du texte et le bloc de contact à côté du texte est masqué : la bande « On en parle ? », en fin d'article à toutes les largeurs, prend le relais. Ses textes sont dans `components/Article.tsx`, pas dans Strapi.
+- Une partie vide du composant `geo` n'est pas affichée. « Mis à jour le » n'apparaît que si `dateMiseAJour` suit `datePublication`.
 - L'ancre d'un titre vient de son texte : changer le titre change l'adresse de la partie.
 - Dans le texte d'un article, les titres de partie, les images et les citations ont la largeur du texte. Une image n'est jamais recadrée ni affichée plus large que son original : plus étroite que le texte, ou verticale, elle est centrée sur un fond gris. La couverture, elle, remplit toujours la grille.
 - La partie en cours est mise en valeur en CSS seulement. Un navigateur qui ne connaît pas `:target-current` affiche le sommaire sans elle.
