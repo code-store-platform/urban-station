@@ -1,6 +1,6 @@
 /** Un lieu tel que le site l'affiche, lu champ par champ dans la réponse de Strapi. */
 import { type Bloc, type Bouton, CHAMPS_IMAGE, champs, type Image, lireLeReferencement, lireUnBloc, lireUnBouton, lireUneImage, PARAMETRES_COMMUNS, type Referencement } from './contenu';
-import { estUnObjet, lireChaque, lireLesNoms, lireUneListe, lireUnTexte } from './gardes';
+import { estUnObjet, lireChaque, lireLesNoms, lireUneDate, lireUneListe, lireUnTexte } from './gardes';
 import { type LienSaisi, lireLAlias, lireUnLien } from './lien';
 
 const FONDS = ['clair', 'gris', 'sombre', 'accent'] as const;
@@ -13,12 +13,28 @@ export type Ligne = { nom: string; numero: string | null; couleur: string | null
 /** Une station desservie par le métro et le RER donne deux dessertes. */
 export type Desserte = { station: string; transport: Transport; lignes: Ligne[] };
 export type Carte = { image: Image | null; titre: string; texte: string | null; bouton: Bouton | null };
+export type Chiffre = { valeur: string; unite: string | null; libelle: string };
+export type Argument = { icone: Image | null; titre: string; texte: string | null };
+export type Temoignage = {
+  citation: string;
+  auteur: string;
+  fonction: string | null;
+  entreprise: string | null;
+  /** De 1 à 5. */
+  note: number | null;
+  date: string | null;
+  photo: Image | null;
+  logo: Image | null;
+};
 export type LieuChoisi = { nom: string; adresse: Adresse | null; image: Image | null; rubriques: string[]; lien: LienSaisi };
 
 export type Section =
   | Bloc
   | { type: 'texte-image'; cle: string; noeuds: unknown[]; image: Image | null; bouton: Bouton | null }
   | { type: 'cartes'; cle: string; titre: string | null; fond: Fond; colonnes: number; cartes: Carte[] }
+  | { type: 'chiffres-cles'; cle: string; titre: string | null; fond: Fond; chiffres: Chiffre[] }
+  | { type: 'arguments'; cle: string; titre: string | null; fond: Fond; arguments: Argument[] }
+  | { type: 'temoignages'; cle: string; titre: string | null; fond: Fond; temoignages: Temoignage[] }
   | { type: 'selection-lieux'; cle: string; titre: string | null; fond: Fond; lieux: LieuChoisi[] }
   | { type: 'formulaire'; cle: string; titre: string | null; texte: string | null };
 
@@ -45,6 +61,7 @@ export type Lieu = Referencement & {
 
 const CHAMPS_ADRESSE = ['rue', 'codePostal', 'ville'];
 const section = (nom: string) => `populate[contenu][on][sections.${nom}]`;
+const TEMOIGNAGES = `${section('temoignages')}[populate][temoignages]`;
 const LIEUX_CHOISIS = `${section('selection-lieux')}[populate][lieux]`;
 
 /** Champs demandés à Strapi : seulement ceux que lit lireUnLieu. */
@@ -69,6 +86,16 @@ export const PARAMETRES_LIEU: [string, string][] = [
   ...champs(`${section('cartes')}[fields]`, ['titre', 'fond', 'colonnes']),
   ...champs(`${section('cartes')}[populate][cartes][fields]`, ['titre', 'texte', 'libelleBouton', 'lien']),
   ...champs(`${section('cartes')}[populate][cartes][populate][image][fields]`, CHAMPS_IMAGE),
+  ...champs(`${section('chiffres-cles')}[fields]`, ['titre', 'fond']),
+  // Sans « source » : privée dans Strapi, l'API ne la donne pas
+  ...champs(`${section('chiffres-cles')}[populate][chiffres][fields]`, ['valeur', 'unite', 'libelle']),
+  ...champs(`${section('arguments')}[fields]`, ['titre', 'fond']),
+  ...champs(`${section('arguments')}[populate][arguments][fields]`, ['titre', 'texte']),
+  ...champs(`${section('arguments')}[populate][arguments][populate][icone][fields]`, CHAMPS_IMAGE),
+  ...champs(`${section('temoignages')}[fields]`, ['titre', 'fond']),
+  ...champs(`${TEMOIGNAGES}[fields]`, ['citation', 'auteur', 'fonction', 'entreprise', 'note', 'dateTemoignage', 'accordPublication']),
+  ...champs(`${TEMOIGNAGES}[populate][photo][fields]`, CHAMPS_IMAGE),
+  ...champs(`${TEMOIGNAGES}[populate][logoEntreprise][fields]`, CHAMPS_IMAGE),
   ...champs(`${section('selection-lieux')}[fields]`, ['titre', 'fond']),
   ...champs(`${LIEUX_CHOISIS}[fields]`, ['nom']),
   ...champs(`${LIEUX_CHOISIS}[populate][adresse][fields]`, CHAMPS_ADRESSE),
@@ -97,6 +124,32 @@ function lireUneCarte(brut: Record<string, unknown>, adresseDeStrapi: string): C
   return titre === null
     ? null
     : { titre, texte: lireUnTexte(brut.texte), image: lireUneImage(brut.image, adresseDeStrapi), bouton: lireUnBouton(brut) };
+}
+
+function lireUnChiffre(brut: Record<string, unknown>): Chiffre | null {
+  const [valeur, libelle] = [lireUnTexte(brut.valeur), lireUnTexte(brut.libelle)];
+  return valeur === null || libelle === null ? null : { valeur, unite: lireUnTexte(brut.unite), libelle };
+}
+
+function lireUnArgument(brut: Record<string, unknown>, adresseDeStrapi: string): Argument | null {
+  const titre = lireUnTexte(brut.titre);
+  return titre === null ? null : { titre, texte: lireUnTexte(brut.texte), icone: lireUneImage(brut.icone, adresseDeStrapi) };
+}
+
+/** Null sans l'accord de l'auteur : Strapi refuse déjà de publier un tel témoignage, le site vérifie à son tour. */
+function lireUnTemoignage(brut: Record<string, unknown>, adresseDeStrapi: string): Temoignage | null {
+  const [citation, auteur] = [lireUnTexte(brut.citation), lireUnTexte(brut.auteur)];
+  if (brut.accordPublication !== true || citation === null || auteur === null) return null;
+  return {
+    citation,
+    auteur,
+    fonction: lireUnTexte(brut.fonction),
+    entreprise: lireUnTexte(brut.entreprise),
+    note: [1, 2, 3, 4, 5].find((note) => note === brut.note) ?? null,
+    date: lireUneDate(brut.dateTemoignage),
+    photo: lireUneImage(brut.photo, adresseDeStrapi),
+    logo: lireUneImage(brut.logoEntreprise, adresseDeStrapi),
+  };
 }
 
 function lireUnLieuChoisi(brut: Record<string, unknown>, adresseDeStrapi: string): LieuChoisi | null {
@@ -128,6 +181,18 @@ function lireUneSection(brut: Record<string, unknown>, rang: number, adresseDeSt
       const cartes = lireChaque(brut.cartes, (carte) => lireUneCarte(carte, adresseDeStrapi));
       const colonnes = typeof brut.colonnes === 'number' ? Math.min(Math.max(Math.trunc(brut.colonnes), 2), 4) : 3;
       return cartes.length === 0 ? null : { type: 'cartes', cle, titre, fond: lireLeFond(brut.fond), colonnes, cartes };
+    }
+    case 'sections.chiffres-cles': {
+      const chiffres = lireChaque(brut.chiffres, lireUnChiffre);
+      return chiffres.length === 0 ? null : { type: 'chiffres-cles', cle, titre, fond: lireLeFond(brut.fond), chiffres };
+    }
+    case 'sections.arguments': {
+      const liste = lireChaque(brut.arguments, (argument) => lireUnArgument(argument, adresseDeStrapi));
+      return liste.length === 0 ? null : { type: 'arguments', cle, titre, fond: lireLeFond(brut.fond), arguments: liste };
+    }
+    case 'sections.temoignages': {
+      const temoignages = lireChaque(brut.temoignages, (temoignage) => lireUnTemoignage(temoignage, adresseDeStrapi));
+      return temoignages.length === 0 ? null : { type: 'temoignages', cle, titre, fond: lireLeFond(brut.fond), temoignages };
     }
     case 'sections.selection-lieux': {
       const lieux = lireChaque(brut.lieux, (lieu) => lireUnLieuChoisi(lieu, adresseDeStrapi));

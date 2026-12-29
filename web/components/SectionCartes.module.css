@@ -1,31 +1,5 @@
 .cartes {
-  padding: 9.028vw var(--marge);
-}
-
-.cartes h2 {
-  --symbole: min(5.97222vw, 104px);
-  font-size: min(6.18056vw, 120px);
-  gap: 2.5vw;
-  line-height: 1.07865;
-  margin-bottom: 5.556vw;
-  min-height: 6.875vw;
-}
-
-.cartes ul {
-  display: grid;
-  gap: 2.5vw;
-}
-
-.colonnes-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.colonnes-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.colonnes-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  composes: section from './commun.module.css';
 }
 
 .cartes img {
@@ -33,19 +7,6 @@
   border-radius: var(--coins);
   object-fit: cover;
   width: 100%;
-}
-
-/* Un seul coin arrondi, différent d'une carte à l'autre */
-.cartes ul > :nth-child(3n + 1) {
-  --coins: 0 var(--rayon) 0 0;
-}
-
-.cartes ul > :nth-child(3n + 2) {
-  --coins: 0 0 var(--rayon);
-}
-
-.cartes ul > :nth-child(3n) {
-  --coins: var(--rayon) 0 0;
 }
 
 .cartes h3 {
@@ -65,20 +26,8 @@
 }
 
 @media (max-width: 760px) {
-  .cartes {
-    padding-block: 72px;
-  }
-
-  .cartes h2 {
-    --symbole: min(14.87179vw, 85px);
-    font-size: min(10.85vw, 66px);
-    margin-bottom: 54px;
-    text-wrap: balance;
-  }
-
   .cartes ul {
     gap: 52px;
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .cartes img {

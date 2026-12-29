@@ -5,32 +5,12 @@
   object-fit: scale-down;
 }
 
-/* Même hauteur pour toutes, chacune à sa largeur. La bande va jusqu'au bord droit de l'écran, sauf si la page fixe --debord */
+/* Même hauteur pour toutes, chacune à sa largeur */
 .bande {
   --haut: clamp(200px, 27vw, 460px);
+  composes: bande from './commun.module.css';
   display: flex;
   gap: clamp(8px, 0.9vw, 16px);
-  margin-right: calc(-1 * var(--debord, var(--marge)));
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  padding: 0 var(--debord, var(--marge)) 14px 0;
-  scroll-snap-type: x proximity;
-}
-
-/* Toujours visible, comme sur la galerie d'un lieu : elle annonce la suite */
-.bande::-webkit-scrollbar {
-  height: 8px;
-}
-
-.bande::-webkit-scrollbar-track {
-  background: var(--gris);
-  border-radius: 8px;
-  margin-right: var(--debord, var(--marge));
-}
-
-.bande::-webkit-scrollbar-thumb {
-  background: var(--bleu);
-  border-radius: 8px;
 }
 
 /* La marge intérieure droite rend 100 % égal à la largeur du texte : une image très large s'y arrête */

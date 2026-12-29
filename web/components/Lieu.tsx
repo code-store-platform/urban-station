@@ -9,11 +9,15 @@ import { BoutonDeLien } from './BoutonDeLien';
 import { DonneesStructurees } from './DonneesStructurees';
 import { NOS_LIEUX, NOUVEL_ONGLET, VISITE } from './liens';
 import { Photo } from './Photo';
+import { SectionArguments } from './SectionArguments';
 import { SectionCartes } from './SectionCartes';
+import { SectionChiffres } from './SectionChiffres';
 import { SectionLieux } from './SectionLieux';
+import { SectionTemoignages } from './SectionTemoignages';
 import { SectionTexteImage } from './SectionTexteImage';
 import { ServicesDuLieu } from './ServicesDuLieu';
 import { Symbole } from './Symbole';
+import { ZoneDefilante } from './ZoneDefilante';
 import commun from './commun.module.css';
 import styles from './Lieu.module.css';
 
@@ -24,6 +28,12 @@ function SectionDuLieu({ section }: { section: Section }) {
       return <SectionTexteImage section={section} />;
     case 'cartes':
       return <SectionCartes section={section} />;
+    case 'chiffres-cles':
+      return <SectionChiffres section={section} />;
+    case 'arguments':
+      return <SectionArguments section={section} />;
+    case 'temoignages':
+      return <SectionTemoignages section={section} />;
     case 'selection-lieux':
       return <SectionLieux section={section} />;
     case 'formulaire':
@@ -82,14 +92,12 @@ export function Lieu({ lieu }: { lieu: ContenuDeLieu }) {
         </div>
       </header>
       {galerie.length > 0 && (
-        // Sans JavaScript, la bande défile au doigt, à la molette ou aux flèches du clavier : elle doit recevoir le focus
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: une zone qui défile doit être accessible au clavier
-        <section className={styles.galerie} aria-label={`Photos : ${nom}`} tabIndex={0}>
+        <ZoneDefilante className={styles.galerie} nom={`Photos : ${nom}`}>
           {galerie.map((image, position) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: la liste ne change pas, et une photo peut y être deux fois
             <Photo key={position} image={image} sizes="100vw" preload={position === 0} />
           ))}
-        </section>
+        </ZoneDefilante>
       )}
       {sections.slice(0, rang).map(rendre)}
       <ServicesDuLieu services={services} />

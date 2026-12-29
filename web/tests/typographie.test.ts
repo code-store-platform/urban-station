@@ -1,4 +1,4 @@
-import { composerUnTitre, espacesInsecables } from '@/lib/typographie';
+import { composerUnTitre, entreGuillemets, espacesInsecables } from '@/lib/typographie';
 
 it.each([
   ['Bureaux : les critères', 'Bureaux\u00a0: les critères'],
@@ -26,4 +26,28 @@ it.each([
 
 it.each(['', '-', '-delà', 'au-', 'Paris - Lyon', '2026-12', 'au-\u2060delà'])('ne change pas le titre %j', (texte) => {
   expect(composerUnTitre(texte)).toBe(texte);
+});
+
+it.each([
+  ['Bien.', '«\u00a0Bien.\u00a0»'],
+  ['Il a dit « oui » hier', '«\u00a0Il a dit «\u00a0oui\u00a0» hier\u00a0»'],
+  ['Ils disent "oui"', '«\u00a0Ils disent "oui"\u00a0»'],
+  ['  Une ligne\nune autre ', '«\u00a0Une ligne\nune autre\u00a0»'],
+])('met %j entre guillemets', (texte, attendu) => {
+  expect(entreGuillemets(texte)).toBe(attendu);
+});
+
+it.each([
+  ['  « Bien. » ', '«\u00a0Bien.\u00a0»'],
+  ['« Un lieu ».', '«\u00a0Un lieu\u00a0».'],
+  ['« Il a dit « oui » »', '«\u00a0Il a dit «\u00a0oui\u00a0»\u00a0»'],
+  ['“Un lieu.”', '“Un lieu.”'],
+  ['"Un lieu".', '"Un lieu".'],
+  ['"Oui" ou "non"', '"Oui" ou "non"'],
+])('laisse tels quels les guillemets qui ouvrent déjà %j', (texte, attendu) => {
+  expect(entreGuillemets(texte)).toBe(attendu);
+});
+
+it.each(['', ' \n '])('n’ajoute pas de guillemets autour de rien : %j', (texte) => {
+  expect(entreGuillemets(texte)).toBe('');
 });
