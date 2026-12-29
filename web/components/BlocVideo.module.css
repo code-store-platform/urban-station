@@ -1,0 +1,46 @@
+/* Un format vertical garde ses proportions, avec du bleu de chaque côté. Plus arrondi, le cadre mordrait sur les commandes */
+.fichier {
+  border-radius: var(--petit-rayon);
+  object-fit: contain;
+}
+
+/* Un autre site : pas de lecteur, un lien */
+.lien {
+  align-items: center;
+  background: var(--bleu);
+  border-radius: var(--petit-rayon);
+  color: white;
+  display: flex;
+  gap: 18px;
+  padding: clamp(16px, 1.8vw, 32px) clamp(18px, 2.4vw, 44px);
+}
+
+.lien strong {
+  display: block;
+  font-size: clamp(17px, 1.5vw, 26px);
+  letter-spacing: -0.02em;
+}
+
+.lien small {
+  font: 400 clamp(14px, 1.05vw, 18px)/1.4 var(--texte);
+  overflow-wrap: anywhere;
+}
+
+.lien svg {
+  fill: var(--rose);
+  flex: none;
+  width: 26px;
+}
+
+.page {
+  text-decoration: underline;
+  text-decoration-color: var(--jade);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  .lien:hover strong {
+    text-decoration: underline;
+  }
+}

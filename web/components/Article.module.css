@@ -170,8 +170,12 @@
   margin-top: 0;
 }
 
-.corps > :global(.bloc-image) {
+.corps > :is(:global(.bloc-image), :global(.bloc-appel), :global(.bloc-video), :global(.bloc-galerie)) {
   margin-block: clamp(22px, 2.2vw, 42px);
+}
+
+.corps > :is(:global(.bloc-appel), :global(.bloc-video), :global(.bloc-galerie)):first-child {
+  margin-top: 0;
 }
 
 /* Entière et jamais agrandie : une image étroite ou verticale est centrée sur un fond gris, à la largeur du texte */

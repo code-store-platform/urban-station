@@ -1,0 +1,58 @@
+/* Une image n'est ni coupée ni agrandie */
+:is(.bande, .paire) img {
+  background: var(--gris);
+  border-radius: var(--petit-rayon);
+  object-fit: scale-down;
+}
+
+/* Même hauteur pour toutes, chacune à sa largeur. La bande va jusqu'au bord droit de l'écran, sauf si la page fixe --debord */
+.bande {
+  --haut: clamp(200px, 27vw, 460px);
+  display: flex;
+  gap: clamp(8px, 0.9vw, 16px);
+  margin-right: calc(-1 * var(--debord, var(--marge)));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0 var(--debord, var(--marge)) 14px 0;
+  scroll-snap-type: x proximity;
+}
+
+/* Toujours visible, comme sur la galerie d'un lieu : elle annonce la suite */
+.bande::-webkit-scrollbar {
+  height: 8px;
+}
+
+.bande::-webkit-scrollbar-track {
+  background: var(--gris);
+  border-radius: 8px;
+  margin-right: var(--debord, var(--marge));
+}
+
+.bande::-webkit-scrollbar-thumb {
+  background: var(--bleu);
+  border-radius: 8px;
+}
+
+/* La marge intérieure droite rend 100 % égal à la largeur du texte : une image très large s'y arrête */
+.bande img {
+  flex: none;
+  height: var(--haut);
+  max-width: 100%;
+  scroll-snap-align: start;
+  width: calc(var(--haut) * var(--largeur) / var(--hauteur));
+}
+
+/* Largeur proportionnelle au format : les deux images ont la même hauteur sans être coupées */
+.paire {
+  display: flex;
+  gap: clamp(8px, 0.9vw, 16px);
+}
+
+.paire img {
+  --format: calc(var(--largeur) / var(--hauteur));
+  aspect-ratio: var(--largeur) / var(--hauteur);
+  /* Multiplié : avec une somme sous 1, deux images hautes ne rempliraient pas la largeur */
+  flex: calc(var(--format) * 100) 1 0;
+  max-width: calc(80vh * var(--format));
+  min-width: 0;
+}

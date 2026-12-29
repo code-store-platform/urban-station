@@ -114,7 +114,9 @@
   width: 100%;
 }
 
+/* Le bloc est centré, loin du bord de l'écran : une galerie s'arrête à la largeur du texte */
 .bloc {
+  --debord: 0px;
   margin-inline: auto;
   max-width: calc(640px + 2 * var(--marge));
   padding: clamp(32px, 4vw, 56px) var(--marge);
@@ -193,6 +195,10 @@
     font-size: 16.5px;
     gap: 21px;
     line-height: 21px;
+  }
+
+  .bloc {
+    --debord: var(--marge);
   }
 
   /* Le bord de la photo suivante dépasse : sur téléphone, la barre de défilement est masquée */

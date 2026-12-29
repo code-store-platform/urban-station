@@ -1,5 +1,5 @@
 /** Un lieu tel que le site l'affiche, lu champ par champ dans la réponse de Strapi. */
-import { type Bloc, CHAMPS_IMAGE, champs, type Image, lireLeReferencement, lireUnBloc, lireUneImage, PARAMETRES_COMMUNS, type Referencement } from './contenu';
+import { type Bloc, type Bouton, CHAMPS_IMAGE, champs, type Image, lireLeReferencement, lireUnBloc, lireUnBouton, lireUneImage, PARAMETRES_COMMUNS, type Referencement } from './contenu';
 import { estUnObjet, lireChaque, lireLesNoms, lireUneListe, lireUnTexte } from './gardes';
 import { type LienSaisi, lireLAlias, lireUnLien } from './lien';
 
@@ -13,7 +13,6 @@ export type Ligne = { nom: string; numero: string | null; couleur: string | null
 /** Une station desservie par le métro et le RER donne deux dessertes. */
 export type Desserte = { station: string; transport: Transport; lignes: Ligne[] };
 export type Carte = { image: Image | null; titre: string; texte: string | null; bouton: Bouton | null };
-export type Bouton = { libelle: string; lien: LienSaisi };
 export type LieuChoisi = { nom: string; adresse: Adresse | null; image: Image | null; rubriques: string[]; lien: LienSaisi };
 
 export type Section =
@@ -91,13 +90,6 @@ function lireUneAdresse(brut: unknown): Adresse | null {
   if (!estUnObjet(brut)) return null;
   const [rue, codePostal, ville] = [lireUnTexte(brut.rue), lireUnTexte(brut.codePostal), lireUnTexte(brut.ville)];
   return rue !== null && codePostal !== null && ville !== null ? { rue, codePostal, ville } : null;
-}
-
-/** Null s'il manque le libellé ou le lien, ou si le lien n'est pas sûr. */
-function lireUnBouton({ libelleBouton, lien: url }: Record<string, unknown>): Bouton | null {
-  const libelle = lireUnTexte(libelleBouton);
-  const lien = lireUnLien(url);
-  return libelle !== null && lien !== null ? { libelle, lien } : null;
 }
 
 function lireUneCarte(brut: Record<string, unknown>, adresseDeStrapi: string): Carte | null {

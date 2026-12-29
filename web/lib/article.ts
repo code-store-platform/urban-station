@@ -1,7 +1,7 @@
 /** Un article tel que le site l'affiche, lu champ par champ dans la réponse de Strapi. */
 import { type Bloc, CHAMPS_IMAGE, champs, type Image, lireLeReferencement, lireUnBloc, lireUneImage, PARAMETRES_COMMUNS, type Referencement } from './contenu';
 import { estUnObjet, lireChaque, lireLesNoms, lireUnTexte } from './gardes';
-import { type LienSaisi, lireUnLien } from './lien';
+import { type LienSaisi, lireUnLienExterne } from './lien';
 
 export type Source = { titre: string; lien: LienSaisi | null; domaine: string | null };
 
@@ -47,9 +47,7 @@ function lireUneSource(brut: Record<string, unknown>): Source | null {
   const titre = lireUnTexte(brut.titre);
   if (titre === null) return null;
   // Une source est une page d'un autre site : un courriel ou une page du nôtre est citée sans lien
-  const saisi = lireUnLien(brut.url);
-  const lien = saisi !== null && /^https?:/i.test(saisi.href) ? saisi : null;
-  return { titre, lien, domaine: lien && new URL(lien.href).hostname.replace(/^www\./, '') };
+  return { titre, ...(lireUnLienExterne(brut.url) ?? { lien: null, domaine: null }) };
 }
 
 /** Une saisie répétée n'est affichée qu'une fois : le texte, la question ou le titre sert aussi de clé à la page. */
