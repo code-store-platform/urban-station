@@ -9,6 +9,12 @@ export const lireUneListe = (valeur: unknown): unknown[] => (Array.isArray(valeu
 export const lireUnTexte = (valeur: unknown): string | null =>
   typeof valeur === 'string' && valeur.trim() !== '' ? valeur : null;
 
+/** La date telle que Strapi l'écrit, ou null si elle est illisible. */
+export function lireUneDate(valeur: unknown): string | null {
+  const date = lireUnTexte(valeur);
+  return date !== null && !Number.isNaN(Date.parse(date)) ? date : null;
+}
+
 /** Lit chaque objet d'une liste, et écarte ce qui n'en est pas un ou que `lire` refuse. */
 export const lireChaque = <T>(valeur: unknown, lire: (brut: Record<string, unknown>, rang: number) => T | null): T[] =>
   lireUneListe(valeur)

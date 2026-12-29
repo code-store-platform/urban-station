@@ -79,6 +79,8 @@ tests/                  Jest tests (*.test.ts, *.test.tsx)
   cached list of published pages (`lireLesPagesPubliees`, the same requests as the sitemap): an address that is not
   there answers 404 without a call. Never ask Strapi about one unknown address then: each would leave an entry on disk.
   Without it, the Webtools alias is looked up live.
+- **A témoignage is shown only when `accordPublication` is exactly `true`**, whatever Strapi already checked. Its
+  `noteInterne` is never requested, and neither is the `source` of a chiffre: both are private in the CMS.
 - **Nothing from the browser query is forwarded to Strapi.** The path is made of the route segments, and anything
   but a plain path is refused before any call. The token can read drafts (see gotchas).
 - **A new kind of page is one entry in `TYPES_DE_PAGE`**: its collection, the fields it asks for, and the function
@@ -116,6 +118,9 @@ tests/                  Jest tests (*.test.ts, *.test.tsx)
 
 - **A component's styles are in its own `X.module.css`**, media queries included. What several components share is one
   class of `components/commun.module.css`, taken with `composes` or set on the element, never a list of selectors.
+- **The background of a section is a `fond-*` class of `commun.module.css`.** It also gives the colour of the cards
+  (`--carte`) and of the decorative symbols (`--decor`) on it: a section reads them, it does not test its background to
+  choose a colour.
 - **Global class names are hooks: `bouton`, `texte-riche`, `bloc-image`, `bloc-citation`, `bloc-appel`,
   `bloc-video`, `bloc-galerie`, `symbole`, `telephone`.** A parent adjusts what it contains under its own class, with `:global(.bouton)`, never through the tag or the structure
   of the child. The only other one is `evitement`, the skip link of the layout.

@@ -35,17 +35,104 @@
   padding-inline: clamp(20px, 1.586vw, 28px);
 }
 
+/* Un fond donne aussi la couleur de ses cartes (--carte), celle de ses symboles décoratifs (--decor) et, s'il en faut une
+   sous les pictogrammes, celle de leur pastille (--pastille), avec sa marge */
+:where(.fond-clair) {
+  --carte: var(--gris);
+  --decor: var(--jade);
+}
+
 :where(.fond-gris) {
+  --carte: white;
+  --decor: var(--jade);
   background: var(--gris);
 }
 
 :where(.fond-sombre) {
+  --carte: color-mix(in srgb, white 12%, var(--bleu));
+  --decor: var(--rose);
+  --marge-pastille: 10px;
+  --pastille: var(--rose);
   background: var(--bleu);
   color: white;
 }
 
 :where(.fond-accent) {
+  --carte: white;
+  --decor: currentColor;
   background: var(--rose);
+}
+
+/* Une section à fond : son titre, puis son contenu. L'espace entre les deux est un gap : une marge en :where()
+   céderait à la remise à zéro de globals.css */
+:where(.section) {
+  display: grid;
+  gap: 5.556vw;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 9.028vw var(--marge);
+}
+
+:where(.section > .titreEtSymbole) {
+  --symbole: min(5.97222vw, 104px);
+  font-size: min(6.18056vw, 120px);
+  gap: 2.5vw;
+  line-height: 1.07865;
+  min-height: 6.875vw;
+}
+
+/* Des cartes en colonnes, chacune avec un seul coin arrondi (--coins), différent de sa voisine */
+:where(.cartes) {
+  display: grid;
+  gap: 2.5vw;
+}
+
+:where(.colonnes-2) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:where(.colonnes-3) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+:where(.colonnes-4) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+:where(.cartes > :nth-child(3n + 1)) {
+  --coins: 0 var(--rayon) 0 0;
+}
+
+:where(.cartes > :nth-child(3n + 2)) {
+  --coins: 0 0 var(--rayon);
+}
+
+:where(.cartes > :nth-child(3n)) {
+  --coins: var(--rayon) 0 0;
+}
+
+/* Une bande qui défile. Elle va jusqu'au bord droit de l'écran, sauf si la page fixe --debord */
+:where(.bande) {
+  margin-right: calc(-1 * var(--debord, var(--marge)));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0 var(--debord, var(--marge)) 14px 0;
+  scroll-snap-type: x proximity;
+}
+
+/* Toujours visible, comme sur la galerie d'un lieu : elle annonce la suite */
+:where(.bande)::-webkit-scrollbar {
+  height: 8px;
+}
+
+:where(.bande)::-webkit-scrollbar-track {
+  background: var(--piste, var(--gris));
+  border-radius: 8px;
+  margin-right: var(--debord, var(--marge));
+}
+
+:where(.bande)::-webkit-scrollbar-thumb {
+  background: currentColor;
+  border-radius: 8px;
 }
 
 .fond-sombre :global(.bouton) {
@@ -155,6 +242,21 @@
   :where(.rythme) {
     --section: clamp(76px, 22.5641vw, 112px);
     --rayon: 24px;
+  }
+
+  :where(.section) {
+    gap: 54px;
+    padding-block: 72px;
+  }
+
+  :where(.section > .titreEtSymbole) {
+    --symbole: min(14.87179vw, 85px);
+    font-size: min(10.85vw, 66px);
+    text-wrap: balance;
+  }
+
+  :where(.cartes) {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .typographie :global(.bouton) {

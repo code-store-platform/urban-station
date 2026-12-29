@@ -1,0 +1,235 @@
+.temoignages {
+  composes: section from './commun.module.css';
+}
+
+.temoignages :global(.symbole) {
+  color: var(--decor);
+}
+
+.temoignages figure {
+  overflow-wrap: anywhere;
+}
+
+.temoignages blockquote {
+  font-family: var(--titres);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  white-space: pre-line;
+}
+
+.haut {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: clamp(16px, 1.4vw, 26px);
+}
+
+/* Un logo quelque part : la même hauteur dans toutes les cartes */
+.avecLogos .haut {
+  min-height: 40px;
+}
+
+.note {
+  --etoile: clamp(16px, 1.25vw, 22px);
+  align-items: center;
+  display: flex;
+  font: 600 14px/1 var(--titres);
+  gap: 10px;
+}
+
+.note svg {
+  height: var(--etoile);
+  width: calc(var(--etoile) * 5.6);
+}
+
+/* Un logo peut avoir n'importe quelle couleur : il reste sur du blanc */
+.logo {
+  background: white;
+  border-radius: 8px;
+  height: 40px;
+  margin-left: auto;
+  object-fit: contain;
+  padding: 6px;
+  width: 96px;
+}
+
+.portrait {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex: none;
+  object-fit: cover;
+  width: clamp(52px, 3.9vw, 72px);
+}
+
+.temoignages figcaption {
+  align-items: center;
+  display: flex;
+  font: 400 clamp(14px, 1.05vw, 18px)/1.4 var(--texte);
+  gap: 14px;
+}
+
+.temoignages :is(strong, span, time) {
+  display: block;
+}
+
+.temoignages strong {
+  font: 700 clamp(15px, 1.18056vw, 21px)/1.35 var(--titres);
+  letter-spacing: -0.02em;
+}
+
+/* Un seul : la citation de l'accueil du prototype */
+.seul {
+  display: flex;
+  justify-content: space-between;
+}
+
+.seul :global(.symbole) {
+  --symbole: 11.73611vw;
+  align-self: flex-start;
+}
+
+.seul figure {
+  width: 79%;
+}
+
+.seul blockquote {
+  font-size: min(3.47222vw, 67px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+}
+
+.long blockquote {
+  font-size: min(2.3vw, 44px);
+  letter-spacing: -0.022em;
+  line-height: 1.32;
+}
+
+.seul figcaption {
+  margin-top: 1.94444vw;
+}
+
+/* Sans photo, la signature du prototype : une ligne, séparée par des barres que les lecteurs d'écran ignorent.
+   La barre suit chaque partie : si la suite passe à la ligne, elle ne commence pas par une barre */
+.seul .sansPhoto > div {
+  display: flex;
+  flex-wrap: wrap;
+  font: 600 clamp(14px, 1.18056vw, 21px)/1.412 var(--titres);
+}
+
+.seul .sansPhoto strong {
+  font: inherit;
+  letter-spacing: -0.005em;
+}
+
+.seul .sansPhoto > div > :not(:last-child)::after {
+  content: "/" / "";
+  margin-inline: 1.05em;
+}
+
+/* À partir de deux : des cartes de même hauteur, l'auteur en bas */
+.temoignages li {
+  display: grid;
+}
+
+.temoignages li figure {
+  background: var(--carte);
+  border-radius: var(--coins);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.2vw, 42px);
+}
+
+.temoignages li blockquote {
+  font-size: clamp(17px, 1.35vw, 25px);
+  line-height: 1.45;
+  margin-bottom: clamp(24px, 2.2vw, 42px);
+}
+
+.colonnes-2 {
+  composes: colonnes-2 from './commun.module.css';
+}
+
+.colonnes-3 {
+  composes: colonnes-3 from './commun.module.css';
+}
+
+/* Deux cartes sont plus larges : leur texte grandit */
+.temoignages .colonnes-2 blockquote {
+  font-size: clamp(18px, 1.6vw, 30px);
+}
+
+.temoignages li figcaption {
+  margin-top: auto;
+}
+
+/* À partir de quatre : la bande */
+.bande {
+  /* Le gris habituel de la piste ne se verrait pas sur le fond gris */
+  --piste: color-mix(in srgb, currentColor 18%, transparent);
+  composes: bande from './commun.module.css';
+  padding-bottom: 22px;
+}
+
+/* Le jade des autres contours manque de contraste sur le gris */
+.bande:focus-visible {
+  outline-color: currentColor;
+}
+
+.defilante {
+  display: flex;
+  gap: 1.6vw;
+  width: max-content;
+}
+
+.defilante li {
+  scroll-snap-align: start;
+  width: clamp(300px, 31vw, 600px);
+}
+
+@media (min-width: 761px) and (max-width: 1120px) {
+  .colonnes-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .temoignages ul {
+    gap: 16px;
+  }
+
+  .temoignages .defilante {
+    gap: 12px;
+  }
+
+  .defilante li {
+    width: calc(100vw - 2 * var(--marge) - 28px);
+  }
+
+  .seul {
+    display: block;
+  }
+
+  .seul :global(.symbole) {
+    --symbole: 60px;
+    margin-bottom: 26px;
+  }
+
+  .seul figure {
+    width: auto;
+  }
+
+  .seul blockquote {
+    font-size: clamp(24px, 6.92308vw, 39px);
+    line-height: 1.1852;
+  }
+
+  .long blockquote {
+    font-size: clamp(19px, 5.4vw, 30px);
+    line-height: 1.35;
+  }
+
+  .seul figcaption {
+    margin-top: 21px;
+  }
+}

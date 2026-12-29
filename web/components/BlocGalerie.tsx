@@ -2,6 +2,7 @@ import type { Image } from '@/lib/contenu';
 import { BlocImage, TAILLES_DANS_UN_LIEU } from './BlocImage';
 import { LegendeDeBloc } from './LegendeDeBloc';
 import { Photo } from './Photo';
+import { ZoneDefilante } from './ZoneDefilante';
 import styles from './BlocGalerie.module.css';
 
 type Proprietes = { images: Image[]; legende: string | null; sizes?: string };
@@ -31,11 +32,9 @@ export function BlocGalerie({ images, legende, sizes = TAILLES_DANS_UN_LIEU }: P
   return (
     <figure className="bloc-galerie">
       {enBande ? (
-        // Sans JavaScript, la bande défile au doigt, à la molette ou aux flèches du clavier : elle doit recevoir le focus
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: une zone qui défile doit être accessible au clavier
-        <section className={styles.bande} aria-label={legende ? `Galerie : ${legende}` : 'Galerie'} tabIndex={0}>
+        <ZoneDefilante className={styles.bande} nom={legende ? `Galerie : ${legende}` : 'Galerie'}>
           {photos}
-        </section>
+        </ZoneDefilante>
       ) : (
         <div className={styles.paire}>{photos}</div>
       )}

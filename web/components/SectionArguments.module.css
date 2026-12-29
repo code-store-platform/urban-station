@@ -1,0 +1,89 @@
+.arguments {
+  --icone: clamp(48px, 3.33333vw, 64px);
+  align-items: flex-start;
+  composes: section from './commun.module.css';
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Le titre reste en vue, sous l'en-tête du site, pendant que la liste défile */
+.arguments h2 {
+  font-size: min(4.79vw, 94px);
+  line-height: 1.04;
+  position: sticky;
+  text-wrap: balance;
+  top: calc(var(--hauteur-en-tete) + 32px);
+  width: 43.65672%;
+}
+
+.arguments ul {
+  display: grid;
+  gap: clamp(28px, 2.8vw, 54px);
+  width: 48.28358%;
+}
+
+/* Sans titre de section, la liste prend toute la largeur */
+.arguments ul:first-child {
+  gap: clamp(28px, 3.4vw, 66px) 5.9%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+
+/* Dès qu'un argument a une icône, tous gardent sa colonne : les titres restent alignés */
+.avecIcones li {
+  column-gap: clamp(16px, 1.45833vw, 28px);
+  display: grid;
+  grid-template-columns: var(--icone) minmax(0, 1fr);
+}
+
+.avecIcones div {
+  grid-column: 2;
+}
+
+/* Les pictogrammes sont bleus : un fond où ils ne se verraient pas donne une pastille, plus large que l'image.
+   Dessinée en dégradé, car un border-radius couperait aussi les coins de l'image */
+.icone {
+  background: radial-gradient(closest-side, var(--pastille, transparent) calc(100% - 0.5px), transparent);
+  height: var(--icone);
+  object-fit: contain;
+  padding: var(--marge-pastille, 6px);
+  width: var(--icone);
+}
+
+.arguments h3 {
+  font-family: var(--titres);
+  font-size: clamp(18px, 1.45833vw, 28px);
+  line-height: 1.29;
+}
+
+/* La première ligne du titre est au milieu de l'icône */
+.avecIcones h3 {
+  padding-top: calc((var(--icone) - 1.29em) / 2);
+}
+
+.arguments p {
+  font-size: clamp(15px, 1.18056vw, 21px);
+  line-height: 1.55;
+  margin-top: 0.5em;
+  white-space: pre-line;
+}
+
+@media (max-width: 760px) {
+  .arguments {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .arguments h2 {
+    font-size: min(11.8vw, 68px);
+    position: static;
+    width: 100%;
+  }
+
+  .arguments ul,
+  .arguments ul:first-child {
+    gap: 30px;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+}

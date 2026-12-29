@@ -2,20 +2,15 @@ import type { SectionDeType } from '@/lib/lieu';
 import { composerUnTitre } from '@/lib/typographie';
 import { BoutonSaisi } from './BoutonSaisi';
 import { Photo } from './Photo';
-import { Symbole } from './Symbole';
+import { TitreDeSection } from './TitreDeSection';
 import commun from './commun.module.css';
 import styles from './SectionCartes.module.css';
 
 export function SectionCartes({ section: { titre, fond, colonnes, cartes } }: { section: SectionDeType<'cartes'> }) {
   return (
     <section className={`${styles.cartes} ${commun[`fond-${fond}`]}`}>
-      {titre && (
-        <h2 className={commun.titreEtSymbole}>
-          {composerUnTitre(titre)}
-          <Symbole nom="tulipe" />
-        </h2>
-      )}
-      <ul className={styles[`colonnes-${colonnes}`]}>
+      <TitreDeSection titre={titre} symbole="tulipe" />
+      <ul className={`${commun.cartes} ${commun[`colonnes-${colonnes}`]}`}>
         {cartes.map((carte, rang) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: la liste ne change pas, et deux cartes peuvent porter le même titre
           <li key={rang}>

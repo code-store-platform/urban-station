@@ -1,6 +1,6 @@
 /** Un article tel que le site l'affiche, lu champ par champ dans la réponse de Strapi. */
 import { type Bloc, CHAMPS_IMAGE, champs, type Image, lireLeReferencement, lireUnBloc, lireUneImage, PARAMETRES_COMMUNS, type Referencement } from './contenu';
-import { estUnObjet, lireChaque, lireLesNoms, lireUnTexte } from './gardes';
+import { estUnObjet, lireChaque, lireLesNoms, lireUneDate, lireUnTexte } from './gardes';
 import { type LienSaisi, lireLeCheminDUnePage, lireUnLienExterne } from './lien';
 
 export type Source = { titre: string; lien: LienSaisi | null; domaine: string | null };
@@ -44,11 +44,6 @@ export const PARAMETRES_ARTICLE: [string, string][] = [
   ...champs('populate[articlesLies][populate][url_alias][fields]', ['url_path']),
   ...PARAMETRES_COMMUNS,
 ];
-
-function lireUneDate(brut: unknown): string | null {
-  const date = lireUnTexte(brut);
-  return date !== null && !Number.isNaN(Date.parse(date)) ? date : null;
-}
 
 function lireUneSource(brut: Record<string, unknown>): Source | null {
   const titre = lireUnTexte(brut.titre);
