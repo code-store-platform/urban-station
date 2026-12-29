@@ -1,7 +1,7 @@
 /** Rend le JSON de l'éditeur « blocks » de Strapi en éléments React, jamais en HTML brut. */
 import { createElement, Fragment, type ReactNode } from 'react';
-import { estUnObjet, lireUneListe } from '@/lib/gardes';
 import { lireUnLien } from '@/lib/lien';
+import { lireLeNiveau, lireLesEnfants, lireLesNoeuds, type Sommaire } from '@/lib/sommaire';
 import { composerUnTitre } from '@/lib/typographie';
 
 const STYLES = [
@@ -17,17 +17,16 @@ const element = (balise: string | typeof Fragment, enfants: ReactNode[], attribu
   createElement(balise, attributs, ...enfants);
 
 const rendreLesEnfants = (noeud: Record<string, unknown>, dansUnTitre = false) =>
-  lireUneListe(noeud.children).map((enfant) => rendreUnNoeud(enfant, dansUnTitre));
+  lireLesEnfants(noeud).map((enfant) => rendreUnNoeud(enfant, dansUnTitre));
 
 /** Strapi pose une sous-liste à côté des éléments ; en HTML, elle va dans l'élément qui la précède. */
 function rendreUneListe(noeud: Record<string, unknown>) {
   const elements: ReactNode[][] = [];
-  for (const enfant of lireUneListe(noeud.children)) {
-    if (!estUnObjet(enfant)) continue;
+  for (const enfant of lireLesEnfants(noeud)) {
     const precedent = elements.at(-1);
     if (enfant.type === 'list-item') elements.push(rendreLesEnfants(enfant));
-    else if (enfant.type === 'list' && precedent) precedent.push(rendreUneListe(enfant));
-    else if (enfant.type === 'list') elements.push([rendreUneListe(enfant)]);
+    else if (precedent) precedent.push(rendreUneListe(enfant));
+    else elements.push([rendreUneListe(enfant)]);
   }
   return element(
     noeud.format === 'ordered' ? 'ol' : 'ul',
@@ -35,9 +34,8 @@ function rendreUneListe(noeud: Record<string, unknown>) {
   );
 }
 
-/** Un nœud inconnu ne rend rien. */
-function rendreUnNoeud(noeud: unknown, dansUnTitre = false): ReactNode {
-  if (!estUnObjet(noeud)) return null;
+/** Un nœud inconnu ne rend rien : il est déjà écarté à la lecture (lib/sommaire.ts). */
+function rendreUnNoeud(noeud: Record<string, unknown>, dansUnTitre = false, ancre?: string): ReactNode {
   switch (noeud.type) {
     case 'text':
       return typeof noeud.text === 'string'
@@ -48,11 +46,8 @@ function rendreUnNoeud(noeud: unknown, dansUnTitre = false): ReactNode {
         : null;
     case 'paragraph':
       return element('p', rendreLesEnfants(noeud));
-    case 'heading': {
-      // Le h1 de la page est le titre du contenu
-      const niveau = typeof noeud.level === 'number' ? Math.min(Math.max(Math.trunc(noeud.level), 2), 6) : 2;
-      return element(`h${niveau}`, rendreLesEnfants(noeud, true));
-    }
+    case 'heading':
+      return element(`h${lireLeNiveau(noeud)}`, rendreLesEnfants(noeud, true), ancre ? { id: ancre } : null);
     case 'list':
       return rendreUneListe(noeud);
     case 'quote':
@@ -66,6 +61,8 @@ function rendreUnNoeud(noeud: unknown, dansUnTitre = false): ReactNode {
   }
 }
 
-export function TexteRiche({ noeuds }: { noeuds: unknown[] }) {
-  return <div className="texte-riche">{element(Fragment, noeuds.map((noeud) => rendreUnNoeud(noeud)))}</div>;
+/** Avec un sommaire, chaque h2 qu'il contient reçoit son ancre. */
+export function TexteRiche({ noeuds, sommaire }: { noeuds: unknown[]; sommaire?: Sommaire }) {
+  const enfants = lireLesNoeuds(noeuds).map((noeud) => rendreUnNoeud(noeud, false, sommaire?.get(noeud)?.ancre));
+  return <div className="texte-riche">{element(Fragment, enfants)}</div>;
 }

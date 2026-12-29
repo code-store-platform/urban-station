@@ -36,11 +36,16 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 | `lib/article.ts` | Champs demandés pour un article, et leur lecture un par un |
 | `lib/lieu.ts` | La même chose pour un lieu et ses sections |
 | `lib/contenu.ts` | Ce que les types de page partagent : images, blocs, référencement |
+| `lib/sommaire.ts` | Sommaire d'un article, ancres de ses h2, temps de lecture |
 | `lib/lien.ts` | Refuse les liens dangereux saisis dans Strapi |
 | `lib/gardes.ts` | Vérifications de forme partagées |
 | `components/liens.ts` | Liens fixes du site, d'après le plan du site, et téléphone |
 | `components/Bloc.tsx` | Choisit le composant de chaque bloc : texte riche, image, citation |
-| `components/Lieu.tsx` | La page d'un lieu ; un composant par section (`Section*.tsx`) |
+| `components/Article.tsx` | La page d'un article : titre et couverture en pleine largeur, puis le texte à côté du sommaire et du contact, et la bande de contact |
+| `components/SommaireDArticle.tsx` | Le sommaire, à côté du texte ou replié au-dessus |
+| `components/BandeDeContact.tsx` | La bande qui conclut un article ou un lieu : titre, texte, bouton, téléphone |
+| `components/BoutonDeLien.tsx`, `components/Telephone.tsx` | Un lien fixe en bouton, le lien du téléphone : communs à l'article et au lieu |
+| `components/Lieu.tsx` | La page d'un lieu ; un composant par section (`Section*.tsx`, et `BandeDeContact.tsx` pour « Formulaire ») |
 
 ## Comment une page est lue
 
@@ -51,6 +56,11 @@ Elles sont lues par le serveur seulement. Aucune variable ne porte le préfixe p
 
 - Une adresse inconnue, un type que le site ne sait pas afficher ou un brouillon répondent 404. Une panne de Strapi répond 500.
 - Sur la page d'un lieu, les services et les accès ne sont pas des sections de Strapi : ils s'affichent avant la première section « Sélection de lieux » ou « Formulaire ». Une section que le site ne connaît pas n'affiche rien.
+- Le sommaire d'un article vient des titres de niveau 2 de son texte : rien n'est à saisir dans Strapi. Sans titre de ce niveau, il disparaît. À 960 pixels de large ou moins, il est replié au-dessus du texte et le bloc de contact à côté du texte est masqué : la bande « On en parle ? », en fin d'article à toutes les largeurs, prend le relais. Ses textes sont dans `components/Article.tsx`, pas dans Strapi.
+- L'ancre d'un titre vient de son texte : changer le titre change l'adresse de la partie.
+- Dans le texte d'un article, les titres de partie, les images et les citations ont la largeur du texte. Une image n'est jamais recadrée ni affichée plus large que son original : plus étroite que le texte, ou verticale, elle est centrée sur un fond gris. La couverture, elle, remplit toujours la grille.
+- La partie en cours est mise en valeur en CSS seulement. Un navigateur qui ne connaît pas `:target-current` affiche le sommaire sans elle.
+- `npm run build` affiche un avertissement, « 'target-current' is not recognized as a valid pseudo-class » : l'analyseur CSS de Next.js 16.5 ne connaît pas encore cette pseudo-classe. La règle est livrée telle quelle, il n'y a rien à corriger.
 - Rien n'est gardé en cache : une publication est visible aussitôt.
 - Les paramètres de l'adresse (`?...`) ne sont jamais transmis à Strapi, qui montrerait les brouillons avec `status=draft`.
 - Le texte riche est rendu à partir de sa structure, jamais comme du HTML.

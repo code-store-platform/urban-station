@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TexteRiche } from '@/components/TexteRiche';
+import { lireLeSommaire } from '@/lib/sommaire';
 
 const texte = (text: string, styles = {}) => ({ type: 'text', text, ...styles });
 const noeud = (type: string, children: unknown[], reste = {}) => ({ type, children, ...reste });
@@ -82,4 +83,20 @@ it('échappe le HTML saisi dans le texte', () => {
 it('ignore ce qu’il ne connaît pas', () => {
   expect(rendre(noeud('inconnu', [texte('x')]), null, 'x', texte('ok'), { type: 'paragraph' }, { type: 'text' })).toBe('ok<p></p>');
   expect(rendre()).toBe('');
+});
+
+describe('les ancres des intertitres', () => {
+  const titre = (level: number, text: string) => noeud('heading', [texte(text)], { level });
+  const noeuds = [titre(2, 'Un'), titre(3, 'Détail'), titre(2, ' '), titre(2, 'Deux')];
+
+  it('donne à chaque h2 du sommaire son identifiant, et aucun aux autres titres', () => {
+    const sommaire = lireLeSommaire([{ type: 'texte-riche', cle: '0', noeuds }]);
+    expect(renderToStaticMarkup(<TexteRiche noeuds={noeuds} sommaire={sommaire} />)).toBe(
+      '<div class="texte-riche"><h2 id="un">Un</h2><h3>Détail</h3><h2> </h2><h2 id="deux">Deux</h2></div>',
+    );
+  });
+
+  it('n’en donne aucun sans sommaire', () => {
+    expect(rendre(...noeuds)).toBe('<h2>Un</h2><h3>Détail</h3><h2> </h2><h2>Deux</h2>');
+  });
 });

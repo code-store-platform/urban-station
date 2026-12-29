@@ -47,6 +47,7 @@ components/             the shell, the article and its blocks, the lieu and its 
 lib/strapi.ts           the only file that calls Strapi
 lib/article.ts          the fields asked for an article, and how they are read
 lib/lieu.ts             the same for a lieu, with its sections, services and access
+lib/sommaire.ts         table of contents of an article, anchors of its h2, reading time
 lib/contenu.ts          what page types share: images, blocks, SEO fields
 lib/lien.ts             the only check of a link typed in Strapi
 lib/gardes.ts           shared type guards

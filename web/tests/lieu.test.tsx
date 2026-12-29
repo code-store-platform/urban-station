@@ -192,13 +192,19 @@ describe('le rendu', () => {
   it("n'affiche aucune partie vide pour un lieu réduit au minimum", () => {
     const html = rendre();
     expect(html).toContain('9 rue Brahms, 75012 Paris');
-    for (const absent of ['lieu-galerie', 'Les services', 'itinéraire', '<dl>', '<dt>', 'lieu-visite']) expect(html).not.toContain(absent);
+    for (const absent of ['lieu-galerie', 'Les services', 'itinéraire', '<dl>', '<dt>', 'bande-contact']) expect(html).not.toContain(absent);
   });
 
   it("n'affiche rien pour des listes vides, ni pour une sélection dont aucun lieu n'a de page", () => {
     const vide = rendre();
     expect(rendre({ contenu: [], galerie: [], services: [] })).toBe(vide);
     expect(rendre({ contenu: [{ __component: 'sections.selection-lieux', titre: 'Autre adresse', lieux: [{ nom: 'Sans page' }] }] })).toBe(vide);
+  });
+
+  it('invite à une visite dans la bande de contact, seulement si la section est saisie', () => {
+    const bande = /<section class="bande-contact"><h2>On visite\u00a0\?<svg class="symbole".*?<\/svg><\/h2><div><p>Notre équipe vous attend\.<\/p><a class="bouton" href="\/contact-us">Demander une visite<\/a><a class="telephone" href="tel:0187202020">01 87 20 20 20<\/a><\/div><\/section>/;
+    expect(rendre(LIEU)).toMatch(bande);
+    expect(rendre()).not.toContain('bande-contact');
   });
 
   it('écrit en simple texte une rubrique sans lien', () => {
