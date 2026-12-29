@@ -3,12 +3,12 @@ import type { Lieu as ContenuDeLieu, Section } from '@/lib/lieu';
 import { espacesInsecables } from '@/lib/typographie';
 import { AccesDuLieu } from './AccesDuLieu';
 import { adresseCourte } from './adresse';
+import { BandeDeContact } from './BandeDeContact';
 import { Bloc } from './Bloc';
-import { BoutonDeVisite } from './BoutonDeVisite';
-import { NOS_LIEUX, NOUVEL_ONGLET } from './liens';
+import { BoutonDeLien } from './BoutonDeLien';
+import { NOS_LIEUX, NOUVEL_ONGLET, VISITE } from './liens';
 import { Photo } from './Photo';
 import { SectionCartes } from './SectionCartes';
-import { SectionFormulaire } from './SectionFormulaire';
 import { SectionLieux } from './SectionLieux';
 import { SectionTexteImage } from './SectionTexteImage';
 import { ServicesDuLieu } from './ServicesDuLieu';
@@ -24,7 +24,7 @@ function SectionDuLieu({ section }: { section: Section }) {
     case 'selection-lieux':
       return <SectionLieux section={section} />;
     case 'formulaire':
-      return <SectionFormulaire section={section} />;
+      return <BandeDeContact titre={section.titre} texte={section.texte} lien={VISITE} />;
     default:
       return (
         <div className="lieu-bloc">
@@ -74,7 +74,7 @@ export function Lieu({ lieu }: { lieu: ContenuDeLieu }) {
             ) : (
               <p>{adresseCourte(adresse)}</p>
             )}
-            <BoutonDeVisite />
+            <BoutonDeLien lien={VISITE} />
           </div>
         </div>
       </header>

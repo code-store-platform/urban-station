@@ -98,16 +98,22 @@ main:focus {
   white-space: nowrap;
 }
 
-/* Lieu */
-.lieu {
+/* Lieu et article */
+.lieu,
+.article {
   --section: clamp(94px, 10.416667vw, 198px);
   --rayon: clamp(26px, 2.778vw, 58px);
+  --petit-rayon: clamp(18px, 1.667vw, 36px);
+}
+
+/* Lieu */
+.lieu {
   font-size: clamp(16px, 1.45833vw, 23px);
   letter-spacing: -0.012em;
   line-height: 1.42857;
 }
 
-.lieu :is(h1, h2) {
+:is(.lieu, .bande-contact) :is(h1, h2) {
   font-weight: 900;
   letter-spacing: -0.033em;
   overflow-wrap: anywhere;
@@ -119,7 +125,7 @@ main:focus {
   line-height: 1.2333;
 }
 
-.lieu :is(p, dd, li) {
+:is(.lieu, .bande-contact) :is(p, dd, li) {
   font-family: var(--texte);
 }
 
@@ -127,7 +133,7 @@ main:focus {
   list-style: none;
 }
 
-.lieu .bouton {
+:is(.lieu, .bande-contact) .bouton {
   flex: none;
 }
 
@@ -205,7 +211,7 @@ main:focus {
 .lieu-titre,
 .lieu-titre h1,
 .lieu-cartes h2,
-.lieu-visite h2 {
+.bande-contact h2 {
   align-items: center;
   display: flex;
   justify-content: space-between;
@@ -487,7 +493,7 @@ span.lieu-ligne {
 
 .lieu-autres img {
   aspect-ratio: 327 / 216;
-  border-radius: clamp(18px, 1.667vw, 36px);
+  border-radius: var(--petit-rayon);
   object-fit: cover;
   width: 100%;
 }
@@ -517,13 +523,15 @@ span.lieu-ligne {
   width: clamp(40px, 4.93vw, 88px);
 }
 
-.lieu-visite {
+/* Conclut aussi un article */
+.bande-contact {
   background: var(--bleu);
   color: white;
+  letter-spacing: -0.012em;
   padding: 8.33333vw var(--marge);
 }
 
-.lieu-visite h2 {
+.bande-contact h2 {
   --symbole: min(9.58333vw, 178px);
   font-size: 7.778vw;
   gap: 2.5vw;
@@ -531,30 +539,30 @@ span.lieu-ligne {
   margin-bottom: 3.05556vw;
 }
 
-.lieu-visite .symbole {
+.bande-contact .symbole {
   color: var(--rose);
   margin-block: max(-4px, -0.27778vw);
 }
 
-.lieu-visite > div {
+.bande-contact > div {
   align-items: center;
   display: flex;
   gap: clamp(20px, 3.26389vw, 56px);
 }
 
-.lieu-visite p {
+.bande-contact p {
   font-size: clamp(16px, 1.52778vw, 26px);
   line-height: 1.40909;
   margin-right: auto;
   white-space: pre-line;
 }
 
-.lieu-visite .bouton {
+.bande-contact .bouton {
   background: var(--rose);
   color: var(--bleu);
 }
 
-.lieu-telephone {
+.telephone {
   font-size: clamp(21px, 1.94444vw, 34px);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -564,22 +572,35 @@ span.lieu-ligne {
 
 /* Article */
 .article {
-  padding: clamp(36px, 5vw, 80px) var(--marge) clamp(56px, 7vw, 112px);
+  --corps: clamp(17px, 1.32vw, 23px);
+  /* Environ 70 signes par ligne. Pas en em : ils changent avec la taille du texte de chaque élément */
+  --mesure: calc(38 * var(--corps));
+  padding: clamp(28px, 3.6vw, 68px) var(--marge) var(--section);
 }
 
-.article > * {
-  margin-inline: auto;
-  max-width: 640px;
+.article-tete {
+  align-items: end;
+  display: grid;
+  gap: 24px 6%;
+  grid-template-columns: minmax(0, 1fr) 33%;
+}
+
+/* Sans chapô, ni date, ni texte, le titre prend toute la largeur */
+.article-tete > :only-child {
+  grid-column: 1 / -1;
 }
 
 .article h1,
 .message h1 {
-  font-size: clamp(34px, 3.6vw, 52px);
   font-weight: 900;
   letter-spacing: -0.033em;
-  line-height: 1.07;
   overflow-wrap: anywhere;
   text-wrap: balance;
+}
+
+.article h1 {
+  font-size: min(5.1vw, 98px);
+  line-height: 1.04;
 }
 
 .article-rubriques {
@@ -587,50 +608,155 @@ span.lieu-ligne {
   flex-wrap: wrap;
   gap: 8px;
   list-style: none;
-  margin-bottom: 20px;
+}
+
+.article-rubriques + h1 {
+  margin-top: 0.35em;
 }
 
 .article-rubriques li {
   background: var(--rose);
   border-radius: 100px;
-  font-size: 14px;
+  font-size: clamp(13px, 0.97222vw, 17px);
   font-weight: 600;
-  padding: 6px 14px;
+  padding: 0.45em 1em;
 }
 
 .article-sous-titre {
-  font: 400 clamp(18px, 1.5vw, 22px)/1.45 var(--texte);
+  font: 400 clamp(17px, 1.45833vw, 25px)/1.45 var(--texte);
   text-wrap: pretty;
-  margin-top: 20px;
 }
 
 .article-date {
-  font: 400 14px/1.4 var(--texte);
-  margin-top: 20px;
+  font: 400 clamp(14px, 1.05vw, 18px)/1.4 var(--texte);
 }
 
-.article-media,
-.bloc-image img {
-  border-radius: clamp(24px, 2.778vw, 40px);
+.article-sous-titre + .article-date {
+  margin-top: 1.2em;
+}
+
+.article-date span + span::before {
+  content: "/";
+  margin-inline: 0.6em;
+}
+
+/* Une bannière : elle remplit toujours la grille, quitte à être un peu agrandie sur un très grand écran */
+.article-media {
+  --proportion: 2.1;
+  aspect-ratio: var(--proportion);
+  border-radius: var(--rayon);
+  margin-top: clamp(28px, 3.2vw, 60px);
+  max-width: 100%;
+  object-fit: cover;
   width: 100%;
 }
 
-.article-media {
-  margin-top: clamp(28px, 3.5vw, 48px);
+/* Le texte s'aligne sur le bord droit de la couverture : l'espace libre passe entre le sommaire et lui */
+.article-grille {
+  display: grid;
+  gap: 5%;
+  grid-template-columns: 31% minmax(0, var(--mesure));
+  justify-content: space-between;
+  margin: clamp(44px, 5.2vw, 100px) auto 0;
+  max-width: 1760px;
 }
 
-.article-corps {
-  margin-top: clamp(32px, 4vw, 56px);
+/* Un sommaire plus haut que l'écran défile dans sa colonne */
+.article-cote {
+  align-self: start;
+  max-height: calc(100vh - var(--hauteur-en-tete) - 24px);
+  overflow-y: auto;
+  padding-block: 8px;
+  position: sticky;
+  top: calc(var(--hauteur-en-tete) + 16px);
 }
 
-/* Pas de grille : la marge d'un intertitre en tête de bloc fusionne avec celle du bloc */
-.article-corps > * + * {
-  margin-top: 32px;
+.sommaire {
+  margin-bottom: clamp(24px, 2.4vw, 44px);
+  scroll-target-group: auto;
 }
 
-/* L'image va avec l'intertitre qui la précède, même suivi d'un paragraphe vide */
-.article-corps > .texte-riche:has(> :is(h2, h3, h4, h5, h6):nth-last-child(1 of :not(p:empty))) + .bloc-image {
-  margin-top: 20px;
+.sommaire p {
+  font-size: clamp(16px, 1.32vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.8em;
+}
+
+:is(.sommaire, .sommaire-replie) ol {
+  list-style: none;
+}
+
+:is(.sommaire, .sommaire-replie) a {
+  display: block;
+  font: 400 clamp(15px, 1.15vw, 21px)/1.4 var(--texte);
+  overflow-wrap: anywhere;
+}
+
+.sommaire a {
+  border-left: 3px solid var(--gris);
+  padding: 0.55em 0 0.55em 1.1em;
+}
+
+/* La colonne, qui défile, couperait un contour extérieur */
+.sommaire :focus-visible {
+  outline-offset: -3px;
+}
+
+/* La partie en cours de lecture ; sans cette fonction du navigateur, le sommaire reste neutre */
+.sommaire :target-current {
+  border-color: var(--jade);
+  font-weight: 600;
+}
+
+.sommaire-replie {
+  background: var(--gris);
+  border-radius: var(--petit-rayon);
+  display: none;
+  margin-bottom: 36px;
+}
+
+.sommaire-replie summary {
+  border-radius: var(--petit-rayon);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 16px 20px;
+}
+
+.sommaire-replie ol {
+  padding: 0 20px 12px;
+}
+
+.sommaire-replie a {
+  border-top: 1px solid color-mix(in srgb, var(--bleu) 15%, transparent);
+  padding-block: 12px;
+}
+
+.article-contact {
+  background: var(--gris);
+  border-radius: var(--petit-rayon);
+  padding: clamp(18px, 1.7vw, 32px);
+}
+
+.article-contact p {
+  font-size: clamp(17px, 1.5vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+  margin-bottom: 0.9em;
+}
+
+.article-contact .bouton {
+  font-size: clamp(13px, 1.04167vw, 18px);
+  height: clamp(44px, 3.333vw, 58px);
+  width: 100%;
+}
+
+.article-contact .telephone {
+  display: block;
+  font-size: clamp(16px, 1.25vw, 22px);
+  margin-top: 0.8em;
+  text-align: center;
 }
 
 /* Un retour à la ligne saisi dans Strapi est un « \n » dans le texte */
@@ -725,6 +851,11 @@ span.lieu-ligne {
   max-width: 90.77%;
 }
 
+.bloc-image img {
+  border-radius: clamp(24px, 2.778vw, 40px);
+  width: 100%;
+}
+
 .bloc-image figcaption,
 .bloc-citation figcaption {
   font: 400 14px/1.45 var(--texte);
@@ -735,6 +866,84 @@ span.lieu-ligne {
   font-size: clamp(20px, 1.8vw, 26px);
   font-weight: 600;
   white-space: pre-line;
+}
+
+/* Corps de l'article : après les règles communes du texte riche et des blocs, qu'il ajuste */
+.article-corps,
+.article-corps .texte-riche {
+  font-size: var(--corps);
+  line-height: 1.5;
+}
+
+/* Pas de grille : la marge d'un intertitre en tête de bloc fusionne avec celle du bloc */
+.article-corps > :not(:first-child) {
+  margin-top: 1.1em;
+}
+
+/* Texte, titres de partie, images et citations ont la même largeur : celle d'une ligne lisible */
+.article-corps {
+  max-width: var(--mesure);
+}
+
+.article-corps > .texte-riche:first-child > p:nth-child(1 of :not(p:empty)) {
+  font-size: 1.16em;
+  line-height: 1.45;
+}
+
+.article-corps .texte-riche > h2 {
+  font-size: clamp(25px, 2.5vw, 46px);
+  line-height: 1.12;
+  margin-top: clamp(44px, 4.4vw, 80px);
+  scroll-margin-top: 24px;
+  text-wrap: balance;
+}
+
+.article-corps .texte-riche > h2 + * {
+  margin-top: clamp(19px, 1.45vw, 25px);
+}
+
+.article-corps .texte-riche > :is(h3, h4, h5, h6) {
+  margin-top: 1.5em;
+  max-width: 24em;
+}
+
+.article-corps .texte-riche > h3 {
+  font-size: clamp(19px, 1.6vw, 28px);
+}
+
+.article-corps .texte-riche > :is(h3, h4, h5, h6) + * {
+  margin-top: 0.6em;
+}
+
+.article-corps > .texte-riche:first-child > :is(h2, h3, h4, h5, h6):nth-child(1 of :not(p:empty)) {
+  margin-top: 0;
+}
+
+.article-corps > .bloc-image {
+  margin-block: clamp(22px, 2.2vw, 42px);
+}
+
+/* Entière et jamais agrandie : une image étroite ou verticale est centrée sur un fond gris, à la largeur du texte */
+.article-corps img {
+  aspect-ratio: var(--largeur) / var(--hauteur);
+  background: var(--gris);
+  border-radius: var(--rayon);
+  max-height: min(80vh, var(--hauteur) * 1px);
+  object-fit: contain;
+}
+
+.article-corps :is(.texte-riche blockquote, .bloc-citation) {
+  background: var(--gris);
+  border: 0;
+  border-radius: var(--petit-rayon);
+  padding: clamp(24px, 3vw, 58px);
+}
+
+/* Le bloc Citation est mis en avant ; une citation dans le texte garde la police et la mesure du texte */
+.article-corps .bloc-citation blockquote {
+  font: 700 clamp(22px, 2.2vw, 42px)/1.16 var(--titres);
+  letter-spacing: -0.033em;
+  text-wrap: balance;
 }
 
 /* En-tête */
@@ -902,13 +1111,17 @@ span.lieu-ligne {
 }
 
 /* Page introuvable, page en erreur */
+.message h1 {
+  font-size: clamp(34px, 3.6vw, 52px);
+  line-height: 1.07;
+}
+
 .message {
   align-items: flex-start;
   display: flex;
   flex-direction: column;
   gap: 24px;
   margin-inline: auto;
-  /* Aligné sur la colonne de l'article */
   max-width: calc(640px + 2 * var(--marge));
   padding: clamp(56px, 9vw, 140px) var(--marge);
 }
@@ -919,12 +1132,17 @@ span.lieu-ligne {
     color: var(--bleu);
   }
 
-  :is(.lieu-visite, .fond-sombre) .bouton:hover {
+  :is(.bande-contact, .fond-sombre) .bouton:hover {
     background: white;
   }
 
+  /* :where() laisse sa bordure à la partie en cours */
+  .sommaire a:where(:hover) {
+    border-color: var(--bleu);
+  }
+
   :is(.lieu-fil, .lieu-adresse) a:not(.bouton):hover,
-  .lieu-telephone:hover {
+  .telephone:hover {
     text-decoration: underline;
     text-underline-offset: 0.21em;
   }
@@ -940,13 +1158,6 @@ span.lieu-ligne {
   .pied a:not(.bouton):hover {
     text-decoration: underline;
     text-underline-offset: 0.25em;
-  }
-}
-
-@media (min-width: 761px) {
-  .article-media {
-    aspect-ratio: 2 / 1;
-    object-fit: cover;
   }
 }
 
@@ -968,7 +1179,7 @@ span.lieu-ligne {
     aspect-ratio: 16 / 9;
   }
 
-  .lieu-visite p {
+  .bande-contact p {
     white-space: normal;
   }
 
@@ -1021,20 +1232,63 @@ span.lieu-ligne {
   }
 }
 
+/* Le texte a presque la largeur de la couverture : il la prend toute */
+@media (max-width: 820px) {
+  .article-corps {
+    max-width: none;
+  }
+}
+
+/* Plus assez de place pour deux colonnes : le sommaire passe au-dessus du texte, replié */
+@media (max-width: 960px) {
+  .article-tete {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .article h1 {
+    font-size: clamp(34px, 6.6vw, 64px);
+  }
+
+  .article-sous-titre {
+    max-width: var(--mesure);
+  }
+
+  .article-media {
+    --proportion: 16 / 9;
+  }
+
+  .article-grille {
+    display: block;
+    margin-top: 28px;
+  }
+
+  .article-cote {
+    display: none;
+  }
+
+  .sommaire-replie {
+    display: block;
+  }
+}
+
 @media (max-width: 760px) {
   :root {
     --marge: 7.179487vw;
     --hauteur-en-tete: 111px;
   }
 
-  .lieu {
+  .lieu,
+  .article {
     --section: clamp(76px, 22.5641vw, 112px);
     --rayon: 24px;
+  }
+
+  .lieu {
     font-size: clamp(16px, 3.8vw, 19px);
     line-height: 1.4375;
   }
 
-  .lieu .bouton {
+  :is(.lieu, .bande-contact) .bouton {
     height: 49px;
     padding-inline: 21px;
   }
@@ -1225,30 +1479,30 @@ span.lieu-ligne {
     line-height: 22px;
   }
 
-  .lieu-visite {
+  .bande-contact {
     padding-block: 68px;
   }
 
-  .lieu-visite h2 {
+  .bande-contact h2 {
     --symbole: min(13.84615vw, 80px);
     font-size: 11.2vw;
     line-height: 1.06522;
     margin-bottom: 27px;
   }
 
-  .lieu-visite > div {
+  .bande-contact > div {
     align-items: flex-start;
     flex-direction: column;
     gap: 23px;
   }
 
-  .lieu-visite p {
+  .bande-contact p {
     font-size: 17px;
     line-height: 24px;
     white-space: normal;
   }
 
-  .lieu-telephone {
+  .telephone {
     font-size: 24px;
     line-height: 31px;
   }
@@ -1265,6 +1519,14 @@ span.lieu-ligne {
 
   .lieu-texte-image .texte-riche p {
     max-width: none;
+  }
+
+  .article h1 {
+    font-size: clamp(33px, 9.4vw, 60px);
+  }
+
+  .article-media {
+    --proportion: 3 / 2;
   }
 
   .en-tete {
@@ -1370,6 +1632,13 @@ span.lieu-ligne {
 @media (max-width: 359px) {
   :root {
     --marge: 6.25vw;
+  }
+}
+
+/* Seulement sur un article, dont le sommaire mène d'une partie à l'autre */
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(.article) {
+    scroll-behavior: smooth;
   }
 }
 
