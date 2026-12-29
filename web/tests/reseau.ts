@@ -1,5 +1,6 @@
 /** Strapi simulé : aucun test n'utilise le réseau. L'importer suffit à préparer chaque test. */
 export const JETON = 'jeton-de-test';
+export const SITE = 'https://site.test';
 
 export const reseau = jest.spyOn(globalThis, 'fetch');
 
@@ -13,6 +14,8 @@ export const appels = () => reseau.mock.calls.map(([adresse, options]) => ({ url
 beforeEach(() => {
   process.env.STRAPI_URL = 'http://strapi.test:1337';
   process.env.STRAPI_JETON = JETON;
+  process.env.SITE_URL = SITE;
+  delete process.env.INDEXATION;
   reseau.mockReset();
   reseau.mockRejectedValue(new Error('Appel non prévu par le test'));
 });

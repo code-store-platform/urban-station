@@ -88,6 +88,8 @@ describe('la lecture', () => {
       rubrique: { nom: 'Bureaux', lien: { href: '/bureaux-a-paris' } },
       metaTitre: 'Titre SEO',
       metaDescription: 'Description SEO',
+      imagePartage: null,
+      donneesStructurees: null,
       services: [{ nom: 'Accueil', icone: IMAGE_LUE }, { nom: 'Vestiaire', icone: null }],
       dessertes: [
         { station: 'Nation', transport: 'metro', lignes: [{ nom: 'Métro 6', numero: '6', couleur: '#82DC73', icone: IMAGE_LUE }] },
@@ -255,5 +257,5 @@ it.each([
   ['le nom, sans méta-titre', MINIMUM, { title: 'Daumesnil', description: null }],
 ])("donne à l'onglet %s", async (_cas, lieu, attendu) => {
   simulerStrapi(ALIAS, { data: [lieu] });
-  expect(await generateMetadata({ params: Promise.resolve({ chemin: ['lieux', 'daumesnil'] }) })).toEqual(attendu);
+  expect(await generateMetadata({ params: Promise.resolve({ chemin: ['lieux', 'daumesnil'] }) })).toMatchObject(attendu);
 });

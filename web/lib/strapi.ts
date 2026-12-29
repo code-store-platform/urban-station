@@ -5,13 +5,18 @@
 import 'server-only';
 import { cache } from 'react';
 import { type Article, lireUnArticle, PARAMETRES_ARTICLE } from './article';
-import { estUnObjet, lireUnTexte } from './gardes';
+import { champs } from './contenu';
+import { estUnObjet, lireChaque, lireUnTexte } from './gardes';
+import { lireLAlias } from './lien';
 import { type Lieu, lireUnLieu, PARAMETRES_LIEU } from './lieu';
 
 const DELAI_MS = 5000;
 const LONGUEUR_MAX = 500;
 /** Un chemin simple : ni page d'accueil, ni caractère encodé, ni paramètre. */
 const CHEMIN = /^(\/[A-Za-z0-9_-]+)+$/;
+const estUnChemin = (chemin: string) => chemin.length <= LONGUEUR_MAX && CHEMIN.test(chemin);
+/** Le plus que Strapi accepte par page (`rest.maxLimit`). */
+const TAILLE_DE_PAGE = 100;
 
 /** Le champ `type` dit laquelle c'est. */
 export type Page = Article | Lieu;
@@ -62,7 +67,7 @@ async function demander(chemin: string, parametres: [string, string][]): Promise
 
 /** La page publiée à cette adresse, ou null. cache() : une seule lecture pour la page et ses métadonnées. */
 export const lireLaPage = cache(async (chemin: string): Promise<Page | null> => {
-  if (chemin.length > LONGUEUR_MAX || !CHEMIN.test(chemin)) return null;
+  if (!estUnChemin(chemin)) return null;
 
   const [alias] = await demander('/api/webtools/url-alias', [
     ['filters[url_path][$eq]', chemin],
@@ -82,3 +87,32 @@ export const lireLaPage = cache(async (chemin: string): Promise<Page | null> => 
   if (page === null) throw new Error(`Contenu inattendu dans la réponse de Strapi (${type.collection})`);
   return page;
 });
+
+export type PagePubliee = { chemin: string; modifieLe: string | null };
+
+function lireUnePagePubliee(brut: Record<string, unknown>): PagePubliee | null {
+  const chemin = lireLAlias(brut.url_alias)?.href;
+  // Une adresse que lireLaPage refuse répondrait 404 : elle n'a pas sa place dans le plan
+  return chemin !== undefined && estUnChemin(chemin) ? { chemin, modifieLe: lireUnTexte(brut.updatedAt) } : null;
+}
+
+/** Toutes les pages publiées des types que le site affiche. Une panne est une erreur, jamais une liste incomplète. */
+export async function lireLesPagesPubliees(): Promise<PagePubliee[]> {
+  const pages: PagePubliee[] = [];
+  for (const { collection } of TYPES_DE_PAGE.values()) {
+    let lot: unknown[];
+    let numero = 1;
+    do {
+      lot = await demander(`/api/${collection}`, [
+        ...champs('fields', ['updatedAt']),
+        ...champs('populate[url_alias][fields]', ['url_path']),
+        // Sans ordre fixe, une entrée pourrait manquer d'une page à l'autre
+        ['sort', 'documentId'],
+        ['pagination[page]', String(numero++)],
+        ['pagination[pageSize]', String(TAILLE_DE_PAGE)],
+      ]);
+      pages.push(...lireChaque(lot, lireUnePagePubliee));
+    } while (lot.length === TAILLE_DE_PAGE);
+  }
+  return pages;
+}

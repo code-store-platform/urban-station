@@ -6,7 +6,8 @@ its content from Strapi. Paths below are relative to `web/` unless they say othe
 ## Project context
 
 - **What it does today:** the shell (header, footer, colours, fonts), the article page and the lieu page. Every
-  other address, `/` included, answers 404, except `/sante` (204, for the health check of the host). The links of
+  other address, `/` included, answers 404, except `/sante` (204, for the health check of the host), `/robots.txt` and
+  `/sitemap.xml`. The links of
   the header and footer already point to the addresses of the sitemap (`specs/sources/arbo_data.py` at the repository
   root).
 - **Stack:** Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict), npm. Node 22.
@@ -34,7 +35,7 @@ npm test                     # Jest, without Strapi or the network
 npm run build                # needs neither Strapi nor a secret
 ```
 
-`.env.local` holds `STRAPI_URL` and `STRAPI_JETON`. It is never read aloud, logged or committed.
+`.env.local` holds `STRAPI_URL`, `STRAPI_JETON` and `SITE_URL`. It is never read aloud, logged or committed.
 
 ## Structure
 
@@ -42,6 +43,8 @@ npm run build                # needs neither Strapi nor a secret
 app/                    layout, global styles, fonts, not-found and error pages
 app/[[...chemin]]/      the only page route: resolves any address
 app/sante/              the health check of Render: 204, without Strapi
+app/robots.ts           /robots.txt, closed or open according to INDEXATION
+app/sitemap.ts          /sitemap.xml, every published page of TYPES_DE_PAGE
 proxy.ts                answers 404 to a path that cannot be decoded, before the route
 components/             the shell, the article and its blocks, the lieu and its sections
 lib/strapi.ts           the only file that calls Strapi
@@ -49,7 +52,8 @@ lib/article.ts          the fields asked for an article, and how they are read
 lib/lieu.ts             the same for a lieu, with its sections, services and access
 lib/sommaire.ts         table of contents of an article, anchors of its h2, reading time
 lib/contenu.ts          what page types share: images, blocks, SEO fields
-lib/lien.ts             the only check of a link typed in Strapi
+lib/site.ts             address of the site (SITE_URL), and the only reader of INDEXATION
+lib/lien.ts             the only check of a link typed in Strapi, and the Webtools alias of a content
 lib/gardes.ts           shared type guards
 tests/                  Jest tests (*.test.ts, *.test.tsx)
 ```
@@ -86,7 +90,8 @@ tests/                  Jest tests (*.test.ts, *.test.tsx)
 - **Components are server components.** `'use client'` needs a reason; today only `app/error.tsx` has one.
 - **Strapi images go through `next/image`**, from `/uploads/` of `STRAPI_URL` only. `dangerouslyAllowLocalIP` stays
   limited to development: elsewhere it opens the internal network.
-- **`robots: noindex` in `app/layout.tsx` is lifted at launch**, not before.
+- **`INDEXATION=oui` opens the site to search engines, at launch and not before.** `estIndexable` (`lib/site.ts`) drives
+  both the robots meta of a page and `robots.txt`. The `noindex` of `app/layout.tsx` stays: it covers the 404 page.
 
 ### Comments, tests, dependencies
 

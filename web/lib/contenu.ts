@@ -8,7 +8,7 @@ export type Bloc =
   | { type: 'image'; cle: string; image: Image; legende: string | null }
   | { type: 'citation'; cle: string; texte: string; auteur: string | null; fonction: string | null };
 
-export type Referencement = { metaTitre: string | null; metaDescription: string | null };
+export type Referencement = { metaTitre: string | null; metaDescription: string | null; imagePartage: Image | null };
 
 export const CHAMPS_IMAGE = ['url', 'alternativeText', 'width', 'height', 'mime'];
 
@@ -18,6 +18,7 @@ export const champs = (prefixe: string, noms: string[]): [string, string][] =>
 /** Champs que lisent lireLeReferencement et lireUnBloc. */
 export const PARAMETRES_COMMUNS: [string, string][] = [
   ...champs('populate[seo][fields]', ['metaTitre', 'metaDescription']),
+  ...champs('populate[seo][populate][imagePartage][fields]', CHAMPS_IMAGE),
   ['populate[contenu][on][blocs.texte-riche]', 'true'],
   ['populate[contenu][on][blocs.citation]', 'true'],
   ...champs('populate[contenu][on][blocs.image][populate][image][fields]', CHAMPS_IMAGE),
@@ -59,7 +60,11 @@ export function lireUnBloc(brut: Record<string, unknown>, rang: number, adresseD
   }
 }
 
-export function lireLeReferencement(brut: unknown): Referencement {
+export function lireLeReferencement(brut: unknown, adresseDeStrapi: string): Referencement {
   const seo = estUnObjet(brut) ? brut : {};
-  return { metaTitre: lireUnTexte(seo.metaTitre), metaDescription: lireUnTexte(seo.metaDescription) };
+  return {
+    metaTitre: lireUnTexte(seo.metaTitre),
+    metaDescription: lireUnTexte(seo.metaDescription),
+    imagePartage: lireUneImage(seo.imagePartage, adresseDeStrapi),
+  };
 }

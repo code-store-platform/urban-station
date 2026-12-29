@@ -1,4 +1,6 @@
 /** Contrôle des liens saisis dans Strapi, avant leur rendu. */
+import { estUnObjet, lireUneListe } from './gardes';
+
 const PROTOCOLES = ['http:', 'https:', 'mailto:', 'tel:'];
 /** Pour un lien vers un autre site : il ne reçoit ni notre page, ni son adresse. */
 export const REL_EXTERNE = 'noopener noreferrer';
@@ -18,3 +20,9 @@ export function lireUnLien(url: unknown): LienSaisi | null {
   if (!PROTOCOLES.includes(protocol)) return null;
   return protocol.startsWith('http') ? { href: url, rel: REL_EXTERNE } : { href: url };
 }
+
+/** L'adresse d'une page appartient à Webtools : celle de son premier alias. */
+export const lireLAlias = (brut: unknown): LienSaisi | null => {
+  const [alias] = lireUneListe(brut);
+  return estUnObjet(alias) ? lireUnLien(alias.url_path) : null;
+};

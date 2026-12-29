@@ -121,7 +121,7 @@ The application rules, the security rules and the list of traps apply to every c
 
 The public site exists as a skeleton: the shell (header, footer, colours, fonts) and two kinds of page, the article
 and the lieu, read from Strapi at their Webtools URL. Every other address answers 404, except `/sante`, the health
-check of Render (204). The four landing pages have no Webtools URL: where their addresses are defined is still to be
+check of Render (204), `/robots.txt` and `/sitemap.xml`. The four landing pages have no Webtools URL: where their addresses are defined is still to be
 settled, and so is `/`.
 
 @.agent/rules/web.md
